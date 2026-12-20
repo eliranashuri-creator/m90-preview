@@ -82,7 +82,8 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .chap img{height:120px;width:100%;object-fit:cover;display:block}
 .chap div{padding:14px}
 .chap ul{list-style:none;padding:0;margin:8px 0 0;font-size:15px;color:var(--mute)}
-.chap li{display:flex;gap:8px;align-items:center;padding:3px 0}.chap li svg{width:16px;height:16px;color:var(--brand2)}
+.chn{display:inline-block;font-size:13px;font-weight:700;color:var(--brand2);background:var(--sagebg);border-radius:20px;padding:2px 10px}.chlk{display:flex;gap:6px;align-items:center;margin:10px 0 0;font-size:14px;font-weight:700;color:var(--brand)}.chlk svg{width:16px;height:16px}
+.chap li{display:flex;gap:8px;align-items:flex-start;padding:4px 0;line-height:1.4}.chap li svg{width:16px;height:16px;color:var(--brand2)}
 .offer{background:linear-gradient(120deg,var(--brand) 0 60%,#0e4f42);color:#fff}
 .offer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
 .price{font-size:clamp(60px,9vw,104px);font-weight:900;line-height:1;color:var(--lime)}
@@ -706,7 +707,8 @@ const LOGO=`<a class="logo" href="#home" aria-label="מסלול 90 - דף הבי
 /* landing */
 function home(){
  const PR=PRICE;const nTasks=(window.TASKS||[]).length,nCheat=(window.CHEAT||[]).length,nGuide=GUIDE.length;
- const chaps=PARTS.map(p=>`<div class="chap"><img src="img/${PIMG[p.id]}.jpg" alt="" loading="lazy"><div><h3 style="margin:0">${esc(p.title)}</h3><p class="note" style="margin:0">${esc(p.sub)}</p><ul>${p.topics.map(t=>`<li>${ic(EXTRA[t.id]?EXTRA[t.id].icon:'spark')}${esc(t.title)}</li>`).join('')}</ul></div></div>`).join('');
+ const TEASE={a:['3 דברים שמאמנים מבזבזים עליהם כסף כבר בחודש הראשון','הטעות שיכולה לגמור קריירה לפני שהיא התחילה'],b:['איזה קהל משלם יותר - וגם נשאר יותר','למה מתאמן שגר רחוק עולה לכם כסף'],c:['המבנה של רילס שמביא פניות, לא רק לייקים','הדרך החינמית שבה גוגל שולח אליכם מתאמנים'],d:['מה אומרים מיד אחרי שאומרים את המחיר','מה עונים ל"יקר לי" - בלי להוריד שקל'],e:['למה מתאמנים עוזבים, ומה גורם להם להישאר שנים','איך AI עונה בשבילכם - בלי שאף אחד ירגיש בוט']};
+ const chaps=PARTS.map((p,k)=>`<div class="chap"><img src="img/${PIMG[p.id]}.jpg" alt="" loading="lazy"><div><span class="chn">שלב ${k+1} · ${p.topics.length} שיעורים</span><h3 style="margin:2px 0 0">${esc(p.title)}</h3><p class="note" style="margin:0">${esc(p.sub)}</p><ul>${(TEASE[p.id]||[]).map(x=>`<li>${ic('spark')}${esc(x)}</li>`).join('')}</ul><p class="chlk">${ic('lock')}הכל מחכה בפנים</p></div></div>`).join('');
  const priceTag=(big)=>`<span class="lp-price${big?' big':''}"><s aria-label="מחיר רגיל ${PR.full} ש&quot;ח">${PR.full} ש"ח</s><b>${PR.now} ש"ח</b></span>`;
  const CTA=(t)=>`<a class="btn pri lp-cta" href="#login">${t||'מתחילים עכשיו - '+PR.now+' ש"ח'} ${ic('arrow')}</a>`;
  const TOOLS_LP=[['ex-pricelist','בונה מחירון','מזינים מחיר לסדרה - המחיר לאימון והחיסכון מחושבים לבד. 3 עיצובים, PDF ותמונה לוואטסאפ, עם הלוגו שלכם.'],['ex-health','הצהרת בריאות וטופס פתיחה','פרטים, רקע, שאלון בריאות וחתימה - מסמך מקצועי שמתאמן ממלא לפני האימון הראשון.'],['ex-progress','כרטיס התקדמות','יעדים, מדדי כושר, שקילה והיקפים בהסכמה, וסימון אימונים. מגיעים איתו לאימון - ונראים הכי רציניים שיש.'],['ex-terms','תנאי שירות בעמוד אחד','בוחרים סעיפים, משנים ערכים, ומקבלים מסמך מסודר לחתימה. סוף לוויכוחים על ביטולים.']];
@@ -790,7 +792,7 @@ function home(){
 
 <section class="band" style="background:var(--sky)"><div class="wrap">
  <h2>${ALL.length} שיעורים בחמישה שלבים</h2>
- <p style="font-size:18px">כל שיעור עם זמן קריאה, דוגמאות מהשטח, "הצעד הבא שלכם" בכל שקף, סיכום ושיעורי בית. ומה שחשוב לכם - שומרים בלחיצה לרשימה האישית.</p>
+ <p style="font-size:18px">הצצה קטנה למה שמחכה בכל שלב. את התשובות - ואת כל השאר - תמצאו בפנים.</p>
  <div class="chapters">${chaps}</div>
 </div></section>
 
