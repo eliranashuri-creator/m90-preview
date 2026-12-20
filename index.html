@@ -15,6 +15,7 @@
 --brand:#0b3d33;--brand2:light-dark(#11604f,#2c8c74);--coral:#ff5a3c;--coralb:#d63a1c;--lime:#c8f169;--sky:light-dark(#e3f2ec,#163a32);--line:light-dark(#dbe7e1,#24453c);--gold:#ffc53d}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
 #root{direction:rtl;text-align:right}
 h1,h2,h3{margin:0 0 .45em;line-height:1.1;font-weight:800}
@@ -457,7 +458,7 @@ details.wk .task1{padding:12px 18px}
 .ed label,.fgrid label{display:grid;gap:4px;font-size:14px;color:var(--mute);margin-bottom:10px}.ed label.opt{display:flex;color:var(--ink);font-size:16px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 14px}
 .prow{border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 10px;display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px}.prow .wide{grid-column:1/-1}.prow .opt.sm{min-height:40px;padding:4px 10px;font-size:14px;margin:0}.prow input{min-height:44px}
-.docw{background:var(--sagebg);border-radius:14px;padding:0;overflow:hidden;position:relative}.docw>.doc{zoom:var(--z,1);box-shadow:0 2px 12px #0002}
+.docw{background:var(--sagebg);border-radius:14px;padding:0;overflow:hidden;position:relative}.docw>.doc{transform:scale(var(--z,1));transform-origin:top right;box-shadow:0 2px 12px #0002;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .tbar{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.tbar .pri{flex:1}
 .cres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}.cres>div{background:var(--sagebg);border-radius:12px;padding:12px}.cres small{display:block;color:var(--mute);font-size:13px}.cres b{font-size:22px}
 @media(max-width:900px){.tl2{grid-template-columns:minmax(0,1fr)}.tl2>div:last-child{order:-1}}
@@ -964,7 +965,7 @@ function bindBrand(re){const up=(k,v)=>{S.brand[k]=v;save();re(true)};
  const f=$('#bLogo');if(f)f.onchange=()=>{const file=f.files[0];if(!file)return;if(file.size>8e6){toast('הקובץ גדול מדי');return}
   const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const m=400,sc=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);let d=c.toDataURL('image/png');if(d.length>300000)d=c.toDataURL('image/jpeg',.85);up('logo',d);toast('הלוגו נשמר')};img.src=r.result};r.readAsDataURL(file)}}
 function docHead(title){const b=S.brand,[a,c]=bcol();return `<div class="dh" style="border-bottom:4px solid ${c}"><div>${b.logo?`<img src="${b.logo}" alt="" class="dlogo">`:`<span class="dmono" style="background:${a};color:${c}">${esc((b.name||'מ').trim()[0]||'מ')}</span>`}</div><div style="flex:1"><b class="dn" style="color:${a}">${esc(b.name||'שם העסק')}</b>${b.tag?`<span class="dt">${esc(b.tag)}</span>`:''}</div><div class="dc">${b.phone?`<span dir="ltr">${esc(b.phone)}</span>`:''}${b.web?`<span dir="ltr">${esc(b.web)}</span>`:''}</div></div>${title?`<h2 class="dtitle" style="color:${a}">${esc(title)}</h2>`:''}`}
-const DOCCSS=`.doc{width:794px;min-height:1123px;background:#fff;color:#1d2420;padding:56px 60px;box-sizing:border-box;font-family:Rubik,Arial,sans-serif;direction:rtl;text-align:right;font-size:16px;line-height:1.55}
+const DOCCSS=`.doc{-webkit-text-size-adjust:100%;text-size-adjust:100%;width:794px;min-height:1123px;background:#fff;color:#1d2420;padding:56px 60px;box-sizing:border-box;font-family:Rubik,Arial,sans-serif;direction:rtl;text-align:right;font-size:16px;line-height:1.55}
 .doc *{box-sizing:border-box}.dh{display:flex;gap:18px;align-items:center;padding-bottom:18px;margin-bottom:22px}.dlogo{max-height:78px;max-width:180px;object-fit:contain;display:block}
 .dmono{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:30px}.dn{display:block;font-size:26px;font-weight:800;line-height:1.2}.dt{display:block;color:#56625c;font-size:15px}
 .dc{display:grid;gap:2px;text-align:left;font-size:15px;color:#36403b}.dtitle{font-size:30px;margin:0 0 18px;font-weight:800}
@@ -975,23 +976,23 @@ const DOCCSS=`.doc{width:794px;min-height:1123px;background:#fff;color:#1d2420;p
 .hf{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-bottom:18px;font-size:15px}.hs{font-weight:700;margin:14px 0 8px;font-size:17px}
 .ht{width:100%;border-collapse:collapse;font-size:14.5px}.ht th,.ht td{border:1px solid #cfd3cc;padding:7px 9px;text-align:right;vertical-align:top}.ht th{background:#f3f3ee}.ht .bx,.bx{text-align:center;width:44px;font-size:18px}
 .hn{margin:14px 0;padding:10px 14px;border-right:5px solid;background:#fafaf6;font-weight:600}.hd{margin:14px 0}.sig{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0}.minor{margin-top:12px;padding-top:10px;border-top:1px dashed #cfd3cc}
-.dfoot{margin-top:28px;font-size:12.5px;color:#5b6560}.tl{padding-right:22px;margin:0}.tl li{margin-bottom:10px}
+.dfoot{margin-top:28px;font-size:12.5px;color:#5b6560}.tl{margin:0}.tli{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;font-size:17px}.tn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;margin-top:1px}
 .gl{display:flex;gap:12px;align-items:center;margin-bottom:12px}.gn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700}.ln{flex:1;border-bottom:1px solid #9aa39d;height:24px}
 .dots{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}.dots span{border:2px solid #cfd3cc;border-radius:10px;height:44px;display:grid;place-items:center;color:#5b6560;font-size:13px}`;
 let libP=null;
 function loadLibs(){if(libP)return libP;const ld=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
  libP=Promise.all([ld('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),ld('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]).catch(e=>{libP=null;throw e});return libP}
 async function toPDF(el,name,btn){const old=btn.innerHTML;btn.disabled=true;btn.textContent='מכין את הקובץ...';
- try{await loadLibs();const box=document.createElement('div');box.style.cssText='position:fixed;left:-10000px;top:0;';const cl=el.cloneNode(true);cl.removeAttribute('id');box.appendChild(cl);document.body.appendChild(box);const cv=await html2canvas(cl,{scale:2,backgroundColor:'#ffffff',useCORS:true});const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4'});
+ try{await loadLibs();const box=document.createElement('div');box.style.cssText='position:fixed;left:-10000px;top:0;';const cl=el.cloneNode(true);cl.removeAttribute('id');box.appendChild(cl);document.body.appendChild(box);const cv=await html2canvas(cl,{windowWidth:1000,scale:2,backgroundColor:'#ffffff',useCORS:true});const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4'});
   const W=210,H=297,ih=cv.height*W/cv.width;let y=0;const img=cv.toDataURL('image/jpeg',.92);
   if(ih<=H)pdf.addImage(img,'JPEG',0,0,W,ih);else if(ih<=H*1.4){const k=H/ih;pdf.addImage(img,'JPEG',(W-W*k)/2,0,W*k,H)}else{while(y<ih){pdf.addImage(img,'JPEG',0,-y,W,ih);y+=H;if(y<ih)pdf.addPage()}}
   box.remove();pdf.save(name+'.pdf');toast('הקובץ ירד למכשיר')}
  catch(e){document.querySelectorAll('body>div[style*="-10000px"]').forEach(x=>x.remove());toast('לא הצלחנו ליצור PDF. אפשר להשתמש בכפתור ההדפסה');console.log(e)}
  btn.disabled=false;btn.innerHTML=old}
 function printDoc(el){const w=window.open('','_blank');if(!w){toast('צריך לאפשר חלונות קופצים');return}
- w.document.write(`<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>הדפסה</title><style>${DOCCSS}body{margin:0}@page{size:A4;margin:0}</style></head><body>${el.outerHTML}<script>onload=()=>{print()}<\/script></body></html>`);w.document.close()}
+ w.document.write(`<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=794"><title>הדפסה</title><style>${DOCCSS}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0}@page{size:A4;margin:0}</style></head><body>${el.outerHTML}<script>onload=()=>{print()}<\/script></body></html>`);w.document.close()}
 const toolBar=(pdfName)=>`<div class="tbar"><button class="pri" type="button" id="pdfB">${ic('file')}הורדת PDF</button><button class="ghost" type="button" id="prnB">הדפסה</button></div>`;
-function fitDoc(){const w=$('#docw');if(!w)return;const z=Math.min(1,(w.clientWidth-2)/794);w.style.setProperty('--z',z)}
+function fitDoc(){const w=$('#docw');if(!w)return;const z=Math.min(1,(w.clientWidth-2)/794);w.style.setProperty('--z',z);const d=$('#doc');if(d)w.style.height=Math.ceil(d.offsetHeight*z)+'px'}
 function bindBar(name){const d=$('#doc');fitDoc();if(!bindBar.ro&&'ResizeObserver' in window){bindBar.ro=new ResizeObserver(()=>fitDoc())}const w=$('#docw');if(bindBar.ro&&w){bindBar.ro.disconnect();bindBar.ro.observe(w)}$('#pdfB').onclick=e=>toPDF($('#doc'),name,e.currentTarget);$('#prnB').onclick=()=>printDoc($('#doc'))}
 function tools(){
  $('#main').innerHTML=head('ארגז כלים',T('מסמכים וכלים מוכנים, עם הלוגו והפרטים [[שלך|שלך]]. בלי AI ובלי עיצוב מאפס.'))+`<div class="tgrid2">${TOOLS.map(([k,i,t,d])=>`<a class="toolc" href="#tool-${k}"><span class="lic">${ic(i)}</span><span><b>${t}</b><span>${T(d)}</span></span>${ic('arrow')}</a>`).join('')}</div>
@@ -1041,7 +1042,7 @@ function toolHealth(){const D=S.tools.health||(S.tools.health={meds:true,minor:t
 /* --- terms --- */
 function toolTerms(){const D=S.tools.terms||(S.tools.terms={len:'60',cancel:'12',late:'האימון מסתיים בזמן שנקבע מראש',pay:'ביט, העברה בנקאית או מזומן - עם קבלה',valid:'סדרה של 10 אימונים בתוקף 3 חודשים, סדרה של 20 - חמישה חודשים',change:'30',weather:'בגשם או בחום קיצוני נעבור לאימון בבית, או נקבע מועד אחר',extra:''});
  const items=()=>[['משך אימון',`כל אימון נמשך ${D.len} דקות, כולל חימום ושחרור.`],['ביטול',`ביטול עד ${D.cancel} שעות לפני האימון - ללא חיוב. ביטול מאוחר יותר או אי הגעה - האימון נספר.`],['איחורים',D.late+'.'],['תשלום',D.pay+'. סדרה משולמת מראש.'],['תוקף סדרות',D.valid+'.'],['מזג אוויר',D.weather+'.'],['שינוי מחירים',`על שינוי מחיר אודיע לפחות ${D.change} יום מראש. סדרה ששולמה - נשארת במחיר ששולם.`],['בריאות','לפני האימון הראשון ממלאים הצהרת בריאות, ומעדכנים על כל שינוי במצב הבריאותי.'],...(D.extra?[['נוסף',D.extra]]:[])];
- const prev=()=>{const [a,c]=bcol();return `<div id="doc" class="doc">${docHead('תנאי שירות - אימון אישי')}<ol class="tl">${items().map(([h,t])=>`<li><b style="color:${a}">${esc(h)}:</b> ${esc(t)}</li>`).join('')}</ol>
+ const prev=()=>{const [a,c]=bcol();return `<div id="doc" class="doc">${docHead('תנאי שירות - אימון אישי')}<div class="tl">${items().map(([h,t],i)=>`<div class="tli"><span class="tn" style="background:${c};color:${a}">${i+1}</span><div><b style="color:${a}">${esc(h)}:</b> ${esc(t)}</div></div>`).join('')}</div>
  <p class="hd">קראתי את התנאים ואני מסכים/ה להם.</p><div class="sig"><span>שם: ______________</span><span>תאריך: ___________</span><span>חתימה: ______________</span></div><p class="dfoot">נוסח כללי. יש לוודא מול חברת הביטוח שהנוסח מקובל ותקף, ולבצע בו את ההתאמות הנדרשות.</p></div>`};
  const F=[['len','משך אימון (דקות)','numeric'],['cancel','ביטול ללא חיוב עד כמה שעות לפני','numeric'],['late','מה קורה כשמתאמן מאחר'],['pay','אמצעי תשלום'],['valid','תוקף סדרות'],['weather','מה עושים בגשם או בחום'],['change','הודעה מראש על שינוי מחיר (ימים)','numeric'],['extra','סעיף נוסף משלך (לא חובה)']];
  const render=()=>{$('#main').innerHTML=backT()+head('תנאי שירות בעמוד אחד',T('עמוד אחד שהמתאמן קורא וחותם עליו בהתחלה - וחוסך ויכוחים בהמשך.'))+brandBox()+`<div class="tl2"><div class="panel ed">${F.map(([k,l,m])=>`<label>${l}<input data-f="${k}" value="${esc(D[k])}" ${m?'inputmode="numeric"':''}></label>`).join('')}</div><div><div id="docw" class="docw">${prev()}</div>${toolBar()}</div></div>`;
