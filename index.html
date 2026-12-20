@@ -148,7 +148,7 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
 .lhead h1{margin:0;font-size:clamp(26px,3.4vw,38px)}
 .lintro{font-size:18px;color:var(--mute);max-width:52em}
 .prog{display:flex;gap:6px;margin:14px 0}.prog i{flex:1;height:6px;border-radius:6px;background:var(--line)}.prog i.on{background:var(--coral)}
-.deck{display:flex;align-items:flex-start;overscroll-behavior-x:contain;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;scrollbar-width:none}
+.deck{display:flex;align-items:flex-start;overflow:hidden;touch-action:pan-y;gap:16px;scrollbar-width:none}
 .deck::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:start;background:var(--paper);border-radius:24px;padding:clamp(20px,3.6vw,40px);box-shadow:0 1px 0 var(--line)}
 .slide h2{font-size:clamp(24px,3vw,32px);display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
@@ -684,10 +684,11 @@ function lessonView(){const t=ALL.find(x=>x.id===lesson);if(!t)return go('today'
  $$('[data-hwk]').forEach(c=>c.onchange=()=>{if(c.checked){S.hw[c.dataset.hwk]=Date.now();touch();toast(G('נשמר. זה הצעד שעושה את השינוי.'))}else delete S.hw[c.dataset.hwk];save()});
  $('#mk').onclick=()=>{if(S.read[t.id])delete S.read[t.id];else{S.read[t.id]=Date.now();touch()}save();app('lesson')};
  const deck=$('#deck'),items=[...deck.children];let idx=0;
- const goTo=i=>{if(i<0)return;if(i>=items.length){finish(t);return}const rm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';const hh=($('.ahead')||{offsetHeight:70}).offsetHeight+12,tp=deck.getBoundingClientRect().top;if(tp<hh)window.scrollBy({top:tp-hh,behavior:'auto'});deck.scrollBy({left:items[i].getBoundingClientRect().right-deck.getBoundingClientRect().right,behavior:rm})};
+ const goTo=i=>{if(i<0)return;if(i>=items.length){finish(t);return}const rm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';const hh=($('.ahead')||{offsetHeight:70}).offsetHeight+12,tp=deck.getBoundingClientRect().top;if(tp<hh)window.scrollBy({top:tp-hh,behavior:'auto'});deck.style.height=items[i].offsetHeight+'px';deck.scrollBy({left:items[i].getBoundingClientRect().right-deck.getBoundingClientRect().right,behavior:rm})};
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){idx=items.indexOf(e.target);deck.style.height=e.target.offsetHeight+'px';$$('.seg i').forEach((p,j)=>p.classList.toggle('on',j<=idx));$('#nxt').innerHTML=(idx===items.length-1?'סיימתי - לשיעור הבא ':'הבא ')+ic('arrow')}}),{root:deck,threshold:[.6]});
  items.forEach(x=>io.observe(x));deck.style.height=items[0].offsetHeight+'px';if('ResizeObserver' in window){const ro=new ResizeObserver(()=>{if(document.contains(deck))deck.style.height=items[idx].offsetHeight+'px'});items.forEach(x=>ro.observe(x))}
  $('#nxt').onclick=()=>goTo(idx+1);$('#prv').onclick=()=>goTo(idx-1);
+ let tx=0,ty=0;deck.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});deck.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2.5)goTo(dx>0?idx+1:idx-1)},{passive:true});
  deck.onkeydown=e=>{if(e.key==='ArrowLeft'){e.preventDefault();goTo(idx+1)}if(e.key==='ArrowRight'){e.preventDefault();goTo(idx-1)}};
  const chq=$('#chq');if(chq)chq.oninput=()=>{const q=chq.value.trim();$$('.tbl tbody tr').forEach(r=>r.hidden=!!q&&!r.textContent.includes(q))};
  $$('[data-cp]').forEach(b=>b.onclick=()=>{const tx=b.dataset.cp;navigator.clipboard?navigator.clipboard.writeText(tx).then(()=>toast('הועתק - אפשר להדביק בוואטסאפ'),()=>toast('אפשר לסמן ולהעתיק ידנית')):toast('אפשר לסמן ולהעתיק ידנית')});
