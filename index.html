@@ -361,6 +361,12 @@ h2 .bm{font-size:13px;font-weight:700}
 .gal.one{grid-template-columns:minmax(0,340px)}
 .gal img.v{aspect-ratio:3/4}
 .gal a{display:block}
+.tdemo{border:2px solid var(--line);border-radius:18px;padding:18px;margin:16px 0;background:var(--paper);max-width:560px}.tdemo figcaption{margin-bottom:12px}
+.tunit{margin-bottom:16px}.tunit>span{display:block;font-weight:600;margin-bottom:6px}.tunit small{color:var(--mute)}
+.tbar1{display:flex;height:34px;border-radius:10px;overflow:hidden;font-style:normal;font-size:13.5px;font-weight:700}.tbar1 i{display:grid;place-items:center;font-style:normal}.tbar1 .tc{background:#dfe3dd;color:#3c4a45}.tbar1 .tp{background:var(--brand);color:var(--lime)}
+.trow{display:grid;grid-template-columns:112px 1fr;gap:10px;align-items:center;margin:8px 0}.tl{font-size:14.5px;font-weight:600}.ttrack{display:flex;align-items:center;gap:8px}
+.tbig{display:grid;place-items:center;height:38px;border-radius:10px;background:#d63a1c;color:#fff;font-style:normal;font-weight:800}.tsm{display:block;height:38px;border-radius:10px;background:var(--brand)}.ttrack b{white-space:nowrap}
+.tnote{margin:12px 0 0;font-size:14.5px}
 .pdemo{border:2px solid var(--line);border-radius:18px;padding:18px;margin:16px 0;background:var(--paper);max-width:560px}
 .pdh{display:flex;gap:12px;align-items:center;margin-bottom:12px}
 .pdl{width:48px;height:48px;border-radius:12px;background:#0b3d33;color:#c8f169;display:grid;place-items:center;font-weight:800;font-size:20px;flex:none}
@@ -883,6 +889,12 @@ function finish(t){S.read[t.id]=Date.now();delete S.pos[t.id];touch();save();con
 const FSET=new Set(['couple-training','female-trainer','group-park','hero-trainer-park','home-training','photo-day','photo-ex-1','photo-ex-2','photo-ex-3','photo-ex-4','photo-ex-5','photo-ex-6','senior-strength','studio-small','teens-prep','trainer-planning']); /* שמות קבצים שקיימים גם בסט המאמנות: img/f/ */
 const VERT=new Set(['ex-intro-offer','ex-pricelist-phone','ex-pricelist']);
 const SC=[['sc-today','פותחים - ויודעים מה עושים היום','מסך היום מראה שיעור אחד הבא, לפי הזמן שבחרתם, והמשימה הכי חשובה השבוע. בלי לחשוב מאיפה להתחיל.','מסך היום: השיעור הבא ומשימות השבוע','מה עושים היום'],['sc-lesson','לומדים 10 דקות, עם דוגמאות מהשטח','שיעורים קצרים בשקפים, עם דוגמאות, משפטים מוכנים ו"הצעד הבא שלך" בסוף כל שקף. שומרים כל פסקה בלחיצה.','שיעור על תמחור: שקפים קצרים עם דוגמאות','שיעור קצר'],['sc-check','מסמנים משימה - ורואים התקדמות','צ\'קליסט של 13 שבועות, שנבנה לפי התשובות שלכם. כל משימה מקושרת לשיעור ולכלי המוכן.','צ\'קליסט 90 יום לפי שבועות','משימות'],['sc-tool','מורידים מחירון עם הלוגו שלכם','ארגז כלים: מחירון שמחשב לבד מחיר לאימון וחיסכון, הצהרת בריאות ותנאי שירות - PDF או תמונה לוואטסאפ, תוך דקות.','בונה המחירון: מחירון מעוצב עם הלוגו','כלים מוכנים']];
+const TURN_DEMO=`<figure class="tdemo" aria-label="דוגמה: 10 סטים של משקולות - מחזור 3,000 ש״ח, רווח 500 ש״ח">
+ <figcaption><b>דוגמה: מכרת 10 סטים של משקולות</b></figcaption>
+ <div class="tunit"><span>סט אחד ב-300 ש"ח</span><div class="tbar1"><i class="tc" style="flex:250">עלות 250</i><i class="tp" style="flex:50">50</i></div><small>מתוך 300 ש"ח - רק 50 ש"ח נשארים אצלך</small></div>
+ <div class="trow"><span class="tl">נכנס למחזור</span><div class="ttrack"><i class="tbig" style="width:100%">3,000 ש"ח</i></div></div>
+ <div class="trow"><span class="tl">נשאר לך ברווח</span><div class="ttrack"><i class="tsm" style="width:16.7%"></i><b>500 ש"ח</b></div></div>
+ <p class="tnote">הרווח: 500 ש"ח. המחזור: 3,000 ש"ח - שש פעמים יותר, וזה מה שנספר לתקרת עוסק פטור.</p></figure>`;
 const PRICE_DEMO=`<div class="pdemo" role="group" aria-label="מחירון לדוגמה">
  <div class="pdh"><span class="pdl" aria-hidden="true">TF</span><div><b>TAL FIT</b><small>אימון אישי בפארק, בבית ובבניין</small></div></div>
  <ul>
@@ -910,7 +922,7 @@ function slideHTML(t,s,i,n){const lab=`aria-label="שקף ${i+1} מתוך ${n}"`
  ${s.items?s.items.map((it,j)=>`<div class="irow"><span class="ci num">${j+1}</span><div style="flex:1"><b>${T(it[0])}</b><p>${T(it[1])}</p></div>${bmBtn(t.id+':s'+i+':'+j,{type:'para',tid:t.id,text:it[0]+': '+it[1]},'שמירת הפסקה')}</div>`).join(''):''}
  ${s.code?`<pre>${T(s.code)}</pre><button class="ghost cp" type="button">העתקה</button>`:''}
  ${s.gallery?`<div class="gal${s.gallery.length===1?' one':''}">${s.gallery.map(([f,c])=>`<figure><a href="${im(f)}" target="_blank" rel="noopener" aria-label="הגדלת התמונה (נפתח בלשונית חדשה)"><img src="${im(f)}" alt="${esc(c)}" loading="lazy"${VERT.has(f)?' class="v"':''}></a><figcaption>${T(c)}</figcaption></figure>`).join('')}</div>`:''}
- ${s.demo==='price'?PRICE_DEMO:''}
+ ${s.demo==='price'?PRICE_DEMO:''}${s.demo==='turnover'?TURN_DEMO:''}
  ${s.ex?`<div class="exc">${ic('quote')}<div><b style="display:block;font-size:14px">משפט לדוגמה</b>${T(s.ex)}</div></div>`:''}
  ${s.tip?`<div class="tipc">${ic('spark')}<div><b>טיפ:</b> ${T(s.tip)}</div></div>`:''}${s.warn?`<div class="warn">${T(s.warn)}</div>`:''}
  ${TL4[t.id+':'+i]?`<a class="toollink" href="#tool-${TL4[t.id+':'+i][0]}">${ic('templates')}<span><b>יש לזה כלי מוכן</b>${TL4[t.id+':'+i][1]}</span>${ic('arrow')}</a>`:''}${GLINK[t.id+':'+i]?glinkHTML(GLINK[t.id+':'+i]):''}${GO[t.id+':'+i]?`<div class="gonow"><span class="gi">${ic('rocket')}</span><div><b>${T('הצעד הבא [[שלך|שלך]]')}</b>${T(GO[t.id+':'+i])}${calBox(G(GO[t.id+':'+i]))}</div></div>`:''}${s.src?`<p class="src">מקור: ${T(s.src)} · נבדק בדצמבר 2026</p>`:''}</div>${pic}</section>`}
