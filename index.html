@@ -465,6 +465,7 @@ details.wk .task1{padding:12px 18px}
 .calb{margin-top:10px}.calb summary{cursor:pointer;display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;min-height:32px}.calb svg{width:18px;height:18px}
 .calin{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px;color:var(--ink)}.calin label{display:grid;gap:4px;font-size:14px}.calin input{min-height:40px}.calbt{display:flex;gap:8px;flex-wrap:wrap}.calbt .btn{min-height:40px;padding:6px 14px;font-size:14.5px}
 .gtip.calhint b{color:var(--brand2)}
+.gai{display:flex;gap:12px;align-items:flex-start;background:var(--sagebg);border-radius:14px;padding:14px 16px;margin-top:18px}.gai>div{flex:1;min-width:0}.gai p{margin:4px 0 8px}.gpr{white-space:pre-wrap;font-size:14px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 8px}
 .gcard{margin-bottom:14px;border-color:var(--lime);border-width:2px}
 .glist{display:grid;gap:10px}.gtip{display:flex;gap:10px;align-items:flex-start;background:var(--sagebg);border-radius:14px;padding:12px 14px;margin-bottom:14px}.gtip p{margin:0}
 .gmeta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--mute);margin:0 0 8px}.gh{font-size:19px;margin:20px 0 10px}
@@ -1094,17 +1095,20 @@ function tools(){
 let guideId='';
 const GLINK={'t9:0':'google','t9:1':'google','t9:2':'site','t9:4':'legal','t9:5':'seo','t10:3':'reels','t10:5':'insta','t8:0':'photo','t8:3':'photo','t7:4':'qr','t23:0':'ai','t23:4':'auto','t23:5':'ai','t24:1':'wa','t24:4':'auto','t2:0':'money'};
 function glinkHTML(id){const c=GUIDE.find(x=>x.id===id);if(!c)return '';return `<a class="toollink glink" href="#guide-${id}">${ic('map')}<span><b>להרחבה צעד אחרי צעד</b>במדריך המעשי: ${esc(c.title)}</span>${ic('arrow')}</a>`}
+function gPrompt(c){return G(`אני מאמן/ת כושר אישי/ת בישראל ואני רוצה לעשות את זה: "${c.title.replace(/ - צעד אחרי צעד$/,'')}". תדריך אותי צעד אחרי צעד, בעברית פשוטה - כל פעם צעד אחד, ואחרי כל צעד תחכה שאגיד שסיימתי. תתחיל בשאלות קצרות על המצב שלי (מה כבר יש לי ובאיזה טלפון ומחשב אני משתמש/ת), ותזהיר אותי לפני צעדים שאי אפשר לבטל.`)}
 function gDone(c){return c.steps.filter((_,j)=>S.gd[c.id+':'+j]).length}
 function guideList(){
  $('#main').innerHTML=head('המדריך המעשי',T('כל העבודה הטכנית, מפורקת לצעדים. [[עובר|עוברת]] פרק אחרי פרק, ומסמנים מה כבר נעשה.'))+`<div class="gtip">${ic('spark')}<p>${T('לא חייבים לעשות הכל לבד: עם מנוי Claude (כ-20 דולר בחודש) אפשר לבקש ממנו לבצע את הצעדים יחד [[איתך|איתך]], על המחשב [[שלך|שלך]] ובאישור [[שלך|שלך]] בכל צעד.')}</p></div>
  <div class="glist">${GUIDE.map((c,i)=>{const d=gDone(c),n=c.steps.length;return `<a class="toolc" href="#guide-${c.id}"><span class="lic">${ic(c.icon)}</span><span><b>${i+1}. ${esc(c.title)}</b><span>${esc(c.time)} · ${d===n?'הושלם':d?`${d} מתוך ${n} צעדים`:`${n} צעדים`}</span></span>${ic('arrow')}</a>`}).join('')}</div>
- <p class="note" style="margin-top:16px">המדריך הוא מידע כללי. שמות תפריטים ומסכים בכלים משתנים מדי פעם - אם משהו לא נמצא בדיוק במקום, אפשר לשאול את Claude.</p>`}
+ <p class="note" style="margin-top:16px">המדריך כאן כללי - הוא נותן את התמונה ואת סדר הפעולות. לליווי מלא, צעד אחרי צעד ומותאם בדיוק למצב שלכם, מבקשים מ-Claude, מ-ChatGPT או מכל עוזר AI שאתם עובדים איתו - בכל פרק יש פרומפט מוכן להעתקה. שמות תפריטים ומסכים בכלים משתנים מדי פעם, והעוזר יודע להתאים.</p>`}
 function guideChap(){const i=GUIDE.findIndex(x=>x.id===guideId);if(i<0)return go('guide');const c=GUIDE[i],nx=GUIDE[i+1];
  const draw=()=>{const d=gDone(c),n=c.steps.length;
  $('#main').innerHTML=`<p class="note" style="margin:0 0 6px">המדריך המעשי · פרק ${i+1} מתוך ${GUIDE.length}</p>`+head(c.title,T(c.intro))+`<p class="gmeta">${ic('clock')}${esc(c.time)}<span aria-live="polite">· ${d} מתוך ${n} צעדים בוצעו</span></p>
  <h2 class="gh">מה צריך</h2><div class="gtools">${c.tools.map(([a,b])=>`<div><b>${esc(a)}</b><span>${T(b)}</span></div>`).join('')}</div>
  <h2 class="gh">צעד אחרי צעד</h2><ol class="gsteps">${c.steps.map((st,j)=>`<li><label><input type="checkbox" data-gs="${c.id}:${j}" ${S.gd[c.id+':'+j]?'checked':''}><span class="gn" aria-hidden="true">${j+1}</span><span>${T(st)}</span></label></li>`).join('')}</ol>
+ <div class="gai">${ic('spark')}<div><b>רוצים מדריך מלא, צעד אחרי צעד?</b><p>${T('המדריך כאן כללי. [[העתק|העתיקי]] את הבקשה ל-Claude, ל-ChatGPT או לכל עוזר AI שאת/ה [[עובד|עובדת]] איתו - והוא ידריך [[אותך|אותך]] מסך אחרי מסך, ויענה על כל שאלה בדרך.')}</p><pre class="gpr">${esc(gPrompt(c))}</pre><button class="ghost cpg" type="button" data-cp="${esc(gPrompt(c))}">${ic('copy')}העתקת הבקשה</button></div></div>
  ${calBox('המדריך המעשי: '+c.title)}<div class="gnav"><a class="btn ghost" href="#guide">לכל הפרקים</a>${nx?`<a class="btn" href="#guide-${nx.id}">לפרק הבא: ${esc(nx.title)}</a>`:''}</div>`;
+ $$('.cpg').forEach(b=>b.onclick=()=>{const tx=b.dataset.cp;navigator.clipboard?navigator.clipboard.writeText(tx).then(()=>toast('הועתק - מדביקים בצ\'אט עם העוזר'),()=>toast('אפשר לסמן ולהעתיק ידנית')):toast('אפשר לסמן ולהעתיק ידנית')});
  $$('[data-gs]').forEach(b=>b.onchange=()=>{S.gd[b.dataset.gs]=b.checked;if(!b.checked)delete S.gd[b.dataset.gs];save();const y=scrollY;draw();scrollTo(0,y);const e=$(`[data-gs="${b.dataset.gs}"]`);if(e)e.focus()})};draw()}
 function tool(){const f={price:toolPrice,health:toolHealth,terms:toolTerms,calc:toolCalc,progress:toolProgress}[toolId];if(!f)return go('tools');f()}
 
