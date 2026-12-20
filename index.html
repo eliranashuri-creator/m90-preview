@@ -576,7 +576,7 @@ function rel(id){const a=S.answers;if(!a)return'rec';const few=a.clients==='0'||
  const R={t1:a.stage==='new'?'must':'rec',t2:a.tax!=='murshe'||a.stage==='new'?'must':'rec',t3:a.stage==='new'||a.work!=='gym'?'must':'rec',t4:a.work!=='indep'?'must':'rec',t5:few?'must':'rec',
  t6:a.places.length===1&&a.places[0]==='online'?'skip':(a.places.some(p=>p==='home'||p==='park')?'must':'rec'),t7:'must',t8:a.clients==='16+'?'rec':'must',t9:'must',t10:a.goals.includes('more')?'must':'rec',
  t11:few?'must':'rec',t12:a.goals.includes('indep')?'must':'rec',t13:'must',t14:'must',t15:a.goals.includes('price')?'must':'rec',t16:none?'skip':'rec',t17:a.goals.includes('groups')?'must':'rec',
- t18:a.clients==='16+'?'must':(none?'skip':'rec'),t19:'rec',t20:none?'rec':'must',t21:a.places.includes('online')?'must':'rec',t22:'must',t23:a.tech==='low'?'must':'rec',t24:a.goals.includes('more')||few?'must':'rec'};return R[id]||'rec'}
+ t18:a.clients==='16+'?'must':(none?'skip':'rec'),t19:'rec',t20:none?'rec':'must',t21:a.places.includes('online')?'must':'rec',t22:'must',t23:a.tech==='low'?'must':'rec',t24:a.goals.includes('more')||few?'must':'rec',t25:a.stage==='new'?'must':'rec'};return R[id]||'rec'}
 const BL={must:'חשוב לך',rec:'מומלץ',skip:'אפשר לדלג'};
 const badge=id=>{const r=rel(id);return `<span class="badge b-${r}">${BL[r]}</span>`};
 const dose=()=>({2:15,4:25,6:40})[S.answers.time]||20;
@@ -634,7 +634,7 @@ function home(){
  <div><h2>הקורס לימד אתכם לאמן. אף אחד לא לימד אתכם לבנות עסק.</h2><p class="note" style="font-size:18px">ושם, בדיוק בפער הזה, נתקעים רוב המאמנים והמאמנות הטובים. זה לא חוסר כישרון - זה פשוט החלק שלא מלמדים. עד עכשיו.</p></div>
  <div class="plist">
   <div><span class="ic">${ic('phone')}</span><span>אתם יודעים להוציא מאדם את המיטב באימון - אבל לא בטוחים איך לגרום לו להתקשר מלכתחילה.</span></div>
-  <div><span class="ic">${ic('ban')}</span><span>פליירים, מגנט על הרכב, מודעה בפייסבוק - והטלפון לא צלצל.</span></div>
+  <div><span class="ic">${ic('ban')}</span><span>מעלים רילסים ופוסטים, מקבלים לייקים - והטלפון לא מצלצל.</span></div>
   <div><span class="ic">${ic('tag')}</span><span>לא נעים לבקש את מה שמגיע, אז מורידים מחיר. שוב.</span></div>
   <div><span class="ic">${ic('pin')}</span><span>שעות בפקקים בין אימונים, ובסוף החודש נשאר פחות ממה שחשבתם.</span></div>
   <div><span class="ic">${ic('repeat')}</span><span>ותיקים בתחום? יש מתאמנים, אבל היומן אף פעם לא באמת מלא, והמחיר תקוע כבר שנים.</span></div>
@@ -676,7 +676,7 @@ function home(){
 <section class="band"><div class="wrap">
  <h2>מה יהיה לכם ביד אחרי 30 יום</h2>
  <p class="note" style="font-size:18px">לא עוד ידע תיאורטי. דברים מוכנים, שעובדים בשבילכם כבר מהחודש הראשון:</p>
- <div class="outc">${['תיק עסק מסודר ותנאי שירות של עמוד אחד','פרופיל עסק בגוגל עם תמונות ובקשות לביקורות','הצעה חדה ומשפט מיצוב שמזהים אתכם בו','מחירון מעוצב עם סדרה מומלצת','תסריט לשיחת מכירה ותשובות להתנגדויות','תשובות מהירות בוואטסאפ ורצף מעקב לפניות','מחירון, הצהרת בריאות ותנאי שירות עם הלוגו שלכם, מוכנים להורדה'].map(x=>`<div><span class="ic">${ic('check')}</span><span>${x}</span></div>`).join('')}</div>
+ <div class="outc">${['פרופיל אינסטגרם שמביא פניות: רילסים עם פתיחה חזקה, סטוריז והדגשות','שעת צילום שבועית אחת ששווה 3 רילסים','תיק עסק מסודר ותנאי שירות של עמוד אחד','פרופיל עסק בגוגל עם תמונות ובקשות לביקורות','הצעה חדה ומשפט מיצוב שמזהים אתכם בו','מחירון מעוצב עם סדרה מומלצת','תסריט לשיחת מכירה ותשובות להתנגדויות','תשובות מהירות בוואטסאפ ורצף מעקב לפניות','מחירון, הצהרת בריאות ותנאי שירות עם הלוגו שלכם, מוכנים להורדה'].map(x=>`<div><span class="ic">${ic('check')}</span><span>${x}</span></div>`).join('')}</div>
  <div class="founder"><span class="ic" style="color:var(--brand);flex:none">${ic('handshake')}</span><div><b style="font-size:18px">מי בנה את המסלול?</b><p style="margin:6px 0 0">מי שניהל בעצמו עסק של מאמני כושר אישיים, ושמאמנים פונים אליו עד היום כדי להתייעץ על שיווק. כל מה שעבד בשטח - ומה שלא עבד - נכנס לכאן.</p></div></div>
 </div></section>
 
