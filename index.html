@@ -250,6 +250,7 @@ pre{background:var(--bg);border-radius:14px;padding:16px;white-space:pre-wrap;fo
 .exc{display:flex;gap:10px;align-items:flex-start;background:var(--sky);border-radius:14px;padding:12px 14px;margin-top:10px;font-size:17px}
 .exc svg{color:var(--brand2)}
 .abar{position:sticky;bottom:0;background:var(--paper);border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:12px max(3vw,16px) calc(12px + env(safe-area-inset-bottom,0px));margin:24px calc(-1*max(3vw,16px)) 0}
+.apos{flex:1 0 100%;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;color:var(--mute)}.seg.sm{margin:0;flex:1;max-width:none;gap:4px}.seg.sm i{height:6px}#spos{white-space:nowrap}
 .abar .l{display:flex;gap:8px}
 .abtn{background:var(--paper);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);font-weight:600;min-height:44px}
 .abtn[aria-pressed=true] svg{color:var(--brand2)}
@@ -678,14 +679,14 @@ function lessonView(){const t=ALL.find(x=>x.id===lesson);if(!t)return go('today'
  ${t.intro?`<p class="lintro" style="margin-bottom:16px">${T(t.intro)}</p>`:''}
  <div class="deck" id="deck" tabindex="0" aria-label="שקפי השיעור, אפשר לעבור עם החצים">${all.map((s,i)=>slideHTML(t,s,i,all.length)).join('')}</div>
  <p class="wm">רישיון אישי: ${esc(S.email||'')}</p>
- <div class="abar"><div class="l"><button class="abtn" id="prv">הקודם</button><button class="abtn" id="mk" aria-pressed="${!!S.read[t.id]}">${ic('check')}${S.read[t.id]?'נקרא':'סימון כנקרא'}</button></div><button class="fin" id="nxt">הבא ${ic('arrow')}</button></div>`;
+ <div class="abar"><div class="apos"><span class="seg sm" aria-hidden="true">${all.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span><span id="spos" aria-live="polite">שקף 1 מתוך ${all.length}</span></div><div class="l"><button class="abtn" id="prv">הקודם</button><button class="abtn" id="mk" aria-pressed="${!!S.read[t.id]}">${ic('check')}${S.read[t.id]?'נקרא':'סימון כנקרא'}</button></div><button class="fin" id="nxt">הבא ${ic('arrow')}</button></div>`;
  bindBm();
  const tb=$('#tb');if(tb)tb.onclick=()=>$('#tree').classList.add('open');
  $$('[data-hwk]').forEach(c=>c.onchange=()=>{if(c.checked){S.hw[c.dataset.hwk]=Date.now();touch();toast(G('נשמר. זה הצעד שעושה את השינוי.'))}else delete S.hw[c.dataset.hwk];save()});
  $('#mk').onclick=()=>{if(S.read[t.id])delete S.read[t.id];else{S.read[t.id]=Date.now();touch()}save();app('lesson')};
  const deck=$('#deck'),items=[...deck.children];let idx=0;
  const goTo=i=>{if(i<0)return;if(i>=items.length){finish(t);return}const rm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';const hh=($('.ahead')||{offsetHeight:70}).offsetHeight+12,tp=deck.getBoundingClientRect().top;if(tp<hh)window.scrollBy({top:tp-hh,behavior:'auto'});deck.style.height=items[i].offsetHeight+'px';deck.scrollBy({left:items[i].getBoundingClientRect().right-deck.getBoundingClientRect().right,behavior:rm})};
- const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){idx=items.indexOf(e.target);deck.style.height=e.target.offsetHeight+'px';$$('.seg i').forEach((p,j)=>p.classList.toggle('on',j<=idx));$('#nxt').innerHTML=(idx===items.length-1?'סיימתי - לשיעור הבא ':'הבא ')+ic('arrow')}}),{root:deck,threshold:[.6]});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){idx=items.indexOf(e.target);deck.style.height=e.target.offsetHeight+'px';document.querySelectorAll('.seg').forEach(g=>[...g.children].forEach((p,j)=>p.classList.toggle('on',j<=idx)));$('#spos').textContent=`שקף ${idx+1} מתוך ${items.length}`;$('#nxt').innerHTML=(idx===items.length-1?'סיימתי - לשיעור הבא ':'הבא ')+ic('arrow')}}),{root:deck,threshold:[.6]});
  items.forEach(x=>io.observe(x));deck.style.height=items[0].offsetHeight+'px';if('ResizeObserver' in window){const ro=new ResizeObserver(()=>{if(document.contains(deck))deck.style.height=items[idx].offsetHeight+'px'});items.forEach(x=>ro.observe(x))}
  $('#nxt').onclick=()=>goTo(idx+1);$('#prv').onclick=()=>goTo(idx-1);
  let tx=0,ty=0;deck.addEventListener('touchstart',e=>{tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});deck.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-tx,dy=e.changedTouches[0].clientY-ty;if(Math.abs(dx)>70&&Math.abs(dx)>Math.abs(dy)*2.5)goTo(dx>0?idx+1:idx-1)},{passive:true});
