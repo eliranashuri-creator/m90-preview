@@ -99,10 +99,10 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .lp-cta{min-height:56px;padding:12px 26px;font-size:18px;box-shadow:0 10px 30px #d0e87340}
 .lp-trust{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 18px;color:#dcefe7;font-size:15px}.lp-trust li{display:flex;gap:6px;align-items:center}.lp-trust svg{color:var(--lime);width:18px;height:18px}
 .lp-hvis{position:relative;min-height:520px}
-.lp-phone{position:absolute;inset-inline-start:8%;top:0;width:min(250px,48%);border-radius:34px;border:8px solid #0a1f1a;background:#0a1f1a;box-shadow:0 30px 60px #0008;overflow:hidden;transform:rotate(-3deg)}.lp-phone img{display:block;width:100%;height:auto}
-.lp-doc{position:absolute;inset-inline-end:4%;top:70px;width:min(270px,52%);border-radius:10px;box-shadow:0 30px 60px #0007;transform:rotate(4deg);background:#fff}
-.lp-badge{position:absolute;display:inline-flex;gap:6px;align-items:center;background:#fff;color:var(--brand);font-weight:800;font-size:14px;padding:8px 12px;border-radius:30px;box-shadow:0 10px 24px #0005}.lp-badge svg{width:16px;height:16px;color:#d63a1c}
-.lp-badge.b1{inset-inline-end:0;bottom:40px}.lp-badge.b2{inset-inline-start:0;top:46%}
+.lp-phone{position:absolute;z-index:2;inset-inline-start:4%;top:0;width:min(250px,46%);border-radius:34px;border:8px solid #0a1f1a;background:#0a1f1a;box-shadow:0 30px 60px #0008;overflow:hidden;transform:rotate(-2deg)}.lp-phone img{display:block;width:100%;height:auto}
+.lp-doc{position:absolute;z-index:1;inset-inline-end:0;top:96px;width:min(240px,42%);border-radius:10px;box-shadow:0 30px 60px #0007;transform:rotate(3deg);background:#fff}
+.lp-badge{position:absolute;z-index:3;display:inline-flex;gap:6px;align-items:center;background:#fff;color:var(--brand);font-weight:800;font-size:14px;padding:8px 12px;border-radius:30px;box-shadow:0 10px 24px #0005}.lp-badge svg{width:16px;height:16px;color:#d63a1c}
+.lp-badge.b1{inset-inline-end:2%;bottom:24px}.lp-badge.b2{inset-inline-end:4%;top:28px}
 .lp-stats{background:var(--lime);color:var(--brand);padding:18px max(5vw,16px)}.lp-stats .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;text-align:center}
 .lp-stats b{display:block;font-size:clamp(26px,3.4vw,38px);font-weight:900;line-height:1.1}.lp-stats span{font-size:14px;font-weight:600}
 .lp-tline{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:t}
@@ -138,7 +138,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .lp-friend{margin-top:14px;border:2px dashed #c9d6cf;border-radius:16px;padding:14px;text-align:start}.lp-friend b{display:flex;gap:6px;align-items:center}.lp-friend p{margin:4px 0 10px;font-size:14.5px;color:#4e665e}.lp-friend .btn{border:2px solid var(--brand);color:var(--brand);background:transparent;min-height:44px}
 .lp-final{background:linear-gradient(0deg,#062820e8,#062820cc),url(img/v2/hero.jpg) center/cover;color:#fff;text-align:center}.lp-final h2{color:#fff;max-width:900px;margin:0 auto}.lp-final .lp-buy{justify-content:center}.lp-fsub{display:flex;gap:6px;justify-content:center;align-items:center;color:#dcefe7;margin:0}.lp-fsub svg{color:var(--lime)}
 @media (max-width:980px){.lp-tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.lp-stats .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:760px){.lp-hgrid,.lp-ggrid{grid-template-columns:minmax(0,1fr)}.lp-hvis{min-height:400px;margin-top:6px}.lp-phone{width:46%;inset-inline-start:6%}.lp-doc{width:50%;top:40px}.lp-badge.b2{top:auto;bottom:4px}
+@media (max-width:760px){.lp-hgrid,.lp-ggrid{grid-template-columns:minmax(0,1fr)}.lp-hvis{min-height:400px;margin-top:6px}.lp-phone{width:46%;inset-inline-start:4%}.lp-doc{width:42%;top:70px}.lp-badge{font-size:12.5px;padding:6px 10px}.lp-badge.b2{top:16px}.lp-badge.b1{bottom:8px}
 .lp-mgrid,.lp-fgrid,.lp-obj{grid-template-columns:minmax(0,1fr)}.lp-stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.lp-stats .wrap>div:last-child{grid-column:1/-1}.lp-gl{grid-template-columns:minmax(0,1fr)}.lp-buy .lp-cta{width:100%}}
 @media (max-width:420px){.lp-tgrid{grid-template-columns:minmax(0,1fr)}}
 .faq{max-width:820px}.faq details{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{font-weight:700;cursor:pointer;min-height:32px}.faq p{margin:.6em 0 0;color:var(--mute)}
