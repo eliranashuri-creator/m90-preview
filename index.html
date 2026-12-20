@@ -991,7 +991,7 @@ const TOOLS=[
  ['health','shield','הצהרת בריאות','טופס קליטה מלא עם הלוגו [[שלך|שלך]]: פרטים, רקע ומטרות, שאלון בריאות וחתימה.','t3'],
  ['terms','file','תנאי שירות בעמוד אחד','בוחרים אילו סעיפים להכניס ומשנים ערכים - ומקבלים מסמך מסודר לחתימה.','t3'],
  ['calc','chart','מחשבון הכנסה ותקרת עוסק פטור','הכנסה שנתית, אחוז מהתקרה, רווח חודשי משוער, וכמה אימונים צריך כדי להגיע ליעד [[שלך|שלך]].','t2'],
- ['progress','growth','כרטיס התקדמות מתאמן','יעדים, מדידות שבוחרים בעצמך וסימון אימונים - להדפסה ולמעבר משותף פעם בחודש.','t20']];
+ ['progress','growth','כרטיס התקדמות מתאמן','יעדים, מדדי כושר, שקילה והיקפים (בהסכמה) וסימון אימונים - להדפסה ולמעבר משותף פעם בחודש.','t20']];
 const PAL={green:['#152E29','#D0E873'],navy:['#14213D','#FCA311'],black:['#111111','#E63946'],teal:['#0F4C5C','#F4A259'],purple:['#3D2C8D','#C2F970'],sand:['#5B4636','#E9C46A']};
 const PALN={green:'ירוק וליים',navy:'כחול וכתום',black:'שחור ואדום',teal:'טורקיז ואפרסק',purple:'סגול וליים',sand:'חום וזהב'};
 const bcol=()=>PAL[S.brand.pal||'green'];
@@ -1042,7 +1042,7 @@ const DOCCSS=`.doc{-webkit-text-size-adjust:100%;text-size-adjust:100%;width:794
 .minor{margin-top:10px;padding:12px 14px;border:1px dashed #c4c9c1;border-radius:10px}.dfoot{margin-top:24px;font-size:12.5px;color:#5b6560}
 .tl{margin:0}.tli{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;font-size:16.5px}.tn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;margin-top:1px}
 .gl{display:flex;gap:12px;align-items:center;margin-bottom:12px}.gn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none}.ln{flex:1;border-bottom:1px solid #9aa39d;height:24px}
-.dots{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}.dots span{border:2px solid #cfd3cc;border-radius:10px;height:46px;display:grid;place-items:center;color:#5b6560;font-size:13px}
+.dots{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}.dots span{border:2px solid #cfd3cc;border-radius:10px;height:40px;display:grid;place-items:center;color:#5b6560;font-size:13px}
 .wa{-webkit-text-size-adjust:100%;width:540px;min-height:675px;background:#fff;color:#1d2420;font-family:Rubik,Arial,sans-serif;direction:rtl;text-align:right;box-sizing:border-box;padding:0 0 22px;font-size:15px;line-height:1.45}
 .wa *{box-sizing:border-box}.wah{padding:26px 28px 22px;display:flex;gap:14px;align-items:center}.wah .dlogo{max-height:56px;max-width:120px}.wah .dlw{padding:6px;border-radius:12px}.wah b{display:block;font-size:22px;font-weight:800;line-height:1.15}.wah small{display:block;font-size:13px;opacity:.85}
 .wat{font-size:24px;font-weight:800;margin:20px 28px 12px}.war{display:grid;gap:8px;padding:0 28px}.war>div{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:#f3f3ee}.war>div.rec{padding-top:18px}
@@ -1215,21 +1215,25 @@ function toolCalc(){const D=S.tools.calc||(S.tools.calc={});const df={price:150,
  $$('[data-f]').forEach(e=>e.oninput=()=>{D[e.dataset.f]=numV(e.value);save();$('#cout').innerHTML=out()});bindReset(toolCalc)}
 
 /* --- progress card --- */
-function toolProgress(){const D=S.tools.progress||(S.tools.progress={});const df={goals:3,rows:12,m1:'משקל בתרגיל מרכזי',m2:'סבולת (דקות / חזרות)',m3:'היקף מותניים',client:''};Object.keys(df).forEach(k=>{if(D[k]==null)D[k]=df[k]});
+function toolProgress(){const D=S.tools.progress||(S.tools.progress={});const df={goals:3,rows:12,m1:'משקל בתרגיל מרכזי',m2:'סבולת (דקות / חזרות)',m3:'קימות מכיסא ב-30 שניות',client:'',body:true,freq:'4',circ:'מותניים, ירכיים, חזה, זרוע, ירך'};Object.keys(df).forEach(k=>{if(D[k]==null)D[k]=df[k]});
  const prev=()=>{const [a,c]=bcol();const sec=(n,t)=>`<div class="hsec"><span style="background:${a}">${n}</span>${t}</div>`;
   return `<div id="doc" class="doc">${docHead('כרטיס התקדמות')}<div class="hf"><span>שם המתאמן/ת: ${D.client?`<b>${esc(D.client)}</b>`:'<i></i>'}</span><span>תאריך התחלה:<i></i></span></div>
  ${sec(1,'היעדים שלנו')}${Array.from({length:+D.goals},(_,i)=>`<div class="gl"><span class="gn" style="background:${c};color:${a}">${i+1}</span><span class="ln"></span><span class="bx">☐</span></div>`).join('')}
- ${sec(2,'מדידות - פעם בחודש')}<table class="ht"><thead><tr><th style="width:110px">תאריך</th><th>${esc(D.m1)}</th><th>${esc(D.m2)}</th><th>${esc(D.m3)}</th><th style="width:130px">איך מרגישים, 1 עד 10</th></tr></thead><tbody>${Array.from({length:4},()=>'<tr><td style="height:34px"></td><td></td><td></td><td></td><td></td></tr>').join('')}</tbody></table>
- ${sec(3,'אימונים')}<div class="dots">${Array.from({length:+D.rows*2},(_,i)=>`<span>${i+1}</span>`).join('')}</div>
+ ${sec(2,'מדדי כושר')}<table class="ht"><thead><tr><th style="width:110px">תאריך</th><th>${esc(D.m1)}</th><th>${esc(D.m2)}</th><th>${esc(D.m3)}</th><th style="width:130px">איך מרגישים, 1 עד 10</th></tr></thead><tbody>${Array.from({length:4},()=>'<tr><td style="height:34px"></td><td></td><td></td><td></td><td></td></tr>').join('')}</tbody></table>
+ ${D.body?(()=>{const cs=String(D.circ||'').split(/[,،]/).map(x=>x.trim()).filter(Boolean).slice(0,6);return sec(3,`שקילה והיקפים - כל ${esc(D.freq||'4')} שבועות`)+`<table class="ht"><thead><tr><th style="width:96px">תאריך</th><th>משקל (ק"ג)</th>${cs.map(x=>`<th>${esc(x)} (ס"מ)</th>`).join('')}</tr></thead><tbody>${Array.from({length:5},()=>`<tr><td style="height:30px"></td><td></td>${cs.map(()=>'<td></td>').join('')}</tr>`).join('')}</tbody></table><p class="dfoot" style="margin-top:6px">רק בהסכמת המתאמן/ת. אפשר לבחור רק חלק מהמדדים, או לוותר עליהם.</p>`})():''}
+ ${sec(D.body?4:3,'אימונים')}<div class="dots">${Array.from({length:+D.rows*2},(_,i)=>`<span>${i+1}</span>`).join('')}</div>
  <p class="dfoot">עוברים על הכרטיס יחד פעם בחודש, 5 דקות בסוף אימון. התקדמות שרואים בעיניים - שומרת על מוטיבציה.</p>${docFoot()}</div>`};
  const upd=()=>{$('#docw').innerHTML=prev();fitDoc()};
  const render=()=>{$('#main').innerHTML=backT()+head('כרטיס התקדמות מתאמן',T('מדפיסים, נותנים למתאמן, ועוברים עליו יחד פעם בחודש. מתאמן שרואה התקדמות - נשאר.'))+brandBox()+`<div class="tl2"><div class="eds"><section class="panel ed"><h3 class="eh">התאמה</h3>
  <label>שם המתאמן/ת (לא חובה - אפשר להשאיר ריק ולמלא ביד)<input data-t="client" value="${esc(D.client)}" maxlength="30"></label>
  <div class="prg"><label>מספר יעדים<input data-n="goals" value="${D.goals}" inputmode="numeric" maxlength="1"></label><label>משבצות אימון (זוגות)<input data-n="rows" value="${D.rows}" inputmode="numeric" maxlength="2"></label></div>
- <p class="note" style="margin:8px 0 4px">מה מודדים (3 מדדים)</p>${[1,2,3].map(i=>`<label>מדד ${i}<input data-t="m${i}" value="${esc(D['m'+i])}" maxlength="30"></label>`).join('')}${resetL('progress')}</section></div>
+ <p class="note" style="margin:8px 0 4px">מדדי כושר (3 מדדים)</p>${[1,2,3].map(i=>`<label>מדד ${i}<input data-t="m${i}" value="${esc(D['m'+i])}" maxlength="30"></label>`).join('')}</section>
+ <section class="panel ed"><h3 class="eh">שקילה והיקפים</h3><label class="opt"><input type="checkbox" id="bodyOn" ${D.body?'checked':''}>להוסיף טבלת שקילה ומדידת היקפים</label>
+ <div class="prg"><label>כל כמה שבועות<input data-t="freq" value="${esc(D.freq)}" inputmode="numeric" maxlength="2"></label></div><label>אילו היקפים (מופרדים בפסיק, עד 6)<input data-t="circ" value="${esc(D.circ)}" maxlength="80"></label>
+ <p class="note" style="margin:6px 0 0">${T('רק בהסכמת המתאמן. מי שלא רוצה להישקל - לא שוקלים, ומסתפקים במדדי הכושר.')}</p>${resetL('progress')}</section></div>
  <div class="pvw"><div id="docw" class="docw"></div><div class="tbar"><button class="pri" type="button" id="pdfB">${ic('file')}הורדת PDF</button><button class="ghost" type="button" id="prnB">הדפסה</button></div></div></div>`;
  upd();watchFit();bindBrand(full=>full?render():upd());$('#pdfB').onclick=e=>toPDF($('#doc'),'כרטיס התקדמות'+(D.client?' - '+D.client:''),e.currentTarget);$('#prnB').onclick=()=>printDoc($('#doc'));
- $$('[data-t]').forEach(e=>e.oninput=()=>{D[e.dataset.t]=e.value;save();upd()});
+ $$('[data-t]').forEach(e=>e.oninput=()=>{D[e.dataset.t]=e.value;save();upd()});$('#bodyOn').onchange=e=>{D.body=e.target.checked;save();upd()};
  $$('[data-n]').forEach(e=>e.oninput=()=>{const lim=e.dataset.n==='goals'?[1,5]:[4,16];const v=numV(e.value);if(!v)return;D[e.dataset.n]=Math.max(lim[0],Math.min(lim[1],v));save();upd()});
  $$('[data-n]').forEach(e=>e.onblur=()=>{e.value=D[e.dataset.n]});bindReset(toolProgress)};
  render()}
