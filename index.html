@@ -38,7 +38,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .mhead{position:absolute;inset-inline:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px max(5vw,16px)}
 .logo{display:flex;gap:10px;align-items:center;font-weight:900;font-size:22px;text-decoration:none;color:#fff;letter-spacing:-.02em}
 .logo b{background:var(--lime);color:var(--brand);border-radius:8px;padding:0 7px}
-.hero{position:relative;min-height:min(92vh,760px);display:flex;align-items:flex-end;color:#fff;background:#0b3d33 url(img/hero-trainer-park.jpg) center/cover}
+.hero{position:relative;min-height:min(92vh,760px);display:flex;align-items:flex-end;color:#fff;background:#0b3d33 url(img/v2/hero.jpg) 30% center/cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#062820f0 0%,#062820c0 45%,#06282020 80%),linear-gradient(0deg,#062820 0%,transparent 40%)}
 .hero .wrap{position:relative;z-index:2;width:100%}
 .hero .in{max-width:620px}
@@ -486,6 +486,9 @@ details.wk .task1{padding:12px 18px}
 .phone img{display:block;width:100%;height:auto;border-radius:24px;aspect-ratio:1/2;object-fit:cover;object-position:top}
 .sccap{display:none}.scsh{display:none!important}
 @media(max-width:860px){.sc{grid-template-columns:minmax(0,1fr);gap:16px}.scs{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;padding:4px 2px 8px}.scs button{min-height:48px;padding:8px 14px;align-items:center;border-color:var(--line);background:var(--paper)}.scs button .scd{display:none}.scs .scl{display:none}.scs .scsh{display:block!important}.scs b{font-size:15px;white-space:nowrap}.scn{width:28px;height:28px;font-size:14px}.sccap{display:block;text-align:center;font-size:16px;margin:14px auto 0;max-width:340px}.phone{max-width:270px}}
+.shead{display:flex;gap:20px;align-items:center;margin-bottom:6px}.sht{flex:1;min-width:0}.sill{flex:none;width:clamp(110px,20%,170px);height:auto;aspect-ratio:1;border-radius:22px;background:#F7F6F0;order:2}
+@media(max-width:600px){.shead{flex-direction:column;align-items:stretch;gap:10px}.sill{order:0;width:140px;align-self:center}}
+.lthumb{width:52px;height:52px;border-radius:12px;flex:none;object-fit:cover;background:#F7F6F0}
 </style>
 
 <div id="root" dir="rtl" lang="he">
@@ -518,7 +521,7 @@ const G=t=>{let s=String(t);const f=S.answers&&S.answers.gender==='f';
  s=s.replace(/([\u05d0-\u05ea]+)\/([\u05d4\u05ea\u05d9])(?![\u05d0-\u05ea])/g,(m,a,b)=>KEEP.includes(m)?m:(f?a+b:a));return s};
 const T=t=>esc(G(t));
 const ALL=PARTS.flatMap(p=>p.topics.map(t=>({...t,part:p,...(EXTRA[t.id]||{})})));
-const PIMG={a:'trainer-planning',b:'f/home-training',c:'f/photo-day',d:'couple-training',e:'f/senior-strength'};
+const PIMG={a:'v2/stage-a',b:'v2/stage-b',c:'v2/stage-c',d:'v2/stage-d',e:'v2/stage-e'};
 function toast(m){const el=$('#toast');el.innerHTML=ic('check')+esc(m);el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
 const fmt=d=>d.toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'});
 
@@ -666,11 +669,11 @@ function home(){
 <section class="band"><div class="wrap">
  <h2>בשטח, לא בתיאוריה</h2>
  <div class="mosaic">
-  <figure><img src="img/group-park.jpg" alt="קבוצת בוקר מתאמנת בפארק עם מאמן" loading="lazy"><figcaption>בונים קבוצה</figcaption></figure>
-  <figure><img src="img/home-training.jpg" alt="מאמנת מלווה מתאמן מבוגר באימון בבית" loading="lazy"><figcaption>אימון בבית המתאמן</figcaption></figure>
-  <figure><img src="img/f/teens-prep.jpg" alt="מאמנת עם נוער בספרינטים במסלול ריצה" loading="lazy"><figcaption>נוער לפני צבא</figcaption></figure>
-  <figure><img src="img/studio-small.jpg" alt="סטודיו אימונים קטן ומואר" loading="lazy"><figcaption>סטודיו שעומד ריק</figcaption></figure>
-  <figure><img src="img/senior-strength.jpg" alt="מתאמנת מבוגרת עם משקולות ומאמנת" loading="lazy"><figcaption>כוח בכל גיל</figcaption></figure>
+  <figure><img src="img/v2/cover-t17.jpg" alt="מאמן מוביל קבוצה קטנה בפארק בשקיעה" loading="lazy"><figcaption>בונים קבוצה</figcaption></figure>
+  <figure><img src="img/v2/cover-t13.jpg" alt="מאמן בודק שיווי משקל של מתאמנת בסלון ביתה" loading="lazy"><figcaption>אימון היכרות בבית</figcaption></figure>
+  <figure><img src="img/v2/cover-t10.jpg" alt="מאמנת מצלמת את עצמה בטלפון על חצובה" loading="lazy"><figcaption>מצלמים רילס</figcaption></figure>
+  <figure><img src="img/v2/cover-t12.jpg" alt="מאמנת ופיזיותרפיסט לוחצים ידיים בקליניקה" loading="lazy"><figcaption>שיתופי פעולה</figcaption></figure>
+  <figure><img src="img/v2/cover-t5.jpg" alt="מאמן מאמן גבר מבוגר עם משקולות בסלון" loading="lazy"><figcaption>כוח בכל גיל</figcaption></figure>
  </div></div></section>
 
 <section class="band"><div class="wrap">
@@ -736,7 +739,7 @@ function drawQ(){const q=Q[qi],f=draft.gender==='f',GG=t=>esc(String(t).replace(
 
 /* app shell */
 const IMGS=['hero-trainer-park','trainer-planning','home-training','photo-day','couple-training','group-park','senior-strength','studio-small','teens-prep'];
-const TIMG={t3:'home-training',t5:'senior-strength',t6:'hero-trainer-park',t8:'photo-day',t12:'studio-small',t16:'home-training',t17:'group-park',t20:'senior-strength',t21:'teens-prep',t24:'couple-training'};
+const TIMG=Object.fromEntries(Array.from({length:25},(_,k)=>['t'+(k+1),'v2/cover-t'+(k+1)]));
 const PIC={a:'layers',b:'users',c:'megaphone',d:'coins',e:'heart'};
 let openParts=null;
 function pct(){const tasks=myTasks();const r=ALL.filter(t=>S.read[t.id]).length/ALL.length,c=tasks.filter(t=>S.checks[t.id]).length/tasks.length;return Math.round((r+c)/2*100)}
@@ -812,7 +815,7 @@ function path(){const nx=todayLessons()[0];const rd=ALL.filter(t=>S.read[t.id]).
  <div id="hits" class="hits panel" hidden style="margin-bottom:14px"></div>
  <div id="stages">${PARTS.map((p,k)=>{const pr=p.topics.filter(t=>S.read[t.id]).length,mins=p.topics.reduce((a,t)=>a+t.mins,0);const isCur=nx&&nx.part.id===p.id;
  return `<details class="pstage" ${isCur||(!nx&&k===0)?'open':''}><summary><span class="lic">${ic(PIC[p.id]||'layers')}</span><span><b>שלב ${k+1}: ${esc(p.title)}</b><br><span class="sb">${pr} מתוך ${p.topics.length} שיעורים · כ-${mins} דקות</span></span>${ic('chev','i chev')}</summary>
- ${p.topics.map(t0=>{const t=ALL.find(x=>x.id===t0.id),[c,l]=stOf(t);return `<a class="lrow2" href="#l-${t.id}"><span class="tt">${T(t.title)}<small>כ-${t.mins} דקות${nx&&nx.id===t.id?' · הבא בתור':''}</small></span><span class="stt ${c}">${l}</span></a>`}).join('')}</details>`}).join('')}</div>`;
+ ${p.topics.map(t0=>{const t=ALL.find(x=>x.id===t0.id),[c,l]=stOf(t);return `<a class="lrow2" href="#l-${t.id}"><img class="lthumb" src="img/ill/ill-${t.id}-0.jpg" alt="" loading="lazy" width="64" height="64" onerror="this.style.visibility='hidden'"><span class="tt">${T(t.title)}<small>כ-${t.mins} דקות${nx&&nx.id===t.id?' · הבא בתור':''}</small></span><span class="stt ${c}">${l}</span></a>`}).join('')}</details>`}).join('')}</div>`;
  const IDX=ALL.map(t=>({t,tx:[t.title,t.intro||'',...(t.slides||[]).flatMap(sl=>[sl.h||'',sl.lead||'',sl.tip||'',sl.ex||'',...(sl.items||[]).flat()])].map(G).join(' ')}));
  const gq=$('#gq'),hits=$('#hits');gq.oninput=()=>{const q=gq.value.trim();if(q.length<2){hits.hidden=true;return}
   const r=IDX.filter(x=>x.tx.includes(q)).slice(0,12);hits.hidden=false;
@@ -881,9 +884,9 @@ function slideHTML(t,s,i,n){const lab=`aria-label="שקף ${i+1} מתוך ${n}"`
  if(s.sum)return `<section class="scard noimg" ${lab}><div><h2>סיכום השיעור</h2>${(t.sum||[]).map(x=>`<div class="irow"><span class="ci">${ic('check')}</span><p>${T(x)}</p></div>`).join('')}
  <h3 style="margin-top:16px;display:flex;gap:8px;align-items:center">${ic('bolt')}שיעורי בית - הצעד הבא שלך</h3>${(t.hw||[]).map((h,j)=>`<label class="hw"><input type="checkbox" data-hwk="${t.id}:${j}" ${S.hw[t.id+':'+j]?'checked':''}><span>${T(h)}</span></label>`).join('')}
  <p class="note" style="margin-top:12px">${T('שיעורי הבית יחכו לך גם במסך היום.')}</p>${S.read[t.id]?`<p class="note">השיעור מסומן כהושלם. <button class="link" type="button" id="unread">לבטל את הסימון</button></p>`:`<p class="note">${T('השיעור יסומן כהושלם [[כשתלחץ|כשתלחצי]] "סיימתי".')}</p>`}</div></section>`;
- const sk=t.id+':s'+i;
- return `<section class="scard ${img?'':'noimg'}" ${lab}><div><h2><span>${T(s.h)}</span>${bmBtn(sk,{type:'slide',tid:t.id,text:s.h},'שמירת השקף')}</h2>
- ${s.lead?`<p class="lead2">${T(s.lead)}</p>`:''}
+ const sk=t.id+':s'+i;const ill=!img&&!s.gallery&&i>0?`<img class="sill" src="img/ill/ill-${t.id}-${i}.jpg" alt="" loading="lazy" width="640" height="640" onerror="this.remove()">`:'';
+ return `<section class="scard ${img?'':'noimg'}" ${lab}><div>${ill?'<div class="shead">'+ill+'<div class="sht">':''}<h2><span>${T(s.h)}</span>${bmBtn(sk,{type:'slide',tid:t.id,text:s.h},'שמירת השקף')}</h2>
+ ${s.lead?`<p class="lead2">${T(s.lead)}</p>`:''}${ill?'</div></div>':''}
  ${s.items?s.items.map((it,j)=>`<div class="irow"><span class="ci num">${j+1}</span><div style="flex:1"><b>${T(it[0])}</b><p>${T(it[1])}</p></div>${bmBtn(t.id+':s'+i+':'+j,{type:'para',tid:t.id,text:it[0]+': '+it[1]},'שמירת הפסקה')}</div>`).join(''):''}
  ${s.code?`<pre>${T(s.code)}</pre><button class="ghost cp" type="button">העתקה</button>`:''}
  ${s.gallery?`<div class="gal${s.gallery.length===1?' one':''}">${s.gallery.map(([f,c])=>`<figure><a href="${im(f)}" target="_blank" rel="noopener" aria-label="הגדלת התמונה (נפתח בלשונית חדשה)"><img src="${im(f)}" alt="${esc(c)}" loading="lazy"${VERT.has(f)?' class="v"':''}></a><figcaption>${T(c)}</figcaption></figure>`).join('')}</div>`:''}
