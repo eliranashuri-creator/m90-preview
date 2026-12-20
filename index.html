@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="he" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>מסלול 90 למאמנים</title>
 <meta name="claude:search" content="אב-טיפוס של כלי דיגיטלי בעברית למאמני ומאמנות כושר אישיים: דף נחיתה, כניסה בקוד למייל, שאלון ותוכנית שיווק אישית ל-90 יום. מסך 'היום' עם מנת למידה יומית ומשימה, מפת שיעורים עם אייקונים, שיעורים כשקפים עם סיכום ושיעורי בית, רשימת 'חשוב לי לזכור' וצ'קליסט שבועי. דומה לאפליקציית למידה בסגנון מסלול.">
@@ -431,7 +427,7 @@ details.wk>summary{cursor:pointer;list-style:none;display:flex;gap:10px;align-it
 details.wk>summary::-webkit-details-marker{display:none}details.wk>summary small{font-weight:500;color:var(--mute);margin-inline-start:auto}
 details.wk[open]>summary{background:var(--sagebg);border-radius:14px 14px 0 0}
 details.wk .task1{padding:12px 18px}
-.fbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.fbar button{min-height:40px;padding:6px 14px;border-radius:20px;background:var(--paper);border:1px solid var(--line);font-weight:500;font-size:15px}.fbar button[aria-pressed=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.fbar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}.fbar button{min-height:40px;padding:6px 14px;border-radius:20px;background:var(--paper);border:1px solid var(--line);font-weight:500;font-size:15px}.fbar button[aria-pressed=true],.fbar button[aria-selected=true]{background:var(--brand);color:#fff;border-color:var(--brand)}
 /* bottom nav (mobile) */
 .bnav{display:none}
 @media(max-width:760px){
@@ -453,6 +449,16 @@ details.wk .task1{padding:12px 18px}
 .tgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
 .toolc,.toollink{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit;min-height:64px}
 .toolc:hover,.toollink:hover{border-color:var(--brand2)}.toolc>span:nth-child(2),.toollink>span{flex:1}.toolc b,.toollink b{display:block;font-size:17px}.toolc span span,.toollink span{font-size:15px;color:var(--mute)}
+.calb{margin-top:10px}.calb summary{cursor:pointer;display:inline-flex;gap:6px;align-items:center;font-weight:600;font-size:14.5px;text-decoration:underline;text-underline-offset:3px;min-height:32px}.calb svg{width:18px;height:18px}
+.calin{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-top:8px;color:var(--ink)}.calin label{display:grid;gap:4px;font-size:14px}.calin input{min-height:40px}.calbt{display:flex;gap:8px;flex-wrap:wrap}.calbt .btn{min-height:40px;padding:6px 14px;font-size:14.5px}
+.gtip.calhint b{color:var(--brand2)}
+.gcard{margin-bottom:14px;border-color:var(--lime);border-width:2px}
+.glist{display:grid;gap:10px}.gtip{display:flex;gap:10px;align-items:flex-start;background:var(--sagebg);border-radius:14px;padding:12px 14px;margin-bottom:14px}.gtip p{margin:0}
+.gmeta{display:flex;gap:6px;align-items:center;flex-wrap:wrap;color:var(--mute);margin:0 0 8px}.gh{font-size:19px;margin:20px 0 10px}
+.gtools{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}.gtools>div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px}.gtools b{display:block}.gtools span{font-size:14px;color:var(--mute)}
+.gsteps{list-style:none;padding:0;margin:0;display:grid;gap:8px}.gsteps label{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;line-height:1.6}
+.gsteps input{width:20px;height:20px;margin-top:4px;flex:none;accent-color:var(--brand)}.gsteps .gn{flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand);color:var(--lime);display:grid;place-items:center;font-weight:700;font-size:14px}
+.gsteps input:checked~span:last-child{color:var(--mute);text-decoration:line-through}.gnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .toollink{background:light-dark(#fbfdf0,#1b2b20);border-color:var(--lime);margin-top:14px}.toollink b{color:var(--ink)}
 .tl2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
 .ed label,.fgrid label{display:grid;gap:4px;font-size:14px;color:var(--mute);margin-bottom:10px}.ed label.opt{display:flex;color:var(--ink);font-size:16px}
@@ -508,7 +514,7 @@ details.wk .task1{padding:12px 18px}
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let S={};try{S=JSON.parse(localStorage.getItem('m90')||'{}')}catch(e){}
-S.read=S.read||{};S.pos=S.pos||{};S.wk=S.wk||{};S.checks=S.checks||{};S.saved=S.saved||{};S.hw=S.hw||{};S.days=S.days||{};
+S.read=S.read||{};S.gd=S.gd||{};S.pos=S.pos||{};S.wk=S.wk||{};S.checks=S.checks||{};S.saved=S.saved||{};S.hw=S.hw||{};S.days=S.days||{};
 const save=()=>{try{localStorage.setItem('m90',JSON.stringify(S))}catch(e){}};
 const dkey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const touch=()=>{S.days[dkey()]=1;save()};
@@ -522,6 +528,13 @@ const G=t=>{let s=String(t);const f=S.answers&&S.answers.gender==='f';
 const T=t=>esc(G(t));
 const ALL=PARTS.flatMap(p=>p.topics.map(t=>({...t,part:p,...(EXTRA[t.id]||{})})));
 const PIMG={a:'v2/stage-a',b:'v2/stage-b',c:'v2/stage-c',d:'v2/stage-d',e:'v2/stage-e'};
+const calBox=(txt)=>`<details class="calb"><summary>${ic('calendar')}לא עכשיו? לקבוע ביומן</summary><div class="calin"><label>באיזה יום?<input type="date" class="cald" value="${new Date(Date.now()+864e5).toISOString().slice(0,10)}"></label><label>שעה<input type="time" class="calt" value="09:00"></label><div class="calbt"><button type="button" class="btn ghost" data-cal="g" data-ct="${esc(txt)}">יומן Google</button><button type="button" class="btn ghost" data-cal="i" data-ct="${esc(txt)}">אייפון / אאוטלוק</button></div></div></details>`;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-cal]');if(!b)return;const w=b.closest('.calin'),d=w.querySelector('.cald').value,t=w.querySelector('.calt').value||'09:00';if(!d){toast('בוחרים יום קודם');return}
+ const st=new Date(d+'T'+t),en=new Date(st.getTime()+30*6e4),f=x=>x.toISOString().replace(/[-:]/g,'').replace(/\.\d{3}/,'');const title='מסלול 90: '+b.dataset.ct.replace(/\s+/g,' ').slice(0,90),det=b.dataset.ct+'\n\n'+location.href.split('#')[0]+'#today';
+ if(b.dataset.cal==='g'){window.open('https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(title)+'&dates='+f(st)+'/'+f(en)+'&details='+encodeURIComponent(det),'_blank','noopener')}
+ else{const z=v=>String(v).replace(/[,;\\]/g,m=>'\\'+m).replace(/\n/g,'\\n');const ics=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//m90//he','BEGIN:VEVENT','UID:'+Date.now()+'@m90','DTSTAMP:'+f(new Date()),'DTSTART:'+f(st),'DTEND:'+f(en),'SUMMARY:'+z(title),'DESCRIPTION:'+z(det),'BEGIN:VALARM','TRIGGER:-PT15M','ACTION:DISPLAY','DESCRIPTION:'+z(title),'END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const u=URL.createObjectURL(new Blob([ics],{type:'text/calendar'}));const a=document.createElement('a');a.href=u;a.download='masluL90-task.ics'.toLowerCase();document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
+ toast(b.dataset.cal==='g'?'נפתח יומן Google - לוחצים "שמירה" וזהו':'הקובץ ירד - פותחים אותו והאירוע נכנס ליומן')});
 function toast(m){const el=$('#toast');el.innerHTML=ic('check')+esc(m);el.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>el.hidden=true,2600)}
 const fmt=d=>d.toLocaleDateString('he-IL',{day:'numeric',month:'long',year:'numeric'});
 
@@ -607,10 +620,10 @@ let qi=0,draft={};
 /* router */
 const views={home,login,quiz,tools:()=>app('tools'),today:()=>app('today'),path:()=>app('path'),check:()=>app('check'),saved:()=>app('saved'),acc:()=>app('acc'),privacy:()=>legal('privacy'),terms:()=>legal('terms'),a11y:()=>legal('a11y'),cookies:()=>legal('cookies')};
 let lesson=null;
-function route(){let h=(location.hash||'#home').slice(1);if(h.startsWith('l-')){lesson=h.slice(2);h='lesson'}if(h.startsWith('tool-')){toolId=h.slice(5);h='tool'}
- const appv=['today','path','check','saved','acc','lesson','tools','tool'];
+function route(){let h=(location.hash||'#home').slice(1);if(h.startsWith('l-')){lesson=h.slice(2);h='lesson'}if(h.startsWith('tool-')){toolId=h.slice(5);h='tool'}if(h.startsWith('guide-')){guideId=h.slice(6);h='gch'}
+ const appv=['today','path','check','saved','acc','lesson','tools','tool','guide','gch'];
  if(appv.includes(h)&&!S.email)return go('login');if(appv.includes(h)&&!S.answers)return go('quiz');if(h==='quiz'&&!S.email)return go('login');
- if(h==='lesson'||h==='tool')app(h);else (views[h]||home)();window.scrollTo(0,0)}
+ if(['lesson','tool','guide','gch'].includes(h))app(h);else (views[h]||home)();window.scrollTo(0,0)}
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 
 const FOOT=()=>`<footer class="band"><div class="wrap"><nav aria-label="מסמכים"><a href="#privacy">מדיניות פרטיות</a><a href="#terms">תקנון</a><a href="#a11y">הצהרת נגישות</a><a href="#cookies">עוגיות</a><button class="link" id="cookieBtn" type="button">הגדרות עוגיות</button></nav>
@@ -679,7 +692,7 @@ function home(){
 <section class="band"><div class="wrap">
  <h2>מה יהיה לכם ביד אחרי 30 יום</h2>
  <p class="note" style="font-size:18px">לא עוד ידע תיאורטי. דברים מוכנים, שעובדים בשבילכם כבר מהחודש הראשון:</p>
- <div class="outc">${['פרופיל אינסטגרם שמביא פניות: רילסים עם פתיחה חזקה, סטוריז והדגשות','שעת צילום שבועית אחת ששווה 3 רילסים','תיק עסק מסודר ותנאי שירות של עמוד אחד','פרופיל עסק בגוגל עם תמונות ובקשות לביקורות','הצעה חדה ומשפט מיצוב שמזהים אתכם בו','מחירון מעוצב עם סדרה מומלצת','תסריט לשיחת מכירה ותשובות להתנגדויות','תשובות מהירות בוואטסאפ ורצף מעקב לפניות','מחירון, הצהרת בריאות ותנאי שירות עם הלוגו שלכם, מוכנים להורדה'].map(x=>`<div><span class="ic">${ic('check')}</span><span>${x}</span></div>`).join('')}</div>
+ <div class="outc">${['פרופיל אינסטגרם שמביא פניות: רילסים עם פתיחה חזקה, סטוריז והדגשות','שעת צילום שבועית אחת ששווה 3 רילסים','תיק עסק מסודר ותנאי שירות של עמוד אחד','פרופיל עסק בגוגל עם תמונות ובקשות לביקורות','הצעה חדה ומשפט מיצוב שמזהים אתכם בו','מחירון מעוצב עם סדרה מומלצת','תסריט לשיחת מכירה ותשובות להתנגדויות','תשובות מהירות בוואטסאפ ורצף מעקב לפניות','מחירון, הצהרת בריאות ותנאי שירות עם הלוגו שלכם, מוכנים להורדה','מדריך מעשי צעד אחרי צעד: גוגל, אתר, נגישות וכלי AI'].map(x=>`<div><span class="ic">${ic('check')}</span><span>${x}</span></div>`).join('')}</div>
  <div class="founder"><span class="ic" style="color:var(--brand);flex:none">${ic('handshake')}</span><div><b style="font-size:18px">מי בנה את המסלול?</b><p style="margin:6px 0 0">מי שניהל בעצמו עסק של מאמני כושר אישיים, ושמאמנים פונים אליו עד היום כדי להתייעץ על שיווק. כל מה שעבד בשטח - ומה שלא עבד - נכנס לכאן.</p></div></div>
 </div></section>
 
@@ -752,17 +765,17 @@ function tree(){const nx=todayLessons()[0];const cp=lesson&&ALL.find(t=>t.id===l
  <ul ${openParts[p.id]?'':'hidden'}>${p.topics.map(t=>`<li><a href="#l-${t.id}" ${cp&&cp.id===t.id?'aria-current="page"':''}><span class="st2 ${S.read[t.id]?'ok':''}">${S.read[t.id]?ic('check'):(cp&&cp.id===t.id||(!cp&&nx&&nx.id===t.id))?'<i></i>':''}</span>${T(t.title)}${S.read[t.id]?'<span class="sr">(נקרא)</span>':''}</a></li>`).join('')}</ul></div>`}).join('')}`}
 function app(v){
  const nav=[['today','היום'],['path','המסלול שלי'],['check',"צ'קליסט 90 יום"],['tools','ארגז כלים'],['saved','חשוב לי לזכור'],['acc','החשבון שלי']];
- const curNav=v==='lesson'?'path':v==='tool'?'tools':v;const rdn=ALL.filter(t=>S.read[t.id]).length;
- $('#view').innerHTML=`<div class="appbg ${v==='lesson'||v==='tool'?'inlesson':''}"><header class="ahead"><button class="backb" id="backb" type="button" aria-label="חזרה למסלול">${ic('back')}</button><a class="brand" href="#today"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L19 7" fill="none" stroke="#2f5b4e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>מסלול 90</b><small>פלטפורמת ליווי למאמנים</small></span></a>
+ const curNav=v==='lesson'?'path':['tool','guide','gch'].includes(v)?'tools':v;const rdn=ALL.filter(t=>S.read[t.id]).length;
+ $('#view').innerHTML=`<div class="appbg ${['lesson','tool','gch'].includes(v)?'inlesson':''}"><header class="ahead"><button class="backb" id="backb" type="button" aria-label="חזרה למסלול">${ic('back')}</button><a class="brand" href="#today"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L19 7" fill="none" stroke="#2f5b4e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>מסלול 90</b><small>פלטפורמת ליווי למאמנים</small></span></a>
  <nav class="tabs" aria-label="ניווט ראשי">${nav.map(([k,l])=>`<button data-nav="${k}" ${curNav===k?'aria-current="page"':''}>${l}${k==='saved'?` <span class="cnt" id="svc">${Object.keys(S.saved).length||''}</span>`:''}</button>`).join('')}</nav>
  <span class="pillp">${miniRing(Math.round(rdn/ALL.length*100))}${rdn}/${ALL.length} שיעורים</span><a class="ava" href="#acc" aria-label="החשבון שלי">${esc((S.email||"?")[0].toUpperCase())}</a></header>
  <div class="abody"><aside class="tree" id="tree" aria-label="שיעורים">${tree()}</aside><main class="amain" id="main" tabindex="-1"></main></div>
  <nav class="bnav" aria-label="ניווט ראשי">${[['today','today','היום'],['path','route','המסלול'],['check','tasks',"צ'קליסט"],['tools','templates','כלים'],['saved','bookmark','לזכור']].map(([k,i,l])=>`<button data-nav="${k}" ${curNav===k?'aria-current="page"':''}>${ic(i)}<span>${l}</span>${k==='saved'?`<span class="cnt">${Object.keys(S.saved).length||''}</span>`:''}</button>`).join('')}</nav></div>`;
- $('#backb').onclick=()=>go(v==='tool'?'tools':'path');
+ $('#backb').onclick=()=>go(v==='tool'?'tools':v==='gch'?'guide':'path');
  $$('[data-nav]').forEach(b=>b.onclick=()=>go(b.dataset.nav));
  $$('[data-tp]').forEach(b=>b.onclick=()=>{const id=b.dataset.tp;openParts[id]=!openParts[id];b.setAttribute('aria-expanded',openParts[id]);b.nextElementSibling.hidden=!openParts[id]});
  $$('.tree a').forEach(a=>a.onclick=()=>$('#tree').classList.remove('open'));
- ({today,path,check,saved,acc,tools,tool,lesson:lessonView})[v]();$('#main').focus({preventScroll:true});
+ ({today,path,check,saved,acc,tools,tool,lesson:lessonView,guide:guideList,gch:guideChap})[v]();$('#main').focus({preventScroll:true});
 }
 const head=(t,sub,right='')=>`<div class="top2"><div><p class="note" style="margin:0 0 4px">${sub}</p><h1>${t}</h1></div><div class="chips">${right}</div></div>`;
 const stTxt=()=>{const n=streak();return n===0?'מתחילים רצף היום':n===1?'יום 1 ברצף':n+' ימים ברצף'};
@@ -778,7 +791,7 @@ function today(){const tl=todayLessons(),tasks=myTasks(),w=curWeek();
  const first=!read&&!done;const nx=tl[0];const ps=nx&&S.pos[nx.id];const nSl=nx?(nx.slides?nx.slides.length+1:2):0;
  const timeTxt=!nx?'':mins<=d?`כ-${mins} דקות היום, בתוך היעד היומי (${d} דק')`:`כ-${mins} דקות - השיעור הזה מעט ארוך מהיעד היומי (${d} דק'). אפשר לעצור באמצע ולהמשיך מחר מאותו מקום.`;
  const wq=S.wk[w];
- $('#main').innerHTML=head(T(first?'[[ברוך הבא|ברוכה הבאה]] למסלול 90':hi),`שבוע ${w} מתוך 13`,chipsBar())+`
+ $('#main').innerHTML=head(T(first?'[[ברוך הבא|ברוכה הבאה]] למסלול 90':hi),`שבוע ${w} מתוך 13`,chipsBar())+`${read<3?`<div class="gtip calhint">${ic('calendar')}<p><b>טיפ לפני שמתחילים:</b> ${T('[[תפתח|תפתחי]] את היומן לידך בזמן הקריאה. כל רעיון שאי אפשר לעשות היום - [[קבע|קבעי]] לו מיד יום ושעה ביומן. ככה רעיונות הופכים לפעולות. ליד כל "צעד הבא" יש גם כפתור "לקבוע ביומן".')}</p></div>`:''}
  ${nx?`<section class="nextc" aria-labelledby="nxh"><div><p class="k">${ps!=null?'ממשיכים מהמקום שעצרת':'הצעד הבא שלך'}</p><h2 id="nxh">${T(nx.title)}</h2>
    <p class="m">${ic('clock')}${timeTxt}${ps!=null?` · שקף ${ps+1} מתוך ${nSl}`:''}</p>
    <a class="btn pri" href="#l-${nx.id}">${ps!=null?'להמשיך בשיעור':'להתחיל את השיעור'} ${ic('arrow')}</a>
@@ -799,7 +812,7 @@ function today(){const tl=todayLessons(),tasks=myTasks(),w=curWeek();
   <button class="pri" style="margin-top:10px">שמירה</button></form>`}</section>
  ${hwOpen.length?`<div class="panel" style="margin-top:16px"><h3>${ic('target')}שיעורי בית פתוחים</h3>${hwOpen.map(x=>`<label class="task1"><input type="checkbox" class="sq" data-hw="${x.k}"><span>${T(x.h)}<br><span class="note">מתוך "${esc(x.t.title)}"</span></span></label>`).join('')}</div>`:''}
  ${tipCard()}
- <a class="toollink" href="#tools" style="margin-top:16px">${ic('templates')}<span><b>ארגז כלים</b>מחירון, הצהרת בריאות, תנאי שירות וכרטיס התקדמות - עם הלוגו ${T('[[שלך|שלך]]')}, להורדה כ-PDF</span>${ic('arrow')}</a>
+ <a class="toollink" href="#tools" style="margin-top:16px">${ic('templates')}<span><b>ארגז כלים</b>מחירון, הצהרת בריאות, תנאי שירות וכרטיס התקדמות - עם הלוגו ${T('[[שלך|שלך]]')}, להורדה כ-PDF</span>${ic('arrow')}</a><a class="toollink" href="#guide">${ic('map')}<span><b>המדריך המעשי</b>גוגל, אתר, נגישות, רשתות וכלי AI - צעד אחרי צעד</span>${ic('arrow')}</a>
  ${shareBox()}`;
  $$('[data-k]').forEach(c=>c.onchange=()=>{if(c.checked){S.checks[c.dataset.k]=Date.now();touch();toast(G('יופי! עוד צעד קדימה.'));setTimeout(today,600)}});
  $$('[data-hw]').forEach(c=>c.onchange=()=>{if(c.checked){S.hw[c.dataset.hw]=Date.now();touch();toast(G('שיעורי בית בוצעו. כל הכבוד!'));setTimeout(today,600)}});
@@ -882,9 +895,9 @@ function slideHTML(t,s,i,n){const lab=`aria-label="שקף ${i+1} מתוך ${n}"`
  const pic=img?`<div class="pic"><img src="${im(img)}" alt="" ${i===0?'fetchpriority="high"':'loading="lazy"'} onerror="this.parentNode.remove()"></div>`:'';
  if(s.table)return `<section class="scard noimg" ${lab}><div><h2>מה עונים, ומה עדיף לענות</h2><p class="note">המחירים להמחשה בלבד. בכל שורה אפשר להעתיק את התשובה ולהדביק בוואטסאפ.</p><label class="sr" for="chq">חיפוש מצב</label><input id="chq" type="search" placeholder="${G('[[חפש|חפשי]] מצב, למשל: יקר, ביטול, חורף')}" style="margin:6px 0 12px"><div class="tbl"><table><thead><tr><th>המצב</th><th>מה רוב המאמנים עונים</th><th>מה כדאי לענות</th></tr></thead><tbody>${CHEAT.map((r,j)=>`<tr><td>${T(r[0])}</td><td>${T(r[1])}</td><td><div style="display:flex;gap:6px;align-items:flex-start"><span style="flex:1">${T(r[2])}</span><button class="bm cpw" type="button" data-cp="${esc(G(r[2]).replace(/^"|"$/g,''))}" aria-label="העתקת התשובה">${ic('copy')}<span class="bml">העתקה</span></button>${bmBtn(t.id+':c'+j,{type:'para',tid:t.id,text:r[0]+' - '+r[2]},'שמירה')}</div></td></tr>`).join('')}</tbody></table></div></div></section>`;
  if(s.sum)return `<section class="scard noimg" ${lab}><div><h2>סיכום השיעור</h2>${(t.sum||[]).map(x=>`<div class="irow"><span class="ci">${ic('check')}</span><p>${T(x)}</p></div>`).join('')}
- <h3 style="margin-top:16px;display:flex;gap:8px;align-items:center">${ic('bolt')}שיעורי בית - הצעד הבא שלך</h3>${(t.hw||[]).map((h,j)=>`<label class="hw"><input type="checkbox" data-hwk="${t.id}:${j}" ${S.hw[t.id+':'+j]?'checked':''}><span>${T(h)}</span></label>`).join('')}
+ <h3 style="margin-top:16px;display:flex;gap:8px;align-items:center">${ic('bolt')}שיעורי בית - הצעד הבא שלך</h3>${(t.hw||[]).map((h,j)=>`<label class="hw"><input type="checkbox" data-hwk="${t.id}:${j}" ${S.hw[t.id+':'+j]?'checked':''}><span>${T(h)}</span></label>`).join('')}${(t.hw||[]).length?calBox(G(t.hw.join(' / '))):''}
  <p class="note" style="margin-top:12px">${T('שיעורי הבית יחכו לך גם במסך היום.')}</p>${S.read[t.id]?`<p class="note">השיעור מסומן כהושלם. <button class="link" type="button" id="unread">לבטל את הסימון</button></p>`:`<p class="note">${T('השיעור יסומן כהושלם [[כשתלחץ|כשתלחצי]] "סיימתי".')}</p>`}</div></section>`;
- const sk=t.id+':s'+i;const ill=!img&&!s.gallery&&i>0?`<img class="sill" src="img/ill/ill-${t.id}-${i}.jpg" alt="" loading="lazy" width="640" height="640" onerror="this.remove()">`:'';
+ const sk=t.id+':s'+i;const ill=!img&&!s.gallery&&i>0?`<img class="sill" src="img/ill/${s.ill||('ill-'+t.id+'-'+i)}.jpg" alt="" loading="lazy" width="640" height="640" onerror="this.remove()">`:'';
  return `<section class="scard ${img?'':'noimg'}" ${lab}><div>${ill?'<div class="shead">'+ill+'<div class="sht">':''}<h2><span>${T(s.h)}</span>${bmBtn(sk,{type:'slide',tid:t.id,text:s.h},'שמירת השקף')}</h2>
  ${s.lead?`<p class="lead2">${T(s.lead)}</p>`:''}${ill?'</div></div>':''}
  ${s.items?s.items.map((it,j)=>`<div class="irow"><span class="ci num">${j+1}</span><div style="flex:1"><b>${T(it[0])}</b><p>${T(it[1])}</p></div>${bmBtn(t.id+':s'+i+':'+j,{type:'para',tid:t.id,text:it[0]+': '+it[1]},'שמירת הפסקה')}</div>`).join(''):''}
@@ -893,7 +906,7 @@ function slideHTML(t,s,i,n){const lab=`aria-label="שקף ${i+1} מתוך ${n}"`
  ${s.demo==='price'?PRICE_DEMO:''}
  ${s.ex?`<div class="exc">${ic('quote')}<div><b style="display:block;font-size:14px">משפט לדוגמה</b>${T(s.ex)}</div></div>`:''}
  ${s.tip?`<div class="tipc">${ic('spark')}<div><b>טיפ:</b> ${T(s.tip)}</div></div>`:''}${s.warn?`<div class="warn">${T(s.warn)}</div>`:''}
- ${TL4[t.id+':'+i]?`<a class="toollink" href="#tool-${TL4[t.id+':'+i][0]}">${ic('templates')}<span><b>יש לזה כלי מוכן</b>${TL4[t.id+':'+i][1]}</span>${ic('arrow')}</a>`:''}${GO[t.id+':'+i]?`<div class="gonow"><span class="gi">${ic('rocket')}</span><div><b>${T('הצעד הבא [[שלך|שלך]]')}</b>${T(GO[t.id+':'+i])}</div></div>`:''}${s.src?`<p class="src">מקור: ${T(s.src)} · נבדק בדצמבר 2026</p>`:''}</div>${pic}</section>`}
+ ${TL4[t.id+':'+i]?`<a class="toollink" href="#tool-${TL4[t.id+':'+i][0]}">${ic('templates')}<span><b>יש לזה כלי מוכן</b>${TL4[t.id+':'+i][1]}</span>${ic('arrow')}</a>`:''}${GLINK[t.id+':'+i]?glinkHTML(GLINK[t.id+':'+i]):''}${GO[t.id+':'+i]?`<div class="gonow"><span class="gi">${ic('rocket')}</span><div><b>${T('הצעד הבא [[שלך|שלך]]')}</b>${T(GO[t.id+':'+i])}${calBox(G(GO[t.id+':'+i]))}</div></div>`:''}${s.src?`<p class="src">מקור: ${T(s.src)} · נבדק בדצמבר 2026</p>`:''}</div>${pic}</section>`}
 function bmBtn(k,data,label){const on=!!S.saved[k];return `<button class="bm" type="button" data-bm="${esc(k)}" data-bmd="${esc(JSON.stringify(data))}" aria-pressed="${on}" aria-label="${label} ל'חשוב לי לזכור'" title="שמירה לרשימת 'חשוב לי לזכור'">${ic('bookmark')}<span class="bml">${on?'נשמר':(data.type==='topic'?'שמירת השיעור':'שמירה')}</span></button>`}
 function bindBm(){$$('[data-bm]').forEach(b=>b.onclick=()=>{const k=b.dataset.bm;if(S.saved[k]){delete S.saved[k];b.setAttribute('aria-pressed','false');b.querySelector('.bml').textContent=JSON.parse(b.dataset.bmd).type==='topic'?'שמירת השיעור':'שמירה';toast('הוסר מהרשימה')}else{S.saved[k]={...JSON.parse(b.dataset.bmd),ts:Date.now(),note:''};b.setAttribute('aria-pressed','true');b.querySelector('.bml').textContent='נשמר';toast('נשמר! מחכה לך בלשונית "חשוב לי לזכור"')}save();const c=$('#svc');if(c)c.textContent=Object.keys(S.saved).length||''})}
 
@@ -1014,8 +1027,8 @@ const DOCCSS=`.doc{-webkit-text-size-adjust:100%;text-size-adjust:100%;width:794
 .dc{display:grid;gap:2px;text-align:left;font-size:15px;color:#36403b}.dtitle{font-size:30px;margin:0 0 20px;font-weight:800}
 .dband{display:flex;gap:18px;align-items:center;margin:-56px -60px 0;padding:34px 60px}.dlw{background:#fff;border-radius:14px;padding:8px;display:block}.dlw .dlogo{max-height:62px}.dbar{height:8px;margin:0 -60px 30px}
 .dmin{text-align:center;display:grid;justify-items:center;gap:6px;margin-bottom:18px}.dmin .dlogo{max-height:90px}.dtc{text-align:center;position:relative;padding-bottom:12px}.dtc i{position:absolute;bottom:0;left:50%;width:60px;height:4px;border-radius:4px;transform:translateX(-50%)}
-.prows{display:grid;gap:12px}.pr{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;border-radius:16px;background:#f3f3ee}.pr.rec{padding-top:26px}
-.pr b{display:block;font-size:20px}.pr small{display:block;font-size:14.5px;opacity:.85;margin-top:2px}.pp{text-align:left;white-space:nowrap}.pp b{font-size:27px;font-weight:800;display:block;line-height:1.1}.pp small{font-size:13px}
+.prows{display:grid;gap:12px}.pr{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;border-radius:16px;background:#f3f3ee}.pr.rec{padding-top:26px}.pr.rec small{opacity:1}
+.pr b{display:block;font-size:20px}.pr small{display:block;font-size:14.5px;opacity:.92;margin-top:2px}.pp{text-align:left;white-space:nowrap}.pp b{font-size:27px;font-weight:800;display:block;line-height:1.1}.pp small{font-size:13px}
 .ptag{position:absolute;top:-12px;right:20px;font-size:13px;font-weight:700;padding:3px 14px;border-radius:99px}.psave{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border-radius:99px;margin-top:6px}
 .lay-minimal .prows{gap:0}.lay-minimal .pr{background:none;border-radius:0;border-bottom:1px solid #e3e5df;padding:16px 4px}.lay-minimal .pr.rec{border:2px solid;border-radius:14px;padding:24px 16px 16px;margin:8px 0}
 .pq{margin:20px 0 0;padding:12px 16px;border-right:5px solid;background:#fafaf6;font-weight:600;border-radius:4px}.pf{margin:16px 0 0;color:#56625c;font-size:14.5px}
@@ -1057,8 +1070,23 @@ const backT=()=>`<a class="lnk" href="#tools" style="display:inline-flex;margin-
 const resetL=k=>`<button class="link" type="button" data-reset="${k}" style="margin-top:12px">איפוס לברירת המחדל</button>`;
 function bindReset(re){$$('[data-reset]').forEach(b=>b.onclick=()=>{if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='בטוח? לחיצה נוספת מאפסת';return}delete S.tools[b.dataset.reset];save();toast('אופס לברירת המחדל');re()})}
 function tools(){
- $('#main').innerHTML=head('ארגז כלים',T('מסמכים וכלים מוכנים, עם הלוגו והפרטים [[שלך|שלך]]. ממלאים פעם אחת, מורידים כמה שרוצים.'))+`<div class="tgrid2">${TOOLS.map(([k,i,t,d])=>`<a class="toolc" href="#tool-${k}"><span class="lic">${ic(i)}</span><span><b>${t}</b><span>${T(d)}</span></span>${ic('arrow')}</a>`).join('')}</div>
+ $('#main').innerHTML=head('ארגז כלים',T('מסמכים וכלים מוכנים, עם הלוגו והפרטים [[שלך|שלך]]. ממלאים פעם אחת, מורידים כמה שרוצים.'))+`<a class="toolc gcard" href="#guide"><span class="lic">${ic('map')}</span><span><b>המדריך המעשי</b><span>${GUIDE.length} פרקים, צעד אחרי צעד: כלי AI, גוגל, אתר, נגישות, רשתות ועוד.</span></span>${ic('arrow')}</a><div class="tgrid2">${TOOLS.map(([k,i,t,d])=>`<a class="toolc" href="#tool-${k}"><span class="lic">${ic(i)}</span><span><b>${t}</b><span>${T(d)}</span></span>${ic('arrow')}</a>`).join('')}</div>
  <p class="note" style="margin-top:16px">${T('המסמכים הם נוסח כללי. את הצהרת הבריאות ותנאי השירות יש לוודא מול חברת הביטוח [[שלך|שלך]] - שהנוסח מקובל ותקף - ולבצע בו את ההתאמות הנדרשות.')}</p>`}
+let guideId='';
+const GLINK={'t9:0':'google','t9:1':'google','t9:2':'site','t9:4':'legal','t9:5':'seo','t10:3':'reels','t10:5':'insta','t8:0':'photo','t8:3':'photo','t7:4':'qr','t23:0':'ai','t24:1':'wa','t2:0':'money'};
+function glinkHTML(id){const c=GUIDE.find(x=>x.id===id);if(!c)return '';return `<a class="toollink glink" href="#guide-${id}">${ic('map')}<span><b>להרחבה צעד אחרי צעד</b>במדריך המעשי: ${esc(c.title)}</span>${ic('arrow')}</a>`}
+function gDone(c){return c.steps.filter((_,j)=>S.gd[c.id+':'+j]).length}
+function guideList(){
+ $('#main').innerHTML=head('המדריך המעשי',T('כל העבודה הטכנית, מפורקת לצעדים. [[עובר|עוברת]] פרק אחרי פרק, ומסמנים מה כבר נעשה.'))+`<div class="gtip">${ic('spark')}<p>${T('לא חייבים לעשות הכל לבד: עם מנוי Claude (כ-20 דולר בחודש) אפשר לבקש ממנו לבצע את הצעדים יחד [[איתך|איתך]], על המחשב [[שלך|שלך]] ובאישור [[שלך|שלך]] בכל צעד.')}</p></div>
+ <div class="glist">${GUIDE.map((c,i)=>{const d=gDone(c),n=c.steps.length;return `<a class="toolc" href="#guide-${c.id}"><span class="lic">${ic(c.icon)}</span><span><b>${i+1}. ${esc(c.title)}</b><span>${esc(c.time)} · ${d===n?'הושלם':d?`${d} מתוך ${n} צעדים`:`${n} צעדים`}</span></span>${ic('arrow')}</a>`}).join('')}</div>
+ <p class="note" style="margin-top:16px">המדריך הוא מידע כללי. שמות תפריטים ומסכים בכלים משתנים מדי פעם - אם משהו לא נמצא בדיוק במקום, אפשר לשאול את Claude.</p>`}
+function guideChap(){const i=GUIDE.findIndex(x=>x.id===guideId);if(i<0)return go('guide');const c=GUIDE[i],nx=GUIDE[i+1];
+ const draw=()=>{const d=gDone(c),n=c.steps.length;
+ $('#main').innerHTML=`<p class="note" style="margin:0 0 6px">המדריך המעשי · פרק ${i+1} מתוך ${GUIDE.length}</p>`+head(c.title,T(c.intro))+`<p class="gmeta">${ic('clock')}${esc(c.time)}<span aria-live="polite">· ${d} מתוך ${n} צעדים בוצעו</span></p>
+ <h2 class="gh">מה צריך</h2><div class="gtools">${c.tools.map(([a,b])=>`<div><b>${esc(a)}</b><span>${T(b)}</span></div>`).join('')}</div>
+ <h2 class="gh">צעד אחרי צעד</h2><ol class="gsteps">${c.steps.map((st,j)=>`<li><label><input type="checkbox" data-gs="${c.id}:${j}" ${S.gd[c.id+':'+j]?'checked':''}><span class="gn" aria-hidden="true">${j+1}</span><span>${T(st)}</span></label></li>`).join('')}</ol>
+ ${calBox('המדריך המעשי: '+c.title)}<div class="gnav"><a class="btn ghost" href="#guide">לכל הפרקים</a>${nx?`<a class="btn" href="#guide-${nx.id}">לפרק הבא: ${esc(nx.title)}</a>`:''}</div>`;
+ $$('[data-gs]').forEach(b=>b.onchange=()=>{S.gd[b.dataset.gs]=b.checked;if(!b.checked)delete S.gd[b.dataset.gs];save();const y=scrollY;draw();scrollTo(0,y);const e=$(`[data-gs="${b.dataset.gs}"]`);if(e)e.focus()})};draw()}
 function tool(){const f={price:toolPrice,health:toolHealth,terms:toolTerms,calc:toolCalc,progress:toolProgress}[toolId];if(!f)return go('tools');f()}
 
 /* --- price list --- */
@@ -1102,7 +1130,7 @@ function toolPrice(){let D=S.tools.price;if(!D||D.v!==2)D=S.tools.price=priceDef
   <div class="prg"><label>משעה<input data-q="from" value="${esc(D.quiet.from)}" inputmode="numeric" maxlength="5"></label><label>עד שעה<input data-q="to" value="${esc(D.quiet.to)}" inputmode="numeric" maxlength="5"></label><label>מחיר לאימון<input data-q="price" value="${D.quiet.price||''}" inputmode="numeric" maxlength="5"></label></div></section>
   <section class="panel ed"><h3 class="eh">תשלום ותנאים</h3><div class="fbar" role="group" aria-label="אמצעי תשלום">${PAY.map(p=>`<button type="button" data-pay="${p}" aria-pressed="${D.pay.includes(p)}">${p}</button>`).join('')}</div>
   <label>שורת תנאים בתחתית<textarea data-f="terms" rows="2" maxlength="160">${esc(D.terms)}</textarea></label><label class="opt"><input type="checkbox" id="uOn" ${D.upd?'checked':''}>להציג "עודכן: ${monthTxt()}"</label>${resetL('price')}</section></div>
-  <div class="pvw"><div class="fbar" role="tablist" aria-label="תצוגה"><button type="button" role="tab" data-v="a4" aria-selected="${view==='a4'}" aria-pressed="${view==='a4'}">דף A4</button><button type="button" role="tab" data-v="wa" aria-selected="${view==='wa'}" aria-pressed="${view==='wa'}">תמונה לוואטסאפ</button></div>
+  <div class="pvw"><div class="fbar" role="tablist" aria-label="תצוגה"><button type="button" role="tab" data-v="a4" aria-selected="${view==='a4'}">דף A4</button><button type="button" role="tab" data-v="wa" aria-selected="${view==='wa'}">תמונה לוואטסאפ</button></div>
   <div id="docw" class="docw"></div><div class="tbar">${view==='a4'?`<button class="pri" type="button" id="pdfB">${ic('file')}הורדת PDF</button><button class="ghost" type="button" id="prnB">הדפסה</button>`:`<button class="pri" type="button" id="pngB">${ic('photo')}הורדת תמונה</button>`}</div>
   <p class="note" style="margin-top:8px">${view==='a4'?'מתאים להדפסה ולשליחה כקובץ.':'תמונה אנכית, נוחה לשליחה בוואטסאפ ולסטורי.'}</p></div></div>`;
   upd();watchFit();bindBrand(full=>full?render():upd());
@@ -1237,5 +1265,4 @@ $('#ckEss').onclick=()=>setC('ess');$('#ckAll').onclick=()=>setC('all');
 addEventListener('hashchange',route);route();
 }
 </script>
-
 </html>
