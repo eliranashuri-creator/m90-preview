@@ -75,6 +75,45 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .price{font-size:clamp(60px,9vw,104px);font-weight:900;line-height:1;color:var(--lime)}
 .offer ul{list-style:none;padding:0}.offer li{display:flex;gap:10px;align-items:center;padding:6px 0}
 .offer li svg{color:var(--lime)}
+.lp-hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(1200px 600px at 85% 10%,#1d6b58 0%,transparent 60%),linear-gradient(160deg,#0b3d33 0%,#062820 100%);padding-top:clamp(96px,9vw,120px)}
+.lp-hgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lp-hero h1{margin:.2em 0 .35em;line-height:1.08}.lp-hero h1 em{font-style:normal;color:var(--lime)}
+.lp-hero .lead{font-size:clamp(17px,1.9vw,20px);color:#dcefe7;max-width:620px}
+.lp-buy{display:flex;flex-wrap:wrap;gap:14px 20px;align-items:center;margin:22px 0 14px}
+.lp-price{display:inline-flex;align-items:baseline;gap:10px}.lp-price s{opacity:.7;font-size:20px;font-weight:600}.lp-price b{font-size:34px;font-weight:900;color:var(--lime);line-height:1}
+.lp-price.big b{font-size:clamp(38px,5vw,52px)}
+.lp-cta{min-height:56px;padding:12px 26px;font-size:18px;box-shadow:0 10px 30px #d0e87340}
+.lp-trust{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px 18px;color:#dcefe7;font-size:15px}.lp-trust li{display:flex;gap:6px;align-items:center}.lp-trust svg{color:var(--lime);width:18px;height:18px}
+.lp-hvis{position:relative;min-height:520px}
+.lp-phone{position:absolute;inset-inline-start:8%;top:0;width:min(250px,48%);border-radius:34px;border:8px solid #0a1f1a;background:#0a1f1a;box-shadow:0 30px 60px #0008;overflow:hidden;transform:rotate(-3deg)}.lp-phone img{display:block;width:100%;height:auto}
+.lp-doc{position:absolute;inset-inline-end:4%;top:70px;width:min(270px,52%);border-radius:10px;box-shadow:0 30px 60px #0007;transform:rotate(4deg);background:#fff}
+.lp-badge{position:absolute;display:inline-flex;gap:6px;align-items:center;background:#fff;color:var(--brand);font-weight:800;font-size:14px;padding:8px 12px;border-radius:30px;box-shadow:0 10px 24px #0005}.lp-badge svg{width:16px;height:16px;color:#d63a1c}
+.lp-badge.b1{inset-inline-end:0;bottom:40px}.lp-badge.b2{inset-inline-start:0;top:46%}
+.lp-stats{background:var(--lime);color:var(--brand);padding:18px max(5vw,16px)}.lp-stats .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;text-align:center}
+.lp-stats b{display:block;font-size:clamp(26px,3.4vw,38px);font-weight:900;line-height:1.1}.lp-stats span{font-size:14px;font-weight:600}
+.lp-math{background:var(--paper)}.lp-mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.lp-mgrid>div{border:2px solid var(--line);border-radius:20px;padding:20px;text-align:center;background:var(--bg)}.lp-mgrid span{display:block;font-weight:700;color:var(--mute)}.lp-mgrid b{display:block;font-size:clamp(32px,4.4vw,48px);font-weight:900;color:var(--brand);line-height:1.15;margin:6px 0}.lp-mgrid small{color:var(--mute);font-size:14px}
+.lp-mgrid .hl{background:var(--brand);border-color:var(--brand)}.lp-mgrid .hl span,.lp-mgrid .hl small{color:#dcefe7}.lp-mgrid .hl b{color:var(--lime)}
+.lp-mnote{font-size:18px;margin:16px 0 0;max-width:760px}
+.lp-tgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:20px}.lp-tgrid figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.lp-timg{background:linear-gradient(160deg,#e9efe9,#d9e3dc);aspect-ratio:4/5;overflow:hidden;display:flex;justify-content:center;padding:16px 16px 0}.lp-timg img{width:88%;height:auto;align-self:flex-start;border-radius:6px 6px 0 0;box-shadow:0 10px 30px #0002}
+.lp-tgrid figcaption{padding:14px 16px 16px}.lp-tgrid b{display:block;font-size:18px;margin-bottom:4px}.lp-tgrid span{font-size:15px;color:var(--mute)}
+.lp-plus{display:flex;gap:10px;align-items:flex-start;margin:18px 0 0;font-size:17px;background:var(--sagebg);border-radius:14px;padding:14px 16px}.lp-plus svg{flex:none;color:var(--brand)}
+.lp-ggrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.lp-gl{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.lp-gl li{display:flex;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:600;font-size:15px}.lp-gl svg{flex:none;color:var(--brand);width:20px;height:20px}
+.lp-fgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}.lp-fgrid>div{background:var(--paper);border-radius:18px;padding:20px;border:1px solid var(--line)}.lp-fgrid .ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--brand);color:var(--lime)}.lp-fgrid h3{margin:12px 0 6px}.lp-fgrid p{margin:0}
+.lp-not{margin:16px 0 0;font-size:17px}
+.lp-obj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}.lp-obj>div{border-inline-start:5px solid var(--lime);background:var(--paper);border-radius:14px;padding:16px 18px}.lp-obj b{font-size:19px}.lp-obj p{margin:6px 0 0}
+.lp-offer .wrap{align-items:start}.lp-stack{list-style:none;padding:0;margin:0;display:grid;gap:10px}.lp-stack li{display:flex;gap:12px;align-items:flex-start;padding:0}.lp-stack svg{flex:none;color:var(--lime);margin-top:3px}.lp-stack b{display:block;font-size:17px}.lp-stack small{display:block;color:#cfe6dc;font-size:14.5px}
+.lp-paycard{background:#fff;color:var(--brand);border-radius:24px;padding:26px;box-shadow:0 30px 60px #0004;text-align:center}.lp-paycard .lp-price s{color:#5b6560;opacity:1}.lp-paycard .lp-price b{color:var(--brand)}
+.lp-pnote{color:#4e665e;margin:6px 0 14px}.lp-paycard .lp-cta{width:100%;background:var(--lime);color:var(--brand)}
+.lp-guar{display:flex;gap:12px;align-items:flex-start;text-align:start;background:#f2f6ec;border-radius:16px;padding:14px;margin-top:16px}.lp-guar>span{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--brand);color:var(--lime)}.lp-guar p{margin:4px 0 0;font-size:14.5px;color:#33413d}
+.lp-friend{margin-top:14px;border:2px dashed #c9d6cf;border-radius:16px;padding:14px;text-align:start}.lp-friend b{display:flex;gap:6px;align-items:center}.lp-friend p{margin:4px 0 10px;font-size:14.5px;color:#4e665e}.lp-friend .btn{border:2px solid var(--brand);color:var(--brand);background:transparent;min-height:44px}
+.lp-final{background:linear-gradient(0deg,#062820e8,#062820cc),url(img/v2/hero.jpg) center/cover;color:#fff;text-align:center}.lp-final h2{color:#fff;max-width:900px;margin:0 auto}.lp-final .lp-buy{justify-content:center}.lp-fsub{display:flex;gap:6px;justify-content:center;align-items:center;color:#dcefe7;margin:0}.lp-fsub svg{color:var(--lime)}
+@media (max-width:980px){.lp-tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.lp-stats .wrap{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:760px){.lp-hgrid,.lp-ggrid{grid-template-columns:minmax(0,1fr)}.lp-hvis{min-height:400px;margin-top:6px}.lp-phone{width:46%;inset-inline-start:6%}.lp-doc{width:50%;top:40px}.lp-badge.b2{top:auto;bottom:4px}
+.lp-mgrid,.lp-fgrid,.lp-obj{grid-template-columns:minmax(0,1fr)}.lp-stats .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.lp-stats .wrap>div:last-child{grid-column:1/-1}.lp-gl{grid-template-columns:minmax(0,1fr)}.lp-buy .lp-cta{width:100%}}
+@media (max-width:420px){.lp-tgrid{grid-template-columns:minmax(0,1fr)}}
 .faq{max-width:820px}.faq details{border-bottom:1px solid var(--line);padding:14px 0}.faq summary{font-weight:700;cursor:pointer;min-height:32px}.faq p{margin:.6em 0 0;color:var(--mute)}
 footer{background:var(--paper);font-size:15px;border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center;justify-content:space-between}
@@ -513,7 +552,7 @@ details.wk .task1{padding:12px 18px}
 
 <div id="root" dir="rtl" lang="he">
 <a class="skip" href="#main">דילוג לתוכן</a>
-<div class="proto" role="note">אב-טיפוס לצפייה: התשלום והכניסה מדומים, והנתונים נשמרים רק בדפדפן הזה.</div>
+<!-- proto banner hidden for preview -->
 <div id="view"></div>
 <div id="cookie" class="cookie" hidden role="dialog" aria-label="עוגיות"><div class="wrap">
  <p style="margin:0;max-width:60em">אנחנו משתמשים בעוגיות חיוניות כדי שהכניסה לאזור האישי תעבוד. עוגיות סטטיסטיקה עוזרות לנו לשפר, ונפעיל אותן רק באישור. <a href="#cookies">פרטים</a></p>
@@ -644,38 +683,78 @@ const FOOT=()=>`<footer class="band"><div class="wrap"><nav aria-label="מסמכ
 <div><button class="link" id="teamBtn" type="button" aria-expanded="false" aria-controls="teamInfo">צוות האתר</button><div id="teamInfo" hidden>לפניות בכתב: ת.ד. 2356, רמת ישי 3009500</div></div>
 <p class="note" style="margin:0;width:100%">המידע באתר הוא מידע כללי בלבד, ואינו ייעוץ משפטי, חשבונאי, מיסויי או רפואי.</p></div></footer>`;
 function bindFoot(){const t=$('#teamBtn');if(t)t.onclick=()=>{const i=$('#teamInfo');i.hidden=!i.hidden;t.setAttribute('aria-expanded',!i.hidden)};const c=$('#cookieBtn');if(c)c.onclick=()=>{$('#cookie').hidden=false;$('#ckEss').focus()}}
+const PRICE={now:49,full:99};
 const LOGO=`<a class="logo" href="#home" aria-label="מסלול 90 - דף הבית">מסלול <b>90</b></a>`;
 
 /* landing */
 function home(){
+ const PR=PRICE;const nTasks=(window.TASKS||[]).length,nCheat=(window.CHEAT||[]).length,nGuide=GUIDE.length;
  const chaps=PARTS.map(p=>`<div class="chap"><img src="img/${PIMG[p.id]}.jpg" alt="" loading="lazy"><div><h3 style="margin:0">${esc(p.title)}</h3><p class="note" style="margin:0">${esc(p.sub)}</p><ul>${p.topics.map(t=>`<li>${ic(EXTRA[t.id]?EXTRA[t.id].icon:'spark')}${esc(t.title)}</li>`).join('')}</ul></div></div>`).join('');
+ const priceTag=(big)=>`<span class="lp-price${big?' big':''}"><s aria-label="מחיר רגיל ${PR.full} ש&quot;ח">${PR.full} ש"ח</s><b>${PR.now} ש"ח</b></span>`;
+ const CTA=(t)=>`<a class="btn pri lp-cta" href="#login">${t||'מתחילים עכשיו - '+PR.now+' ש"ח'} ${ic('arrow')}</a>`;
+ const TOOLS_LP=[['ex-pricelist','בונה מחירון','מזינים מחיר לסדרה - המחיר לאימון והחיסכון מחושבים לבד. 3 עיצובים, PDF ותמונה לוואטסאפ, עם הלוגו שלכם.'],['ex-health','הצהרת בריאות וטופס פתיחה','פרטים, רקע, שאלון בריאות וחתימה - מסמך מקצועי שמתאמן ממלא לפני האימון הראשון.'],['ex-progress','כרטיס התקדמות','יעדים, מדדי כושר, שקילה והיקפים בהסכמה, וסימון אימונים. מגיעים איתו לאימון - ונראים הכי רציניים שיש.'],['ex-terms','תנאי שירות בעמוד אחד','בוחרים סעיפים, משנים ערכים, ומקבלים מסמך מסודר לחתימה. סוף לוויכוחים על ביטולים.']];
+ const STACK=[['route','מסלול אישי של 90 יום','שאלון של 3 דקות קובע מה חשוב לכם עכשיו ועל מה מדלגים'],['lesson',ALL.length+' שיעורים מעשיים','קצרים, עם דוגמאות מהשטח, "הצעד הבא" בכל שקף, סיכום ושיעורי בית'],['tasks',"צ'קליסט 90 יום",nTasks+' משימות לפי שבועות - תמיד יודעים מה עושים השבוע'],['templates','5 כלים עם הלוגו שלכם','מחירון, הצהרת בריאות, תנאי שירות, כרטיס התקדמות ומחשבון הכנסה ותקרה'],['map','המדריך המעשי - '+nGuide+' פרקים','גוגל, אתר, נגישות, רשתות, אוטומציות וכלי AI - צעד אחרי צעד'],['chat','"מה עונים" - '+nCheat+' מצבים','"יקר לי", "אחשוב על זה", ביטולים - והתשובה שעובדת, מוכנה להעתקה'],['spark','פרומפטים ותבניות','תיאור לגוגל, חודש של תוכן, הודעות מעקב - מעתיקים ומדביקים'],['calendar','שיבוץ ביומן בלחיצה','כל משימה שלא עושים היום נקבעת ביומן, עם תזכורת'],['bookmark','"חשוב לי לזכור"','שומרים פסקה, שקף או שיעור - ומוצאים הכל במקום אחד']];
+ const FOR=[['rocket','מתחילים','סיימתם קורס, אולי יש לכם מתאמן או שניים. כאן בונים את הבסיס נכון מהיום הראשון: תיק עוסק, ביטוח, מחיר, ומאיפה מגיעים המתאמנים הראשונים.'],['growth','ותיקים','יש מתאמנים, אבל היומן לא באמת מלא והמחיר תקוע. כאן מעלים מחיר בלי לאבד אנשים, ממלאים שעות מתות ובונים קבוצות.'],['heart','מאמנות','הכל מדבר אליכן בלשון נקבה, עם פרקים שנוגעים בדיוק בכן: קהילות נשים, פניות שלא מרגישות נכון, ואיך אומרים "לא" בנעימות.']];
+ const OBJ=[['"אין לי זמן"','בוחרים מנה יומית של 15, 25 או 40 דקות. המסלול מחלק את השיעורים בהתאם, ומה שלא מספיקים - נקבע ביומן בלחיצה.'],['"אני לא טכנולוגי/ת"','המדריך המעשי מפרק כל דבר טכני לצעדים, ובכל פרק יש בקשה מוכנה שהופכת את Claude או ChatGPT למדריך אישי שמלווה אתכם מסך אחרי מסך.'],['"כבר קניתי קורסים ולא סיימתי"','זה לא קורס. זה כלי שאומר לכם מה עושים היום, ומראה לכם התקדמות. שיעורים קצרים, ומשימה אחת ברורה בכל פעם.'],['"ומה אם זה לא בשבילי?"','יש לכם 45 יום לנסות. לא מתאים - מקבלים את כל הכסף בחזרה. בלי לחכות, בלי תנאים.']];
  $('#view').innerHTML=`<header class="mhead">${LOGO}<a class="btn out" style="color:#fff" href="${S.email?'#today':'#login'}">${S.email?'לאזור האישי':'כניסה'}</a></header>
 <main id="main" tabindex="-1">
-<section class="hero band"><div class="wrap"><div class="in">
- <span class="pill">${ic('bolt')}למאמנים ומאמנות כושר אישיים</span>
- <h1>אתם יודעים לאמן.<br>עכשיו בונים עסק שמתמלא במתאמנים.</h1>
- <p class="lead">90 יום של למידה קצרה, משימות שבועיות וליווי שמותאם לשלב שבו אתם נמצאים: מה לומדים היום, מה עושים השבוע, ואיך יודעים שזה עובד.</p>
- <div class="cta"><a class="btn pri" href="#login">להתחלת המסלול - 49 ש"ח</a><span style="color:#dcefe7">גישה מלאה ל-6 חודשים · אחריות "30 יום של עבודה"</span></div>
- <div class="track" aria-hidden="true">${Array.from({length:13},(_,i)=>`<i class="${i<3?'d':''}">${i+1}</i>`).join('')}</div>
- <div class="tlabel" aria-hidden="true"><span>שבוע 1</span><span>13 שבועות, מסלול אחד</span></div>
-</div></div></section>
+<section class="lp-hero band"><div class="wrap lp-hgrid">
+ <div class="lp-hcopy">
+  <span class="pill">${ic('bolt')}מחיר השקה · למאמנים ומאמנות כושר אישיים</span>
+  <h1>אתם מאמנים מעולים.<br><em>בואו נמלא לכם את היומן.</em></h1>
+  <p class="lead">מסלול של 90 יום שאומר לכם בדיוק מה לעשות היום - ונותן לכם את הכלים לעשות את זה: מחירון עם הלוגו שלכם, תסריטי שיחה, הצהרת בריאות, ומדריך מעשי לגוגל, לאתר ולרשתות. כל מה שהקורס לא לימד אתכם, במקום אחד.</p>
+  <div class="lp-buy">${priceTag(true)}${CTA()}</div>
+  <ul class="lp-trust"><li>${ic('shield')}החזר מלא עד 45 יום</li><li>${ic('clock')}15 דקות ביום</li><li>${ic('lock')}תשלום אחד, בלי מנוי</li><li>${ic('calendar')}גישה ל-6 חודשים</li></ul>
+ </div>
+ <div class="lp-hvis" aria-hidden="true">
+  <div class="lp-phone"><img src="img/sc-today.jpg" alt="" width="600" height="1200"></div>
+  <img class="lp-doc" src="img/ex-pricelist.jpg" alt="" loading="eager">
+  <span class="lp-badge b1">${ic('check')}מחירון מוכן ב-5 דקות</span>
+  <span class="lp-badge b2">${ic('bolt')}מה עושים היום</span>
+ </div>
+</div></section>
+
+<section class="lp-stats"><div class="wrap">${[[ALL.length,'שיעורים מעשיים'],[nGuide,'פרקים במדריך המעשי'],[5,'כלים עם הלוגו שלכם'],[nTasks,"משימות בצ'קליסט"],[nCheat,'תשובות מוכנות ל"יקר לי" ודומיו']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></section>
 
 <section class="band"><div class="wrap statement">
  <div><h2>הקורס לימד אתכם לאמן. אף אחד לא לימד אתכם לבנות עסק.</h2><p class="note" style="font-size:18px">ושם, בדיוק בפער הזה, נתקעים רוב המאמנים והמאמנות הטובים. זה לא חוסר כישרון - זה פשוט החלק שלא מלמדים. עד עכשיו.</p></div>
  <div class="plist">
   <div><span class="ic">${ic('phone')}</span><span>אתם יודעים להוציא מאדם את המיטב באימון - אבל לא בטוחים איך לגרום לו להתקשר מלכתחילה.</span></div>
   <div><span class="ic">${ic('ban')}</span><span>מעלים רילסים ופוסטים, מקבלים לייקים - והטלפון לא מצלצל.</span></div>
-  <div><span class="ic">${ic('tag')}</span><span>לא נעים לבקש את מה שמגיע, אז מורידים מחיר. שוב.</span></div>
+  <div><span class="ic">${ic('tag')}</span><span>"יקר לי" - ואתם מורידים מחיר. שוב.</span></div>
   <div><span class="ic">${ic('pin')}</span><span>שעות בפקקים בין אימונים, ובסוף החודש נשאר פחות ממה שחשבתם.</span></div>
   <div><span class="ic">${ic('repeat')}</span><span>ותיקים בתחום? יש מתאמנים, אבל היומן אף פעם לא באמת מלא, והמחיר תקוע כבר שנים.</span></div>
  </div></div></section>
 
+<section class="band lp-math"><div class="wrap">
+ <h2>החשבון הכי פשוט שתעשו השנה</h2>
+ <div class="lp-mgrid">
+  <div><span>המסלול</span><b>${PR.now} ש"ח</b><small>תשלום אחד</small></div>
+  <div class="hl"><span>מתאמן אחד בסדרת 10</span><b>1,350 ש"ח</b><small>למשל 135 ש"ח לאימון</small></div>
+  <div><span>החזר על מתאמן אחד</span><b>פי ${Math.floor(1350/PR.now)}</b><small>ומתאמן טוב נשאר שנים</small></div>
+ </div>
+ <p class="lp-mnote">ואם רק תפסיקו להוריד מחיר ב"יקר לי" - 10 ש"ח יותר לאימון, ב-10 אימונים בשבוע, הם 400 ש"ח בכל חודש. מהחודש הראשון.</p>
+</div></section>
+
 <section class="band" style="background:var(--sagebg)" aria-labelledby="sch"><div class="wrap">
  <h2 id="sch">ככה זה עובד, יום אחרי יום</h2>
- <p class="note" style="font-size:18px;max-width:640px">לא קורס שצריך לפנות לו ערב. 4 מסכים פשוטים בטלפון, שמובילים אתכם מהעסק שיש לכם היום ליומן מלא.</p>
+ <p class="note" style="font-size:18px;max-width:700px">לא קורס שצריך לפנות לו ערב. ההמלצה שלנו: קודם עוברים על הכל פעם אחת, ביום-יומיים, כדי לראות את התמונה המלאה. אחר כך חוזרים בקצב שלכם - כמה שיעורים בכל פעם, לוקחים מה שמתאים ומתחילים ליישם. 4 מסכים פשוטים בטלפון מובילים אתכם בדרך.</p>
  <div class="sc"><div class="scs" role="tablist" aria-label="איך עובדים עם המסלול">${SC.map((x,i)=>`<button type="button" role="tab" id="sct${i}" aria-controls="scp" aria-selected="${i===0}" tabindex="${i?-1:0}" data-sc="${i}"><span class="scn">${i+1}</span><span><b class="scl">${x[1]}</b><b class="scsh">${x[4]}</b><span class="scd">${x[2]}</span></span></button>`).join('')}</div>
  <div class="scv" id="scp" role="tabpanel" aria-labelledby="sct0"><div class="phone"><img id="scimg" src="img/${SC[0][0]}.jpg" alt="${SC[0][3]}" width="600" height="1200"></div><p class="sccap" id="sccap">${SC[0][2]}</p></div></div>
- <p style="margin-top:22px;font-size:18px"><a class="btn pri" href="#login">להתחלת המסלול - 49 ש"ח</a></p>
+</div></section>
+
+<section class="band lp-tools" aria-labelledby="tlh"><div class="wrap">
+ <h2 id="tlh">כלים שעושים את העבודה בשבילכם</h2>
+ <p class="note" style="font-size:18px;max-width:700px">מעלים לוגו פעם אחת, בוחרים צבעים - וכל מסמך יוצא ממותג, מוכן להדפסה או לשליחה בוואטסאפ. בלי מעצב, בלי לחפש נוסחים, בלי AI.</p>
+ <div class="lp-tgrid">${TOOLS_LP.map(([im,t,d])=>`<figure><div class="lp-timg"><img src="img/${im}.jpg" alt="דוגמה: ${t}" loading="lazy"></div><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join('')}</div>
+ <p class="lp-plus">${ic('chart')}<span><b>ובונוס: מחשבון הכנסה ותקרת עוסק פטור</b> - כמה אימונים צריך כדי להגיע ליעד שלכם, ומתי מתקרבים לתקרה.</span></p>
+</div></section>
+
+<section class="band lp-guide"><div class="wrap lp-ggrid">
+ <div><span class="pill" style="background:#0b3d3314;border-color:#0b3d3330;color:var(--brand)">${ic('map')}כלול במסלול</span>
+ <h2>המדריך המעשי: כל הצד הטכני, צעד אחרי צעד</h2>
+ <p style="font-size:18px">פרופיל עסק בגוגל ואימות, דף אינטרנט שלא נראה כמו AI, תקנון ונגישות, הופעה בגוגל, אינסטגרם, רילסים, וואטסאפ עסקי ואוטומציות. ובכל פרק - בקשה מוכנה שהופכת את Claude או ChatGPT למדריך אישי שמלווה אתכם מסך אחרי מסך.</p></div>
+ <ol class="lp-gl">${GUIDE.map(g=>`<li>${ic(g.icon)}<span>${esc(g.title)}</span></li>`).join('')}</ol>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -685,29 +764,16 @@ function home(){
  <p style="margin-top:14px;font-size:18px"><b>ומה עושים במקום?</b> את זה, ועוד ${ALL.length-1} שיעורים, תמצאו בפנים. <a href="#login">להתחיל את המסלול</a></p>
 </div></section>
 
-<section class="band how"><div class="wrap">
- <h2>לא עוד מדריך שנשכח במגירה. כלי שעובד איתכם כל יום.</h2>
- <div class="grid">
-  <div class="c"><div class="ic">${ic('target')}</div><h3>מסלול שנבנה בשבילך</h3><p>שאלון של 3 דקות קובע מה חשוב לכם עכשיו, ועל מה אפשר לדלג.</p></div>
-  <div class="c"><div class="ic">${ic('clock')}</div><h3>כמה ללמוד היום</h3><p>מנה יומית לפי הזמן שיש לכם: 15, 25 או 40 דקות. בלי להציף, בלי לפספס.</p></div>
-  <div class="c"><div class="ic">${ic('check')}</div><h3>מה עושים אחרי</h3><p>בכל שקף - "הצעד הבא שלכם". בסוף כל שיעור - סיכום ושיעורי בית. ככה רואים שינוי כבר בשבוע הראשון.</p></div>
- </div></div></section>
+<section class="band lp-for" style="background:var(--sky)"><div class="wrap">
+ <h2>בשבילכם, בכל שלב</h2>
+ <div class="lp-fgrid">${FOR.map(([i,t,d])=>`<div><span class="ic">${ic(i)}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+ <p class="lp-not"><b>למי זה לא מתאים?</b> למי שמחפש קסם בלי לעשות כלום. המסלול נותן את הדרך ואת הכלים - את הצעדים עושים אתם, 15 דקות ביום.</p>
+</div></section>
 
 <section class="band"><div class="wrap">
- <h2>בשטח, לא בתיאוריה</h2>
- <div class="mosaic">
-  <figure><img src="img/v2/cover-t17.jpg" alt="מאמן מוביל קבוצה קטנה בפארק בשקיעה" loading="lazy"><figcaption>בונים קבוצה</figcaption></figure>
-  <figure><img src="img/v2/cover-t13.jpg" alt="מאמן בודק שיווי משקל של מתאמנת בסלון ביתה" loading="lazy"><figcaption>אימון היכרות בבית</figcaption></figure>
-  <figure><img src="img/v2/cover-t10.jpg" alt="מאמנת מצלמת את עצמה בטלפון על חצובה" loading="lazy"><figcaption>מצלמים רילס</figcaption></figure>
-  <figure><img src="img/v2/cover-t12.jpg" alt="מאמנת ופיזיותרפיסט לוחצים ידיים בקליניקה" loading="lazy"><figcaption>שיתופי פעולה</figcaption></figure>
-  <figure><img src="img/v2/cover-t5.jpg" alt="מאמן מאמן גבר מבוגר עם משקולות בסלון" loading="lazy"><figcaption>כוח בכל גיל</figcaption></figure>
- </div></div></section>
-
-<section class="band"><div class="wrap">
- <h2>מה יהיה לכם ביד אחרי 30 יום</h2>
- <p class="note" style="font-size:18px">לא עוד ידע תיאורטי. דברים מוכנים, שעובדים בשבילכם כבר מהחודש הראשון:</p>
- <div class="outc">${['פרופיל אינסטגרם שמביא פניות: רילסים עם פתיחה חזקה, סטוריז והדגשות','שעת צילום שבועית אחת ששווה 3 רילסים','תיק עסק מסודר ותנאי שירות של עמוד אחד','פרופיל עסק בגוגל עם תמונות ובקשות לביקורות','הצעה חדה ומשפט מיצוב שמזהים אתכם בו','מחירון מעוצב עם סדרה מומלצת','תסריט לשיחת מכירה ותשובות להתנגדויות','תשובות מהירות בוואטסאפ ורצף מעקב לפניות','מחירון, הצהרת בריאות ותנאי שירות עם הלוגו שלכם, מוכנים להורדה','מדריך מעשי צעד אחרי צעד: גוגל, אתר, נגישות וכלי AI'].map(x=>`<div><span class="ic">${ic('check')}</span><span>${x}</span></div>`).join('')}</div>
- <div class="founder"><span class="ic" style="color:var(--brand);flex:none">${ic('handshake')}</span><div><b style="font-size:18px">מי בנה את המסלול?</b><p style="margin:6px 0 0">מי שניהל בעצמו עסק של מאמני כושר אישיים, ושמאמנים פונים אליו עד היום כדי להתייעץ על שיווק. כל מה שעבד בשטח - ומה שלא עבד - נכנס לכאן.</p></div></div>
+ <h2>"אבל..."</h2>
+ <div class="lp-obj">${OBJ.map(([q,a])=>`<div><b>${q}</b><p>${a}</p></div>`).join('')}</div>
+ <div class="founder" style="margin-top:22px"><span class="ic" style="color:var(--brand);flex:none">${ic('handshake')}</span><div><b style="font-size:18px">מי בנה את המסלול?</b><p style="margin:6px 0 0">מי שניהל בעצמו עסק של מאמני כושר אישיים, ושמאמנים פונים אליו עד היום כדי להתייעץ על שיווק. כל מה שעבד בשטח - ומה שלא עבד - נכנס לכאן. בלי תיאוריה, בלי סיסמאות.</p></div></div>
 </div></section>
 
 <section class="band" style="background:var(--sky)"><div class="wrap">
@@ -716,26 +782,43 @@ function home(){
  <div class="chapters">${chaps}</div>
 </div></section>
 
-<section class="band offer"><div class="wrap">
- <div><div class="price">49 ש"ח</div><p style="font-size:20px;color:#dcefe7">פגישת ייעוץ שיווקי אחת עולה בדרך כלל מאות שקלים. כאן מקבלים מסלול שלם, ב-49 ש"ח - פחות מאימון אחד. מתאמן אחד חדש מחזיר את ההשקעה פי עשרה - וזה רק השבוע הראשון.</p></div>
- <div><ul>${['מסלול אישי לפי השאלון','מנת למידה יומית ומשימה של היום',ALL.length+' שיעורים עם סיכום ושיעורי בית','תסריטי שיחה, תשובות להתנגדויות ופרומפטים מוכנים','רשימת "חשוב לי לזכור" אישית','גישה מלאה ל-6 חודשים'].map(x=>`<li>${ic('check')}${esc(x)}</li>`).join('')}</ul>
- <a class="btn lime" href="#login">להתחיל עכשיו</a><p style="margin-top:16px;color:#dcefe7;font-size:16px"><b style="color:var(--lime)">אחריות "30 יום של עבודה":</b> עבדתם עם המסלול 30 יום, והוא לא נתן לכם לפחות 3 דברים שאפשר ליישם? מהיום ה-30 ועד היום ה-45 מהרכישה אפשר לבקש את כל הכסף בחזרה.</p></div>
+<section class="band offer lp-offer" id="offer"><div class="wrap">
+ <div>
+  <span class="pill">${ic('bolt')}מחיר השקה - לזמן מוגבל</span>
+  <h2 style="color:#fff;margin:6px 0 10px">כל מה שצריך כדי למלא את היומן</h2>
+  <ul class="lp-stack">${STACK.map(([i,t,d])=>`<li>${ic(i)}<span><b>${t}</b><small>${d}</small></span></li>`).join('')}</ul>
+ </div>
+ <div class="lp-paycard">
+  ${priceTag(true)}
+  <p class="lp-pnote">פחות מאימון אחד. תשלום אחד, בלי מנוי, גישה ל-6 חודשים.</p>
+  <a class="btn lime lp-cta" href="#login">אני רוצה להתחיל ${ic('arrow')}</a>
+  <div class="lp-guar"><span>${ic('shield')}</span><div><b>החזר מלא עד 45 יום</b><p>נכנסים, עובדים, מנסים. לא מתאים לכם - שולחים מייל בתוך 45 יום מהרכישה ומקבלים את כל הכסף בחזרה. בלי לחכות ובלי תנאים.</p></div></div>
+  <div class="lp-friend"><b>${ic('share')}יש לכם חבר מאמן?</b><p>מחיר ההשקה תקף גם לו - כל עוד הוא נמשך.</p><a class="btn out" id="lpShare" href="#" target="_blank" rel="noopener">שליחה לחבר בוואטסאפ</a></div>
+ </div>
 </div></section>
 
 <section class="band"><div class="wrap faq">
  <h2>שאלות נפוצות</h2>
  <details><summary>איך נכנסים?</summary><p>מזינים מייל ומקבלים קוד חד-פעמי. בלי סיסמה לזכור, והחשבון אישי.</p></details>
- <details><summary>יש קובץ להורדה?</summary><p>לא. הכל באזור האישי, כדי שהמסלול יתעדכן לפיכם ויזכור מה כבר עשיתם.</p></details>
+ <details><summary>יש קובץ להורדה?</summary><p>המסלול עצמו נמצא באזור האישי, כדי שיתעדכן לפיכם ויזכור מה כבר עשיתם. את המסמכים שאתם יוצרים בכלים - מחירון, הצהרת בריאות, תנאי שירות וכרטיס התקדמות - מורידים כ-PDF או כתמונה.</p></details>
  <details><summary>כמה זמן יש גישה?</summary><p>6 חודשים מיום הרכישה. המסלול בנוי ל-90 יום, כך שיש מרווח נדיב.</p></details>
  <details><summary>זה מתאים גם למאמנות?</summary><p>בטח. בתחילת השאלון בוחרים איך לפנות אליכם - כמאמן או כמאמנת - וכל הכלי מדבר בהתאם.</p></details>
- <details><summary>זה ייעוץ משפטי או חשבונאי?</summary><p>לא. זה מידע כללי שנבדק מול מקורות רשמיים, עם הפניה לאיש מקצוע בכל נושא כזה.</p></details>
- <details><summary>מה אם זה לא יעזור לי?</summary><p>תעבדו עם המסלול 30 יום. אם הוא לא נתן לכם לפחות 3 דברים שאפשר ליישם, אפשר לבקש החזר מלא מהיום ה-30 ועד היום ה-45 מהרכישה. למה רק אחרי 30 יום? כי שינוי בעסק לוקח כמה שבועות של עבודה, ואנחנו רוצים שתיתנו לו הזדמנות אמיתית.</p></details>
- <details><summary>אפשר לבטל?</summary><p>כן, לפי התנאים בתקנון, בנוסף לאחריות.</p></details>
-</div></section></main>${FOOT()}<div class="sticky" id="stk" aria-hidden="true"><span><b>מסלול 90</b> · 49 ש"ח</span><a class="btn lime" href="#login" tabindex="-1">להתחיל</a></div>`;bindFoot();
+ <details><summary>אני ממש בתחילת הדרך. זה מוקדם מדי?</summary><p>להפך. הכי קל לבנות נכון מההתחלה - תיק עוסק, ביטוח, מחיר והמתאמנים הראשונים - מאשר לתקן אחר כך.</p></details>
+ <details><summary>זה ייעוץ משפטי או חשבונאי?</summary><p>לא. זה מידע כללי שנבדק מול מקורות רשמיים, עם המלצה לפנות לאיש מקצוע בכל נושא כזה.</p></details>
+ <details><summary>מה אם זה לא יעזור לי?</summary><p>יש לכם 45 יום מיום הרכישה. לא מתאים - שולחים מייל ומקבלים החזר מלא. עם ההחזר, הגישה לאזור האישי נסגרת.</p></details>
+ <details><summary>למה ${PR.now} ש"ח ולא ${PR.full}?</summary><p>זה מחיר ההשקה. המחיר הרגיל הוא ${PR.full} ש"ח, ומי שמצטרף עכשיו נהנה מהמחיר המיוחד - וגם חבר שהוא שולח אליו את הקישור.</p></details>
+</div></section>
+
+<section class="lp-final band"><div class="wrap">
+ <h2>השאלה היא לא אם ${PR.now} ש"ח שווים את זה.<br>השאלה היא כמה עולה עוד חודש עם יומן חצי ריק.</h2>
+ <div class="lp-buy">${priceTag(true)}${CTA()}</div>
+ <p class="lp-fsub">${ic('shield')}החזר מלא עד 45 יום · גישה מיידית</p>
+</div></section></main>${FOOT()}<div class="sticky" id="stk" aria-hidden="true"><span><b>מסלול 90</b> · <s style="opacity:.7">${PR.full}</s> <b style="color:var(--lime)">${PR.now} ש"ח</b></span><a class="btn lime" href="#login" tabindex="-1">להתחיל</a></div>`;bindFoot();
+ const sh=$('#lpShare');if(sh)sh.href='https://wa.me/?text='+encodeURIComponent('היי, מצאתי משהו שיכול לעזור לך עם העסק: מסלול 90 - כלי למאמני כושר שמוביל צעד אחרי צעד ליומן מלא, עם מחירון עם לוגו, תסריטי שיחה ומדריך לגוגל ולרשתות. עכשיו במחיר השקה '+PR.now+' ש"ח במקום '+PR.full+': ')+location.origin+location.pathname;
  const scb=$$('[data-sc]');const scSel=i=>{scb.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});const im=$('#scimg');im.src='img/'+SC[i][0]+'.jpg';im.alt=SC[i][3];$('#sccap').textContent=SC[i][2];$('#scp').setAttribute('aria-labelledby','sct'+i)};
  scb.forEach((b,i)=>{b.onclick=()=>scSel(i);b.onkeydown=e=>{const d={ArrowLeft:1,ArrowRight:-1,ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(i+d+scb.length)%scb.length;scSel(n);scb[n].focus()}}});
  SC.forEach(x=>{const im=new Image();im.src='img/'+x[0]+'.jpg'});
- const hero=$('.hero'),stk=$('#stk');if(hero&&stk&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>{const on=!e.isIntersecting;stk.classList.toggle('on',on);stk.setAttribute('aria-hidden',String(!on));stk.querySelector('a').tabIndex=on?0:-1}).observe(hero)}}
+ const hero=$('.lp-hero'),stk=$('#stk');if(hero&&stk&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>{const on=!e.isIntersecting;stk.classList.toggle('on',on);stk.setAttribute('aria-hidden',String(!on));stk.querySelector('a').tabIndex=on?0:-1}).observe(hero)}}
 
 /* login + quiz */
 function login(){
@@ -805,7 +888,7 @@ function today(){const tl=todayLessons(),tasks=myTasks(),w=curWeek();
  const first=!read&&!done;const nx=tl[0];const ps=nx&&S.pos[nx.id];const nSl=nx?(nx.slides?nx.slides.length+1:2):0;
  const timeTxt=!nx?'':mins<=d?`כ-${mins} דקות היום, בתוך היעד היומי (${d} דק')`:`כ-${mins} דקות - השיעור הזה מעט ארוך מהיעד היומי (${d} דק'). אפשר לעצור באמצע ולהמשיך מחר מאותו מקום.`;
  const wq=S.wk[w];
- $('#main').innerHTML=head(T(first?'[[ברוך הבא|ברוכה הבאה]] למסלול 90':hi),`שבוע ${w} מתוך 13`,chipsBar())+`${read<3?`<div class="gtip calhint">${ic('calendar')}<p><b>טיפ לפני שמתחילים:</b> ${T('[[תפתח|תפתחי]] את היומן לידך בזמן הקריאה. כל רעיון שאי אפשר לעשות היום - [[קבע|קבעי]] לו מיד יום ושעה ביומן. ככה רעיונות הופכים לפעולות. ליד כל "צעד הבא" יש גם כפתור "לקבוע ביומן".')}</p></div>`:''}
+ $('#main').innerHTML=head(T(first?'[[ברוך הבא|ברוכה הבאה]] למסלול 90':hi),`שבוע ${w} מתוך 13`,chipsBar())+`${read<3?`<div class="gtip calhint">${ic('route')}<p><b>איך הכי נכון לעבור על המסלול:</b> ${T('קודם [[עבור|עברי]] על הכל פעם אחת, ביום-יומיים, בקריאה מהירה - כדי לראות את התמונה המלאה. אחר כך [[חזור|חזרי]] בקצב [[שלך|שלך]], כמה שיעורים בכל פעם, ו[[תשקיע|תשקיעי]] בקריאה: [[בחר|בחרי]] מה לאמץ, [[סמן|סמני]] מה חשוב, ו[[תתחיל|תתחילי]] ליישם. המנה היומית ומסך "היום" יובילו [[אותך|אותך]].')}</p></div><div class="gtip calhint">${ic('calendar')}<p><b>טיפ לפני שמתחילים:</b> ${T('[[תפתח|תפתחי]] את היומן לידך בזמן הקריאה. כל רעיון שאי אפשר לעשות היום - [[קבע|קבעי]] לו מיד יום ושעה ביומן. ככה רעיונות הופכים לפעולות. ליד כל "צעד הבא" יש גם כפתור "לקבוע ביומן".')}</p></div>`:''}
  ${nx?`<section class="nextc" aria-labelledby="nxh"><div><p class="k">${ps!=null?'ממשיכים מהמקום שעצרת':'הצעד הבא שלך'}</p><h2 id="nxh">${T(nx.title)}</h2>
    <p class="m">${ic('clock')}${timeTxt}${ps!=null?` · שקף ${ps+1} מתוך ${nSl}`:''}</p>
    <a class="btn pri" href="#l-${nx.id}">${ps!=null?'להמשיך בשיעור':'להתחיל את השיעור'} ${ic('arrow')}</a>
@@ -969,9 +1052,9 @@ function acc(){const until=new Date(S.since||Date.now());until.setMonth(until.ge
 
 function tipCard(){const d=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);const n=d%TIPS.length,k='tip:'+n;
  return `<div class="tipday"><span class="tdi">${ic('spark')}</span><div style="flex:1"><b>טיפ השיווק של היום</b><p>${T(TIPS[n])}</p></div>${bmBtn(k,{type:'para',tid:'t24',text:'טיפ שיווקי: '+G(TIPS[n])},'שמירת הטיפ')}</div>`}
-function shareBox(){return `<div class="share"><div><h3 style="margin:0 0 4px">${T('[[מכיר|מכירה]] מאמן או מאמנת שזה יעזור להם?')}</h3><p style="margin:0">${T('ההודעה מוכנה, ואפשר לערוך אותה לפני השליחה.')}</p></div><a class="btn" id="shareA" href="#" target="_blank" rel="noopener">${ic('share')}שיתוף בוואטסאפ</a></div>`}
+function shareBox(){return `<div class="share"><div><h3 style="margin:0 0 4px">${T('[[מכיר|מכירה]] מאמן או מאמנת שזה יעזור להם?')}</h3><p style="margin:0">${T('מחיר ההשקה ('+PRICE.now+' ש"ח במקום '+PRICE.full+') תקף גם לחבר. ההודעה מוכנה, ואפשר לערוך אותה לפני השליחה.')}</p></div><a class="btn" id="shareA" href="#" target="_blank" rel="noopener">${ic('share')}שיתוף בוואטסאפ</a></div>`}
 function bindShare(){const a=$('#shareA');if(!a)return;const ref=(S.email||'').split('@')[0].replace(/[^a-z0-9]/gi,'').slice(0,8)||'friend';
- a.href='https://wa.me/?text='+encodeURIComponent(G('היי, אני [[עובד|עובדת]] עם מסלול 90 - כלי שמוביל מאמני כושר צעד אחר צעד לבנות את העסק. שווה להציץ: ')+location.origin+location.pathname+'?ref='+ref)}
+ a.href='https://wa.me/?text='+encodeURIComponent(G('היי, אני [[עובד|עובדת]] עם מסלול 90 - כלי שמוביל מאמני כושר צעד אחרי צעד ליומן מלא. עכשיו במחיר השקה '+PRICE.now+' ש"ח במקום '+PRICE.full+', ושווה לתפוס: ')+location.origin+location.pathname+'?ref='+ref)}
 
 
 /* onboarding tour */
@@ -1276,7 +1359,7 @@ terms:['תקנון ותנאי שימוש',`<h2>השירות</h2><p>"מסלול 9
 <h2>מחיר וגישה</h2><p>המחיר מוצג בדף הרכישה וכולל את כל המסים החלים. הגישה ניתנת ל-6 חודשים מיום הרכישה.</p>
 <h2>שימוש אישי</h2><p>הרישיון אישי ואינו ניתן להעברה. אין להעביר את פרטי הכניסה, להעתיק או להפיץ את התוכן. חשבון שנעשה בו שימוש חריג עלול להיחסם.</p>
 <h2>ביטול עסקה</h2><p>אפשר לבטל בתוך 14 יום מיום הרכישה ולקבל החזר מלא, כל עוד לא הושלם השאלון. לאחר מכן הביטול יהיה לפי הוראות חוק הגנת הצרכן החלות על תוכן דיגיטלי. בקשת ביטול - בכתב, לכתובת למטה.</p>
-<h2>אחריות "30 יום של עבודה"</h2><p>בנוסף לזכות הביטול לפי החוק: מי שעבד עם המסלול 30 יום ולא קיבל ממנו לפחות 3 דברים שאפשר ליישם, רשאי לבקש החזר מלא של התשלום מהיום ה-30 ועד היום ה-45 מיום הרכישה, בפנייה בכתב. עם ביצוע ההחזר, הגישה לאזור האישי נסגרת. האחריות ניתנת פעם אחת לכל אדם.</p>
+<h2>אחריות החזר מלא - 45 יום</h2><p>בנוסף לזכות הביטול לפי החוק: בתוך 45 יום מיום הרכישה אפשר לבקש החזר מלא של התשלום, בפנייה בכתב, בלי צורך לנמק. עם ביצוע ההחזר, הגישה לאזור האישי נסגרת. האחריות ניתנת פעם אחת לכל אדם.</p>
 <h2>קניין רוחני</h2><p>כל התוכן שייך למפעיל האתר ומוגן בזכויות יוצרים.</p>
 <h2>קישורי שותפים</h2><p>חלק מההמלצות על כלים ושירותים עשויות לכלול קישורי שותפים. במקרה כזה זה יצוין ליד הקישור, וההמלצה ניתנת רק כשהכלי באמת מתאים.</p><h2>יצירת קשר</h2><p>בכתב: ת.ד. 2356, רמת ישי 3009500.</p>`],
 a11y:['הצהרת נגישות',`<p>האתר נבנה בהתאם לתקן הישראלי 5568 ברמה AA (על בסיס WCAG 2.0), ולתקנות שוויון זכויות לאנשים עם מוגבלות.</p>
