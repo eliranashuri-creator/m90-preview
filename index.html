@@ -458,11 +458,25 @@ details.wk .task1{padding:12px 18px}
 .ed label,.fgrid label{display:grid;gap:4px;font-size:14px;color:var(--mute);margin-bottom:10px}.ed label.opt{display:flex;color:var(--ink);font-size:16px}
 .fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 14px}
 .prow{border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 10px;display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px}.prow .wide{grid-column:1/-1}.prow .opt.sm{min-height:40px;padding:4px 10px;font-size:14px;margin:0}.prow input{min-height:44px}
-.docw{background:var(--sagebg);border-radius:14px;padding:0;overflow:hidden;position:relative}.docw>.doc{transform:scale(var(--z,1));transform-origin:top right;box-shadow:0 2px 12px #0002;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.docw{background:var(--sagebg);border-radius:14px;padding:0;overflow:hidden;position:relative}.docw>*{transform:scale(var(--z,1));transform-origin:top right;box-shadow:0 2px 12px #0002;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .tbar{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.tbar .pri{flex:1}
 .cres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}.cres>div{background:var(--sagebg);border-radius:12px;padding:12px}.cres small{display:block;color:var(--mute);font-size:13px}.cres b{font-size:22px}
 @media(max-width:900px){.tl2{grid-template-columns:minmax(0,1fr)}.tl2>div:last-child{order:-1}}
 @media(max-width:760px){.bnav button{font-size:12px}.cres{grid-template-columns:minmax(0,1fr)}}
+.sw{width:16px;height:16px;border-radius:50%;display:inline-block}
+.eds{display:grid;gap:14px}.ed .eh{font-size:17px;margin:0 0 10px}
+.prc{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--paper)}.prc.on{border:2px solid var(--lime)}
+.prt{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-bottom:8px}.prt select{font:inherit;font-size:15px;min-height:44px;border-radius:10px;border:2px solid var(--line);background:var(--paper);color:var(--ink);padding:4px 10px;max-width:60%}
+.mv{display:flex;gap:4px}.ib{min-height:44px;min-width:44px;padding:0;border-radius:10px;background:var(--sagebg);color:var(--ink);font-size:13px}.ib:disabled{opacity:.35;cursor:default}.ib svg{width:18px;height:18px}
+.prg{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:0 10px}
+.prf{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}.rcalc{font-size:14px;color:var(--brand2);font-weight:600;display:grid;gap:4px}.rw{display:flex;gap:6px;align-items:center;color:#a15c00;font-weight:500}.rw svg{width:16px;height:16px}
+.addr{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.ghost.sm,.sm.ghost{min-height:40px;padding:6px 12px;font-size:14px}
+.pvw{position:sticky;top:84px}.pvw>.fbar{margin-bottom:10px}
+.tcl{border-bottom:1px solid var(--line);padding:8px 0;display:grid;gap:6px}.tcl.off>*:not(:first-child){opacity:.45}.tcl input:not([type]){min-height:44px}
+.tin{display:flex!important;gap:8px;align-items:center;font-size:14px;color:var(--mute)}.tin input{width:90px;min-height:40px;text-align:center}
+.cbar{position:relative;height:14px;border-radius:8px;background:var(--line);overflow:visible}.cbar i{display:block;height:100%;border-radius:8px}.cbar span{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--mute)}
+@media(max-width:900px){.pvw{position:static}}
+.mbar{display:none}@media(max-width:900px){.mbar{display:block;position:fixed;inset-inline:0;bottom:0;z-index:36;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line)}.mbar .pri{width:100%}#main:has(.mbar){padding-bottom:110px}}
 </style>
 
 <div id="root" dir="rtl" lang="he">
@@ -942,141 +956,238 @@ function tour(i=0){
 let toolId='';
 S.brand=S.brand||{};S.tools=S.tools||{};
 const TOOLS=[
- ['price','tag','בונה מחירון','מעלים לוגו, עורכים מחירים ומורידים מחירון מעוצב כ-PDF - לוואטסאפ או להדפסה.','t15'],
- ['health','shield','הצהרת בריאות','טופס מוכן עם הלוגו והפרטים [[שלך|שלך]], להדפסה או לשליחה למתאמן לפני האימון הראשון.','t3'],
- ['terms','file','תנאי שירות בעמוד אחד','ביטולים, תשלום, תוקף סדרה ואיחורים - בוחרים, ומקבלים מסמך מסודר להחתמה.','t3'],
- ['calc','chart','מחשבון הכנסה ותקרת עוסק פטור','כמה אימונים בשבוע אפשר לפני שעוברים את התקרה, ומה ההכנסה השנתית הצפויה.','t2'],
- ['progress','growth','כרטיס התקדמות מתאמן','כרטיס להדפסה עם יעדים, מדידות וסימון אימונים - כלי שימור פשוט וחזק.','t20']];
-const PAL={green:['#152E29','#D0E873'],navy:['#14213D','#FCA311'],black:['#111111','#E63946'],teal:['#0F4C5C','#F4A259'],purple:['#3D2C8D','#C2F970']};
+ ['price','tag','בונה מחירון','מזינים מחיר לסדרה - והמחיר לאימון והחיסכון מחושבים לבד. 3 עיצובים, PDF ותמונה לוואטסאפ.','t15'],
+ ['health','shield','הצהרת בריאות','טופס קליטה מלא עם הלוגו [[שלך|שלך]]: פרטים, רקע ומטרות, שאלון בריאות וחתימה.','t3'],
+ ['terms','file','תנאי שירות בעמוד אחד','בוחרים אילו סעיפים להכניס ומשנים ערכים - ומקבלים מסמך מסודר לחתימה.','t3'],
+ ['calc','chart','מחשבון הכנסה ותקרת עוסק פטור','הכנסה שנתית, אחוז מהתקרה, רווח חודשי משוער, וכמה אימונים צריך כדי להגיע ליעד [[שלך|שלך]].','t2'],
+ ['progress','growth','כרטיס התקדמות מתאמן','יעדים, מדידות שבוחרים בעצמך וסימון אימונים - להדפסה ולמעבר משותף פעם בחודש.','t20']];
+const PAL={green:['#152E29','#D0E873'],navy:['#14213D','#FCA311'],black:['#111111','#E63946'],teal:['#0F4C5C','#F4A259'],purple:['#3D2C8D','#C2F970'],sand:['#5B4636','#E9C46A']};
+const PALN={green:'ירוק וליים',navy:'כחול וכתום',black:'שחור ואדום',teal:'טורקיז ואפרסק',purple:'סגול וליים',sand:'חום וזהב'};
 const bcol=()=>PAL[S.brand.pal||'green'];
-function brandBox(){const b=S.brand;return `<details class="pstage" ${b.name?'':'open'} style="margin-bottom:16px"><summary><span class="lic">${ic('user')}</span><span><b>פרטי העסק שלך</b><br><span class="sb">${b.name?esc(b.name)+' · נשמר לכל הכלים':'ממלאים פעם אחת, וזה נכנס לכל המסמכים'}</span></span>${ic('chev','i chev')}</summary>
+const fmtN=n=>(Math.round(+n||0)).toLocaleString('he-IL');
+const numV=v=>+String(v).replace(/[^\d.]/g,'')||0;
+const monthTxt=()=>new Date().toLocaleDateString('he-IL',{month:'long',year:'numeric'});
+function brandBox(){const b=S.brand;return `<details class="pstage" ${b.name?'':'open'} style="margin-bottom:16px"><summary><span class="lic">${ic('user')}</span><span><b>פרטי העסק ועיצוב</b><br><span class="sb">${b.name?esc(b.name)+' · '+PALN[b.pal||'green']+' · משותף לכל הכלים':'ממלאים פעם אחת, וזה נכנס לכל המסמכים'}</span></span>${ic('chev','i chev')}</summary>
  <div style="padding:0 18px 18px"><div class="fgrid">
- <label>שם העסק או השם שלך<input id="bName" value="${esc(b.name||'')}" placeholder="למשל: טל כהן - אימון אישי"></label>
- <label>משפט קצר מתחת לשם<input id="bTag" value="${esc(b.tag||'')}" placeholder="למשל: אימון אישי בבית ובפארק, חיפה והקריות"></label>
- <label>טלפון<input id="bPhone" value="${esc(b.phone||'')}" inputmode="tel" dir="ltr" placeholder="050-0000000"></label>
- <label>אינסטגרם או אתר (לא חובה)<input id="bWeb" value="${esc(b.web||'')}" dir="ltr" placeholder="@tal.fit"></label></div>
- <p class="note" style="margin:12px 0 6px">לוגו (PNG או JPG)</p><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${b.logo?`<img src="${b.logo}" alt="הלוגו שהועלה" style="height:56px;max-width:160px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px">`:''}<label class="btn ghost" style="cursor:pointer">${ic('photo')}${b.logo?'החלפת לוגו':'העלאת לוגו'}<input type="file" id="bLogo" accept="image/png,image/jpeg,image/webp" class="sr"></label>${b.logo?'<button class="link" id="bLogoRm" type="button">הסרת הלוגו</button>':''}</div>
- <p class="note" style="margin:12px 0 6px">צבעי המסמך</p><div class="fbar" role="radiogroup" aria-label="צבעי המסמך">${Object.entries(PAL).map(([k,[a,c]])=>`<button type="button" data-pal="${k}" role="radio" aria-checked="${(b.pal||'green')===k}" aria-label="ערכת צבעים ${k}" style="gap:6px"><i style="width:18px;height:18px;border-radius:50%;background:${a};display:inline-block"></i><i style="width:18px;height:18px;border-radius:50%;background:${c};display:inline-block"></i></button>`).join('')}</div>
- <p class="note" style="margin:10px 0 0">הלוגו והפרטים נשמרים רק בדפדפן הזה.</p></div></details>`}
+ <label>שם העסק או השם שלך<input id="bName" value="${esc(b.name||'')}" placeholder="למשל: טל כהן - אימון אישי" maxlength="40"></label>
+ <label>משפט קצר מתחת לשם<input id="bTag" value="${esc(b.tag||'')}" placeholder="למשל: אימון אישי בבית ובפארק, חיפה והקריות" maxlength="60"></label>
+ <label>טלפון<input id="bPhone" value="${esc(b.phone||'')}" inputmode="tel" dir="ltr" placeholder="050-0000000" maxlength="20"></label>
+ <label>אינסטגרם או אתר (לא חובה)<input id="bWeb" value="${esc(b.web||'')}" dir="ltr" placeholder="@tal.fit" maxlength="40"></label></div>
+ <p class="note" style="margin:12px 0 6px">לוגו (PNG שקוף נראה הכי טוב)</p><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${b.logo?`<img src="${b.logo}" alt="הלוגו שהועלה" style="height:56px;max-width:160px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px">`:''}<label class="btn ghost" style="cursor:pointer">${ic('photo')}${b.logo?'החלפת לוגו':'העלאת לוגו'}<input type="file" id="bLogo" accept="image/png,image/jpeg,image/webp" class="sr"></label>${b.logo?'<button class="link" id="bLogoRm" type="button">הסרת הלוגו</button>':'<span class="note">בלי לוגו - יופיע עיגול עם האות הראשונה של השם</span>'}</div>
+ <p class="note" style="margin:12px 0 6px">צבעי המסמכים</p><div class="fbar" role="radiogroup" aria-label="צבעי המסמכים">${Object.entries(PAL).map(([k,[a,c]])=>`<button type="button" data-pal="${k}" role="radio" aria-checked="${(b.pal||'green')===k}" style="gap:6px"><i class="sw" style="background:${a}"></i><i class="sw" style="background:${c}"></i>${PALN[k]}</button>`).join('')}</div>
+ <p class="note" style="margin:10px 0 0">הלוגו והפרטים נשמרים רק במכשיר הזה.</p></div></details>`}
 function bindBrand(re){const up=(k,v)=>{S.brand[k]=v;save();re(true)};
  [['bName','name'],['bTag','tag'],['bPhone','phone'],['bWeb','web']].forEach(([id,k])=>{const e=$('#'+id);if(e)e.oninput=()=>{S.brand[k]=e.value;save();re(false)}});
  $$('[data-pal]').forEach(b=>b.onclick=()=>up('pal',b.dataset.pal));
  const rm=$('#bLogoRm');if(rm)rm.onclick=()=>up('logo','');
- const f=$('#bLogo');if(f)f.onchange=()=>{const file=f.files[0];if(!file)return;if(file.size>8e6){toast('הקובץ גדול מדי');return}
-  const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const m=400,sc=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);let d=c.toDataURL('image/png');if(d.length>300000)d=c.toDataURL('image/jpeg',.85);up('logo',d);toast('הלוגו נשמר')};img.src=r.result};r.readAsDataURL(file)}}
-function docHead(title){const b=S.brand,[a,c]=bcol();return `<div class="dh" style="border-bottom:4px solid ${c}"><div>${b.logo?`<img src="${b.logo}" alt="" class="dlogo">`:`<span class="dmono" style="background:${a};color:${c}">${esc((b.name||'מ').trim()[0]||'מ')}</span>`}</div><div style="flex:1"><b class="dn" style="color:${a}">${esc(b.name||'שם העסק')}</b>${b.tag?`<span class="dt">${esc(b.tag)}</span>`:''}</div><div class="dc">${b.phone?`<span dir="ltr">${esc(b.phone)}</span>`:''}${b.web?`<span dir="ltr">${esc(b.web)}</span>`:''}</div></div>${title?`<h2 class="dtitle" style="color:${a}">${esc(title)}</h2>`:''}`}
-const DOCCSS=`.doc{-webkit-text-size-adjust:100%;text-size-adjust:100%;width:794px;min-height:1123px;background:#fff;color:#1d2420;padding:56px 60px;box-sizing:border-box;font-family:Rubik,Arial,sans-serif;direction:rtl;text-align:right;font-size:16px;line-height:1.55}
-.doc *{box-sizing:border-box}.dh{display:flex;gap:18px;align-items:center;padding-bottom:18px;margin-bottom:22px}.dlogo{max-height:78px;max-width:180px;object-fit:contain;display:block}
-.dmono{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:30px}.dn{display:block;font-size:26px;font-weight:800;line-height:1.2}.dt{display:block;color:#56625c;font-size:15px}
-.dc{display:grid;gap:2px;text-align:left;font-size:15px;color:#36403b}.dtitle{font-size:30px;margin:0 0 18px;font-weight:800}
-.prows{display:grid;gap:10px}.pr{position:relative;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;border-radius:14px;background:#f3f3ee}.pr.rec{padding-top:24px}
-.pr b{display:block;font-size:19px}.pr small{display:block;font-size:14px;opacity:.85}.pp{font-weight:800;font-size:24px;white-space:nowrap}
-.ptag{position:absolute;top:-11px;right:18px;font-size:13px;font-weight:700;padding:2px 12px;border-radius:99px}
-.pq{margin:18px 0 0;padding:10px 14px;border-right:5px solid;background:#fafaf6;font-weight:600}.pf{margin:16px 0 0;color:#56625c;font-size:14px}
-.hf{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-bottom:18px;font-size:15px}.hs{font-weight:700;margin:14px 0 8px;font-size:17px}
-.ht{width:100%;border-collapse:collapse;font-size:14.5px}.ht th,.ht td{border:1px solid #cfd3cc;padding:7px 9px;text-align:right;vertical-align:top}.ht th{background:#f3f3ee}.ht .bx,.bx{text-align:center;width:44px;font-size:18px}
-.hn{margin:14px 0;padding:10px 14px;border-right:5px solid;background:#fafaf6;font-weight:600}.hd{margin:14px 0}.sig{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0}.minor{margin-top:12px;padding-top:10px;border-top:1px dashed #cfd3cc}
-.dfoot{margin-top:28px;font-size:12.5px;color:#5b6560}.tl{margin:0}.tli{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;font-size:17px}.tn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;margin-top:1px}
-.gl{display:flex;gap:12px;align-items:center;margin-bottom:12px}.gn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700}.ln{flex:1;border-bottom:1px solid #9aa39d;height:24px}
-.dots{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}.dots span{border:2px solid #cfd3cc;border-radius:10px;height:44px;display:grid;place-items:center;color:#5b6560;font-size:13px}`;
+ const f=$('#bLogo');if(f)f.onchange=()=>{const file=f.files[0];if(!file)return;if(file.size>8e6){toast('הקובץ גדול מדי (עד 8MB)');return}
+  const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const m=500,sc=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);let d=c.toDataURL('image/png');if(d.length>350000)d=c.toDataURL('image/jpeg',.88);up('logo',d);toast('הלוגו נשמר')};img.onerror=()=>toast('לא הצלחנו לקרוא את הקובץ');img.src=r.result};r.readAsDataURL(file)}}
+const mono=(sz)=>{const b=S.brand,[a,c]=bcol();return `<span class="dmono" style="width:${sz}px;height:${sz}px;font-size:${Math.round(sz*.46)}px;background:${a};color:${c}">${esc((b.name||'מ').trim()[0]||'מ')}</span>`};
+function docHead(title,lay='classic'){const b=S.brand,[a,c]=bcol();
+ const logo=b.logo?`<img src="${b.logo}" alt="" class="dlogo">`:mono(64);
+ const ct=`${b.phone?`<span dir="ltr">${esc(b.phone)}</span>`:''}${b.web?`<span dir="ltr">${esc(b.web)}</span>`:''}`;
+ if(lay==='band')return `<div class="dband" style="background:${a}"><div class="dbl">${b.logo?`<span class="dlw"><img src="${b.logo}" alt="" class="dlogo"></span>`:mono(64)}</div><div style="flex:1"><b class="dn" style="color:#fff">${esc(b.name||'שם העסק')}</b>${b.tag?`<span class="dt" style="color:#ffffffcc">${esc(b.tag)}</span>`:''}</div><div class="dc" style="color:#fff">${ct}</div></div><div class="dbar" style="background:${c}"></div>${title?`<h2 class="dtitle" style="color:${a}">${esc(title)}</h2>`:''}`;
+ if(lay==='minimal')return `<div class="dmin"><div>${logo}</div><b class="dn" style="color:${a}">${esc(b.name||'שם העסק')}</b>${b.tag?`<span class="dt">${esc(b.tag)}</span>`:''}</div>${title?`<h2 class="dtitle dtc" style="color:${a}">${esc(title)}<i style="background:${c}"></i></h2>`:''}`;
+ return `<div class="dh" style="border-bottom:4px solid ${c}"><div>${logo}</div><div style="flex:1"><b class="dn" style="color:${a}">${esc(b.name||'שם העסק')}</b>${b.tag?`<span class="dt">${esc(b.tag)}</span>`:''}</div><div class="dc">${ct}</div></div>${title?`<h2 class="dtitle" style="color:${a}">${esc(title)}</h2>`:''}`}
+const docFoot=(upd)=>{const b=S.brand,[a]=bcol();const ct=[b.phone,b.web].filter(Boolean);if(!ct.length&&!upd&&!b.name)return '';return `<div class="dfo" style="border-color:${a}33"><span>${esc(b.name||'')}</span><span class="dfc">${ct.map(x=>`<bdi dir="ltr">${esc(x)}</bdi>`).join('<i>|</i>')}</span>${upd?`<span>עודכן: ${monthTxt()}</span>`:''}</div>`};
+const DOCCSS=`.doc{-webkit-text-size-adjust:100%;text-size-adjust:100%;width:794px;min-height:1123px;background:#fff;color:#1d2420;padding:56px 60px;box-sizing:border-box;font-family:Rubik,Arial,sans-serif;direction:rtl;text-align:right;font-size:16px;line-height:1.55;position:relative}
+.doc *{box-sizing:border-box}.dh{display:flex;gap:18px;align-items:center;padding-bottom:18px;margin-bottom:24px}.dlogo{max-height:78px;max-width:180px;object-fit:contain;display:block}
+.dmono{border-radius:16px;display:grid;place-items:center;font-weight:800;flex:none}.dn{display:block;font-size:26px;font-weight:800;line-height:1.2}.dt{display:block;color:#56625c;font-size:15px}
+.dc{display:grid;gap:2px;text-align:left;font-size:15px;color:#36403b}.dtitle{font-size:30px;margin:0 0 20px;font-weight:800}
+.dband{display:flex;gap:18px;align-items:center;margin:-56px -60px 0;padding:34px 60px}.dlw{background:#fff;border-radius:14px;padding:8px;display:block}.dlw .dlogo{max-height:62px}.dbar{height:8px;margin:0 -60px 30px}
+.dmin{text-align:center;display:grid;justify-items:center;gap:6px;margin-bottom:18px}.dmin .dlogo{max-height:90px}.dtc{text-align:center;position:relative;padding-bottom:12px}.dtc i{position:absolute;bottom:0;left:50%;width:60px;height:4px;border-radius:4px;transform:translateX(-50%)}
+.prows{display:grid;gap:12px}.pr{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;border-radius:16px;background:#f3f3ee}.pr.rec{padding-top:26px}
+.pr b{display:block;font-size:20px}.pr small{display:block;font-size:14.5px;opacity:.85;margin-top:2px}.pp{text-align:left;white-space:nowrap}.pp b{font-size:27px;font-weight:800;display:block;line-height:1.1}.pp small{font-size:13px}
+.ptag{position:absolute;top:-12px;right:20px;font-size:13px;font-weight:700;padding:3px 14px;border-radius:99px}.psave{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border-radius:99px;margin-top:6px}
+.lay-minimal .prows{gap:0}.lay-minimal .pr{background:none;border-radius:0;border-bottom:1px solid #e3e5df;padding:16px 4px}.lay-minimal .pr.rec{border:2px solid;border-radius:14px;padding:24px 16px 16px;margin:8px 0}
+.pq{margin:20px 0 0;padding:12px 16px;border-right:5px solid;background:#fafaf6;font-weight:600;border-radius:4px}.pf{margin:16px 0 0;color:#56625c;font-size:14.5px}
+.pchips{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.pchips span{border:1px solid #d6d9d2;border-radius:99px;padding:3px 12px;font-size:14px}
+.dupd{position:absolute;bottom:26px;left:60px;font-size:12px;color:#8a938e}
+.dfo{position:absolute;bottom:22px;right:60px;left:60px;display:flex;justify-content:space-between;gap:16px;border-top:1px solid;padding-top:10px;font-size:13px;color:#56625c}.dfc{display:flex;gap:10px}.dfc i{font-style:normal;opacity:.5}
+.hf{display:grid;grid-template-columns:1fr 1fr;gap:14px 28px;margin-bottom:6px;font-size:15px}.hf span{display:flex;gap:8px;align-items:flex-end}.hf span i{flex:1;border-bottom:1px solid #9aa39d;height:20px}
+.hsec{display:flex;gap:10px;align-items:center;font-weight:700;margin:20px 0 10px;font-size:17px}.hsec span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-size:13px;color:#fff;flex:none}
+.ht{width:100%;border-collapse:collapse;font-size:14.5px}.ht th,.ht td{border:1px solid #d3d6cf;padding:7px 10px;text-align:right;vertical-align:top}.ht th{background:#f3f3ee;font-weight:700}.ht .bx,.bx{text-align:center;width:46px;font-size:18px}
+.hn{margin:14px 0;padding:10px 14px;border-right:5px solid;background:#fafaf6;font-weight:600}.hd{margin:14px 0}.sig{display:flex;gap:28px;flex-wrap:wrap;margin:20px 0}.sig span{display:flex;gap:8px;align-items:flex-end;flex:1;min-width:180px}.sig span i{flex:1;border-bottom:1px solid #9aa39d;height:22px}
+.minor{margin-top:10px;padding:12px 14px;border:1px dashed #c4c9c1;border-radius:10px}.dfoot{margin-top:24px;font-size:12.5px;color:#5b6560}
+.tl{margin:0}.tli{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px;font-size:16.5px}.tn{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;margin-top:1px}
+.gl{display:flex;gap:12px;align-items:center;margin-bottom:12px}.gn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;flex:none}.ln{flex:1;border-bottom:1px solid #9aa39d;height:24px}
+.dots{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}.dots span{border:2px solid #cfd3cc;border-radius:10px;height:46px;display:grid;place-items:center;color:#5b6560;font-size:13px}
+.wa{-webkit-text-size-adjust:100%;width:540px;min-height:675px;background:#fff;color:#1d2420;font-family:Rubik,Arial,sans-serif;direction:rtl;text-align:right;box-sizing:border-box;padding:0 0 22px;font-size:15px;line-height:1.45}
+.wa *{box-sizing:border-box}.wah{padding:26px 28px 22px;display:flex;gap:14px;align-items:center}.wah .dlogo{max-height:56px;max-width:120px}.wah .dlw{padding:6px;border-radius:12px}.wah b{display:block;font-size:22px;font-weight:800;line-height:1.15}.wah small{display:block;font-size:13px;opacity:.85}
+.wat{font-size:24px;font-weight:800;margin:20px 28px 12px}.war{display:grid;gap:8px;padding:0 28px}.war>div{position:relative;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-radius:12px;background:#f3f3ee}.war>div.rec{padding-top:18px}
+.war b{display:block;font-size:16px}.war small{display:block;font-size:12px;opacity:.85}.war .pp b{font-size:21px}.war .ptag{font-size:11px;top:-9px;padding:2px 10px}
+.waq{margin:14px 28px 0;padding:8px 12px;border-right:4px solid;background:#fafaf6;font-weight:600;font-size:13.5px}.waf{margin:14px 28px 0;font-size:12.5px;color:#56625c}.wap{margin:16px 28px 0;padding:10px 14px;border-radius:12px;text-align:center;font-weight:700;font-size:17px}`;
+document.head.insertAdjacentHTML('beforeend','<style>'+DOCCSS+'</style>');
 let libP=null;
 function loadLibs(){if(libP)return libP;const ld=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
  libP=Promise.all([ld('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),ld('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]).catch(e=>{libP=null;throw e});return libP}
-async function toPDF(el,name,btn){const old=btn.innerHTML;btn.disabled=true;btn.textContent='מכין את הקובץ...';
- try{await loadLibs();const box=document.createElement('div');box.style.cssText='position:fixed;left:-10000px;top:0;';const cl=el.cloneNode(true);cl.removeAttribute('id');box.appendChild(cl);document.body.appendChild(box);const cv=await html2canvas(cl,{windowWidth:1000,scale:2,backgroundColor:'#ffffff',useCORS:true});const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4'});
-  const W=210,H=297,ih=cv.height*W/cv.width;let y=0;const img=cv.toDataURL('image/jpeg',.92);
-  if(ih<=H)pdf.addImage(img,'JPEG',0,0,W,ih);else if(ih<=H*1.4){const k=H/ih;pdf.addImage(img,'JPEG',(W-W*k)/2,0,W*k,H)}else{while(y<ih){pdf.addImage(img,'JPEG',0,-y,W,ih);y+=H;if(y<ih)pdf.addPage()}}
-  box.remove();pdf.save(name+'.pdf');toast('הקובץ ירד למכשיר')}
- catch(e){document.querySelectorAll('body>div[style*="-10000px"]').forEach(x=>x.remove());toast('לא הצלחנו ליצור PDF. אפשר להשתמש בכפתור ההדפסה');console.log(e)}
- btn.disabled=false;btn.innerHTML=old}
-function printDoc(el){const w=window.open('','_blank');if(!w){toast('צריך לאפשר חלונות קופצים');return}
- w.document.write(`<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=794"><title>הדפסה</title><style>${DOCCSS}html{-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0}@page{size:A4;margin:0}</style></head><body>${el.outerHTML}<script>onload=()=>{print()}<\/script></body></html>`);w.document.close()}
-const toolBar=(pdfName)=>`<div class="tbar"><button class="pri" type="button" id="pdfB">${ic('file')}הורדת PDF</button><button class="ghost" type="button" id="prnB">הדפסה</button></div>`;
-function fitDoc(){const w=$('#docw');if(!w)return;const z=Math.min(1,(w.clientWidth-2)/794);w.style.setProperty('--z',z);const d=$('#doc');if(d)w.style.height=Math.ceil(d.offsetHeight*z)+'px'}
-function bindBar(name){const d=$('#doc');fitDoc();if(!bindBar.ro&&'ResizeObserver' in window){bindBar.ro=new ResizeObserver(()=>fitDoc())}const w=$('#docw');if(bindBar.ro&&w){bindBar.ro.disconnect();bindBar.ro.observe(w)}$('#pdfB').onclick=e=>toPDF($('#doc'),name,e.currentTarget);$('#prnB').onclick=()=>printDoc($('#doc'))}
+async function snap(el){await loadLibs();if(document.fonts&&document.fonts.ready)await document.fonts.ready;const box=document.createElement('div');box.className='snapbox';box.style.cssText='position:fixed;left:-10000px;top:0;';const cl=el.cloneNode(true);cl.removeAttribute('id');cl.style.transform='none';box.appendChild(cl);document.body.appendChild(box);
+ await Promise.all([...cl.querySelectorAll('img')].map(i=>i.complete?0:new Promise(r=>{i.onload=i.onerror=r})));
+ try{return await html2canvas(cl,{scale:2,windowWidth:1000,backgroundColor:'#ffffff',useCORS:true,logging:false})}finally{box.remove()}}
+const fname=n=>(n+' - '+(S.brand.name||'מסלול 90')).replace(/[\\/:*?"<>|]/g,'').trim();
+async function busy(btn,fn){const old=btn.innerHTML;btn.disabled=true;btn.textContent='מכין את הקובץ...';try{await fn();toast('הקובץ ירד למכשיר')}catch(e){console.log(e);toast('לא הצלחנו ליצור את הקובץ. אפשר להשתמש בהדפסה')}btn.disabled=false;btn.innerHTML=old}
+function toPDF(el,name,btn){return busy(btn,async()=>{const cv=await snap(el);const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4'});
+ const W=210,H=297,ih=cv.height*W/cv.width;const img=cv.toDataURL('image/jpeg',.93);
+ if(ih<=H*1.02)pdf.addImage(img,'JPEG',0,0,W,Math.min(ih,H));else if(ih<=H*1.4){const k=H/ih;pdf.addImage(img,'JPEG',(W-W*k)/2,0,W*k,H)}else{let y=0;while(y<ih){pdf.addImage(img,'JPEG',0,-y,W,ih);y+=H;if(y<ih)pdf.addPage()}}
+ pdf.save(fname(name)+'.pdf')})}
+function toPNG(el,name,btn){return busy(btn,async()=>{const cv=await snap(el);const blob=await new Promise(r=>cv.toBlob(r,'image/png'));const u=URL.createObjectURL(blob);const a=document.createElement('a');a.href=u;a.download=fname(name)+'.png';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)})}
+function printDoc(el){const w=window.open('','_blank');if(!w){toast('צריך לאפשר חלונות קופצים');return}const cl=el.cloneNode(true);cl.style.transform='none';
+ w.document.write(`<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=794"><title>${esc(fname('הדפסה'))}</title><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700;800&display=swap" rel="stylesheet"><style>${DOCCSS}html{-webkit-text-size-adjust:100%}body{margin:0}@page{size:A4;margin:0}</style></head><body>${cl.outerHTML}<script>onload=()=>setTimeout(()=>print(),400)<\/script></body></html>`);w.document.close()}
+function fitDoc(){$$('.docw').forEach(w=>{const d=w.firstElementChild;if(!d)return;const base=d.classList.contains('wa')?540:794;const z=Math.min(1,(w.clientWidth-2)/base);w.style.setProperty('--z',z);w.style.height=Math.ceil(d.offsetHeight*z)+'px'})}
+let fitRO=null;function watchFit(){fitDoc();const m=$('#main');if(m&&$('#docw')&&!$('#mbar')){m.insertAdjacentHTML('beforeend',`<div class="mbar" id="mbar"><button type="button" class="pri" id="goPrev">${ic('photo')}לראות את התוצאה ולהוריד</button></div>`);$('#goPrev').onclick=()=>{const v=$('.pvw')||$('#docw');v.scrollIntoView({behavior:'smooth',block:'start'})}}if(!('ResizeObserver' in window))return;if(!fitRO)fitRO=new ResizeObserver(()=>fitDoc());fitRO.disconnect();$$('.docw').forEach(w=>fitRO.observe(w))}
+const backT=()=>`<a class="lnk" href="#tools" style="display:inline-flex;margin-bottom:8px">${ic('back')}לכל הכלים</a>`;
+const resetL=k=>`<button class="link" type="button" data-reset="${k}" style="margin-top:12px">איפוס לברירת המחדל</button>`;
+function bindReset(re){$$('[data-reset]').forEach(b=>b.onclick=()=>{if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='בטוח? לחיצה נוספת מאפסת';return}delete S.tools[b.dataset.reset];save();toast('אופס לברירת המחדל');re()})}
 function tools(){
- $('#main').innerHTML=head('ארגז כלים',T('מסמכים וכלים מוכנים, עם הלוגו והפרטים [[שלך|שלך]]. בלי AI ובלי עיצוב מאפס.'))+`<div class="tgrid2">${TOOLS.map(([k,i,t,d])=>`<a class="toolc" href="#tool-${k}"><span class="lic">${ic(i)}</span><span><b>${t}</b><span>${T(d)}</span></span>${ic('arrow')}</a>`).join('')}</div>
+ $('#main').innerHTML=head('ארגז כלים',T('מסמכים וכלים מוכנים, עם הלוגו והפרטים [[שלך|שלך]]. ממלאים פעם אחת, מורידים כמה שרוצים.'))+`<div class="tgrid2">${TOOLS.map(([k,i,t,d])=>`<a class="toolc" href="#tool-${k}"><span class="lic">${ic(i)}</span><span><b>${t}</b><span>${T(d)}</span></span>${ic('arrow')}</a>`).join('')}</div>
  <p class="note" style="margin-top:16px">${T('המסמכים הם נוסח כללי. את הצהרת הבריאות ותנאי השירות יש לוודא מול חברת הביטוח [[שלך|שלך]] - שהנוסח מקובל ותקף - ולבצע בו את ההתאמות הנדרשות.')}</p>`}
 function tool(){const f={price:toolPrice,health:toolHealth,terms:toolTerms,calc:toolCalc,progress:toolProgress}[toolId];if(!f)return go('tools');f()}
-const backT=()=>`<a class="lnk" href="#tools" style="display:inline-flex;margin-bottom:8px">${ic('back')}לכל הכלים</a>`;
+
 /* --- price list --- */
-function toolPrice(){const D=S.tools.price||(S.tools.price={rows:[['אימון היכרות','חד פעמי, 60 דקות','100',false],['אימון בודד','60 דקות, בבית או בפארק','150',false],['סדרה - 10 אימונים','135 ש"ח לאימון · בתוקף 3 חודשים','1,350',true],['סדרה - 20 אימונים','130 ש"ח לאימון · בתוקף 5 חודשים','2,600',false],['אימון זוגי','לאדם, כששניים מתאמנים יחד','90',false]],quiet:'אימונים בין 10:00 ל-15:00: 130 ש"ח במקום 150',terms:'ביטול עד 12 שעות לפני האימון ללא חיוב · תשלום בביט, העברה או מזומן, עם קבלה',title:'מחירון'});
- const prev=()=>{const [a,c]=bcol();return `<div id="doc" class="doc">${docHead(D.title)}<div class="prows">${D.rows.filter(r=>r[0]).map(r=>`<div class="pr ${r[3]?'rec':''}" style="${r[3]?`background:${a};color:#fff`:''}">${r[3]?`<span class="ptag" style="background:${c};color:${a}">הכי משתלם</span>`:''}<div><b>${esc(r[0])}</b>${r[1]?`<small>${esc(r[1])}</small>`:''}</div><span class="pp">${esc(r[2])}${/\d/.test(r[2])?' ש"ח':''}</span></div>`).join('')}</div>
- ${D.quiet?`<p class="pq" style="border-color:${c}">${esc(D.quiet)}</p>`:''}${D.terms?`<p class="pf">${esc(D.terms)}</p>`:''}</div>`};
- const draw=full=>{if(full){render();return}($('#docw').innerHTML=prev(),fitDoc())};
- const render=()=>{$('#main').innerHTML=backT()+head('בונה מחירון',T('עורכים, רואים את התוצאה מיד, ומורידים PDF.'))+brandBox()+`<div class="tl2"><div class="panel ed">
- <label>כותרת<input data-f="title" value="${esc(D.title)}"></label>
- <h3 style="margin:14px 0 6px;font-size:17px">שורות במחירון</h3><p class="note" style="margin:0 0 8px">${T('[[סמן|סמני]] שורה אחת כ"הכי משתלם" - בדרך כלל סדרת 10 האימונים, ההמלצה הרווחת בשוק.')}</p>
- ${D.rows.map((r,i)=>`<fieldset class="prow"><legend class="sr">שורה ${i+1}</legend><input data-r="${i}" data-c="0" value="${esc(r[0])}" aria-label="שם השורה" placeholder="שם"><input data-r="${i}" data-c="2" value="${esc(r[2])}" aria-label="מחיר בשקלים" placeholder="מחיר" inputmode="numeric" class="pin"><input data-r="${i}" data-c="1" value="${esc(r[1])}" aria-label="פירוט" placeholder="פירוט (לא חובה)" class="wide"><label class="opt sm"><input type="radio" name="rec" data-rec="${i}" ${r[3]?'checked':''}>הכי משתלם</label><button class="link" type="button" data-del="${i}" aria-label="מחיקת שורה ${i+1}">מחיקה</button></fieldset>`).join('')}
- ${D.rows.length<8?'<button class="ghost" type="button" id="addR">+ הוספת שורה</button>':''}
- <label style="margin-top:12px">מחיר לשעות השקטות (לא חובה)<input data-f="quiet" value="${esc(D.quiet)}"></label>
- <label>תנאים בתחתית<textarea data-f="terms" rows="3">${esc(D.terms)}</textarea></label></div>
- <div><div id="docw" class="docw">${prev()}</div>${toolBar()}</div></div>`;
- bindBrand(draw);bindBar('מחירון');
- $$('[data-f]').forEach(e=>e.oninput=()=>{D[e.dataset.f]=e.value;save();draw(false)});
- $$('[data-r]').forEach(e=>e.oninput=()=>{D.rows[e.dataset.r][e.dataset.c]=e.value;save();draw(false)});
- $$('[data-rec]').forEach(e=>e.onchange=()=>{D.rows.forEach((r,i)=>r[3]=i==e.dataset.rec);save();draw(false)});
- $$('[data-del]').forEach(e=>e.onclick=()=>{D.rows.splice(e.dataset.del,1);save();render()});
- const ad=$('#addR');if(ad)ad.onclick=()=>{D.rows.push(['','','',false]);save();render()}};
- render()}
-/* --- health declaration --- */
-const HQ=['האם רופא אמר לך אי פעם שיש לך מחלת לב, או שמותר לך להתאמן רק תחת השגחה רפואית?','האם הרגשת כאבים בחזה במנוחה, במאמץ או במהלך החודש האחרון?','האם קרה שאיבדת שיווי משקל בגלל סחרחורת, או איבדת הכרה?','האם יש לך לחץ דם גבוה, סוכרת, אסתמה או מחלה כרונית אחרת?','האם יש לך בעיה בעצמות, במפרקים או בגב שעלולה להחמיר בפעילות גופנית?','האם עברת ניתוח או פציעה בשנה האחרונה?','האם את בהיריון, או ילדת בחצי השנה האחרונה?','האם ידועה לך סיבה אחרת שבגללה לא כדאי לך להתאמן?'];
-function toolHealth(){const D=S.tools.health||(S.tools.health={meds:true,minor:true,extra:''});
- const prev=()=>{const [a]=bcol();return `<div id="doc" class="doc">${docHead('הצהרת בריאות לפני תחילת אימונים')}
- <div class="hf"><span>שם מלא: ____________________</span><span>תאריך לידה: ___________</span><span>טלפון: ______________</span><span>איש קשר לחירום וטלפון: ____________________</span></div>
- <p class="hs">נא לסמן תשובה לכל שאלה:</p><table class="ht"><thead><tr><th>שאלה</th><th>כן</th><th>לא</th></tr></thead><tbody>${[...HQ,...(D.meds?['האם את/ה נוטל/ת תרופות באופן קבוע? אם כן, אילו: ______________']:[]),...(D.extra?[D.extra]:[])].map((q,i)=>`<tr><td>${i+1}. ${esc(q)}</td><td class="bx">☐</td><td class="bx">☐</td></tr>`).join('')}</tbody></table>
- <p class="hn" style="border-color:${a}">אם סימנת "כן" על אחת השאלות - נדרש אישור רופא בכתב לפני תחילת האימונים.</p>
- <p class="hd">אני מצהיר/ה שהפרטים שמסרתי נכונים ומלאים, ושאעדכן את המאמן/ת על כל שינוי במצבי הבריאותי. ידוע לי שהטופס נשמר אצל המאמן/ת בלבד, לצורך התאמת האימונים, ולא יועבר לאחרים.</p>
- <div class="sig"><span>תאריך: ___________</span><span>חתימה: ____________________</span></div>
- ${D.minor?`<div class="minor"><b>למתאמנים מתחת לגיל 18 - אישור הורה:</b><div class="sig"><span>שם ההורה: ______________</span><span>חתימה: ______________</span></div></div>`:''}
- <p class="dfoot">נוסח כללי. יש לוודא מול חברת הביטוח שהנוסח מקובל ותקף, ולבצע בו את ההתאמות הנדרשות. כל טופס חתום נשמר במקום מאובטח.</p></div>`};
- const render=()=>{$('#main').innerHTML=backT()+head('הצהרת בריאות',T('טופס מוכן עם הלוגו [[שלך|שלך]]. מדפיסים, או שולחים כ-PDF לפני אימון ההיכרות.'))+brandBox()+`<div class="tl2"><div class="panel ed">
- <label class="opt"><input type="checkbox" id="hMeds" ${D.meds?'checked':''}>להוסיף שאלה על תרופות קבועות</label>
- <label class="opt"><input type="checkbox" id="hMin" ${D.minor?'checked':''}>להוסיף אישור הורה למתאמנים מתחת לגיל 18</label>
- <label>שאלה נוספת משלך (לא חובה)<input id="hEx" value="${esc(D.extra)}" placeholder="למשל: האם יש לך רגישות לחום?"></label>
- <div class="warn" style="margin-top:12px">${T('את הטופס החתום שומרים במקום מאובטח, ולא בקבוצת וואטסאפ או בגלריה. זה מידע רפואי.')}</div></div>
- <div><div id="docw" class="docw">${prev()}</div>${toolBar()}</div></div>`;
- bindBrand(full=>full?render():($('#docw').innerHTML=prev(),fitDoc()));bindBar('הצהרת בריאות');
- $('#hMeds').onchange=e=>{D.meds=e.target.checked;save();($('#docw').innerHTML=prev(),fitDoc())};$('#hMin').onchange=e=>{D.minor=e.target.checked;save();($('#docw').innerHTML=prev(),fitDoc())};$('#hEx').oninput=e=>{D.extra=e.target.value;save();($('#docw').innerHTML=prev(),fitDoc())}};
- render()}
-/* --- terms --- */
-function toolTerms(){const D=S.tools.terms||(S.tools.terms={len:'60',cancel:'12',late:'האימון מסתיים בזמן שנקבע מראש',pay:'ביט, העברה בנקאית או מזומן - עם קבלה',valid:'סדרה של 10 אימונים בתוקף 3 חודשים, סדרה של 20 - חמישה חודשים',change:'30',weather:'בגשם או בחום קיצוני נעבור לאימון בבית, או נקבע מועד אחר',extra:''});
- const items=()=>[['משך אימון',`כל אימון נמשך ${D.len} דקות, כולל חימום ושחרור.`],['ביטול',`ביטול עד ${D.cancel} שעות לפני האימון - ללא חיוב. ביטול מאוחר יותר או אי הגעה - האימון נספר.`],['איחורים',D.late+'.'],['תשלום',D.pay+'. סדרה משולמת מראש.'],['תוקף סדרות',D.valid+'.'],['מזג אוויר',D.weather+'.'],['שינוי מחירים',`על שינוי מחיר אודיע לפחות ${D.change} יום מראש. סדרה ששולמה - נשארת במחיר ששולם.`],['בריאות','לפני האימון הראשון ממלאים הצהרת בריאות, ומעדכנים על כל שינוי במצב הבריאותי.'],...(D.extra?[['נוסף',D.extra]]:[])];
- const prev=()=>{const [a,c]=bcol();return `<div id="doc" class="doc">${docHead('תנאי שירות - אימון אישי')}<div class="tl">${items().map(([h,t],i)=>`<div class="tli"><span class="tn" style="background:${c};color:${a}">${i+1}</span><div><b style="color:${a}">${esc(h)}:</b> ${esc(t)}</div></div>`).join('')}</div>
- <p class="hd">קראתי את התנאים ואני מסכים/ה להם.</p><div class="sig"><span>שם: ______________</span><span>תאריך: ___________</span><span>חתימה: ______________</span></div><p class="dfoot">נוסח כללי. יש לוודא מול חברת הביטוח שהנוסח מקובל ותקף, ולבצע בו את ההתאמות הנדרשות.</p></div>`};
- const F=[['len','משך אימון (דקות)','numeric'],['cancel','ביטול ללא חיוב עד כמה שעות לפני','numeric'],['late','מה קורה כשמתאמן מאחר'],['pay','אמצעי תשלום'],['valid','תוקף סדרות'],['weather','מה עושים בגשם או בחום'],['change','הודעה מראש על שינוי מחיר (ימים)','numeric'],['extra','סעיף נוסף משלך (לא חובה)']];
- const render=()=>{$('#main').innerHTML=backT()+head('תנאי שירות בעמוד אחד',T('עמוד אחד שהמתאמן קורא וחותם עליו בהתחלה - וחוסך ויכוחים בהמשך.'))+brandBox()+`<div class="tl2"><div class="panel ed">${F.map(([k,l,m])=>`<label>${l}<input data-f="${k}" value="${esc(D[k])}" ${m?'inputmode="numeric"':''}></label>`).join('')}</div><div><div id="docw" class="docw">${prev()}</div>${toolBar()}</div></div>`;
- bindBrand(full=>full?render():($('#docw').innerHTML=prev(),fitDoc()));bindBar('תנאי שירות');
- $$('[data-f]').forEach(e=>e.oninput=()=>{D[e.dataset.f]=e.value;save();($('#docw').innerHTML=prev(),fitDoc())})};
- render()}
-/* --- calculator --- */
-function toolCalc(){const D=S.tools.calc||(S.tools.calc={price:'150',per:'12',weeks:'46',other:'0'});const CEIL=122833;
- const out=()=>{const p=+D.price||0,n=+D.per||0,w=+D.weeks||0,o=+D.other||0;const y=p*n*w+o,pc=y/CEIL*100,maxN=p&&w?Math.floor((CEIL-o)/(p*w)):0,fm=x=>Math.round(x).toLocaleString('he-IL');
-  return `<div class="cres"><div><small>הכנסה שנתית צפויה</small><b>${fm(y)} ש"ח</b></div><div><small>מתוך תקרת עוסק פטור (2026)</small><b>${Math.round(pc)}%</b></div><div><small>אימונים בשבוע עד התקרה</small><b>${maxN}</b></div></div>
-  <div class="weekbar" style="height:10px" aria-hidden="true"><i style="width:${Math.min(100,pc)}%;background:${pc>=100?'#b42318':pc>=85?'#c27c0e':'var(--brand)'}"></i></div>
-  <p style="margin:10px 0 0">${pc>=100?T('<b>עוברים את התקרה.</b> צריך לעבור לעוסק מורשה ולהוסיף מע"מ למחיר, או להוריד היקף. זה הזמן לשיחה עם רואה חשבון.'):pc>=85?T('<b>קרובים לתקרה.</b> כדאי לעקוב כל חודש ולדבר עם רואה חשבון לפני שעוברים אותה.'):T('יש מרווח עד התקרה. את המספר הזה כדאי לבדוק שוב כל רבעון.')}</p>
-  <p class="note" style="margin:8px 0 0">התקרה מתעדכנת כל שנה. החישוב לפי מחזור (כל מה שנכנס), לא לפי רווח. מקור: רשות המסים, נבדק בדצמבר 2026.</p>`};
- $('#main').innerHTML=backT()+head('מחשבון הכנסה ותקרת עוסק פטור',T('ממלאים 3 מספרים ורואים איפה [[אתה עומד|את עומדת]].'))+`<div class="panel" style="max-width:760px"><div class="kv">
- <label>מחיר ממוצע לאימון (ש"ח)<input data-f="price" value="${esc(D.price)}" inputmode="numeric"></label><label>אימונים בשבוע<input data-f="per" value="${esc(D.per)}" inputmode="numeric"></label><label>שבועות עבודה בשנה<input data-f="weeks" value="${esc(D.weeks)}" inputmode="numeric"></label></div>
- <label class="note">הכנסה נוספת מהעסק בשנה, למשל קבוצות או סדנאות (ש"ח)<input data-f="other" value="${esc(D.other)}" inputmode="numeric"></label>
- <div id="cout" style="margin-top:16px" aria-live="polite">${out()}</div></div>`;
- $$('[data-f]').forEach(e=>e.oninput=()=>{D[e.dataset.f]=e.value.replace(/[^\d.]/g,'');save();$('#cout').innerHTML=out()})}
-/* --- progress card --- */
-function toolProgress(){const D=S.tools.progress||(S.tools.progress={goals:3,rows:12});
- const prev=()=>{const [a,c]=bcol();return `<div id="doc" class="doc">${docHead('כרטיס התקדמות')}
- <div class="hf"><span>שם המתאמן/ת: ____________________</span><span>תאריך התחלה: ___________</span></div>
- <p class="hs" style="color:${a}">היעדים שלנו</p>${Array.from({length:+D.goals},(_,i)=>`<div class="gl"><span class="gn" style="background:${c};color:${a}">${i+1}</span><span class="ln"></span><span class="bx">☐</span></div>`).join('')}
- <p class="hs" style="color:${a}">מדידות (פעם בחודש)</p><table class="ht"><thead><tr><th>תאריך</th><th>מדד 1</th><th>מדד 2</th><th>מדד 3</th><th>איך מרגישים</th></tr></thead><tbody>${Array.from({length:4},()=>'<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>').join('')}</tbody></table>
- <p class="hs" style="color:${a}">אימונים</p><div class="dots">${Array.from({length:+D.rows*2},(_,i)=>`<span>${i+1}</span>`).join('')}</div>
- <p class="dfoot">מדד יכול להיות כל דבר שקל למדוד: משקל בתרגיל, דקות הליכה, מספר שכיבות סמיכה, היקף מותניים.</p></div>`};
- const render=()=>{$('#main').innerHTML=backT()+head('כרטיס התקדמות מתאמן',T('מדפיסים, נותנים למתאמן, ועוברים עליו יחד פעם בחודש. מתאמן שרואה התקדמות - נשאר.'))+brandBox()+`<div class="tl2"><div class="panel ed">
- <label>מספר יעדים<input type="number" min="1" max="5" data-f="goals" value="${D.goals}"></label><label>מספר אימונים בכרטיס (שורות של 2)<input type="number" min="4" max="20" data-f="rows" value="${D.rows}"></label></div>
- <div><div id="docw" class="docw">${prev()}</div>${toolBar()}</div></div>`;
- bindBrand(full=>full?render():($('#docw').innerHTML=prev(),fitDoc()));bindBar('כרטיס התקדמות');
- $$('[data-f]').forEach(e=>e.oninput=()=>{const v=Math.max(+e.min,Math.min(+e.max,+e.value||+e.min));D[e.dataset.f]=v;save();($('#docw').innerHTML=prev(),fitDoc())})};
+const PT={intro:['אימון היכרות','price'],single:['אימון בודד','price'],pack:['סדרת אימונים','pack'],couple:['אימון זוגי','price'],group:['אימון קבוצתי','price'],custom:['שורה חופשית','price']};
+const PTN={intro:'אימון היכרות',single:'אימון בודד',pack:'סדרה',couple:'זוגי (לאדם)',group:'קבוצתי (לאדם)',custom:'אחר'};
+const priceDef=()=>({v:2,title:'מחירון',lay:'classic',rows:[{t:'intro',name:'אימון היכרות',price:100,note:'60 דקות · נכיר ונבנה תוכנית'},{t:'single',name:'אימון בודד',price:150,note:'60 דקות, בבית או בפארק'},{t:'pack',name:'סדרת 10 אימונים',n:10,price:1350,valid:3,rec:true,note:''},{t:'pack',name:'סדרת 20 אימונים',n:20,price:2600,valid:5,note:''},{t:'couple',name:'אימון זוגי',price:90,note:''}],quiet:{on:true,from:'10:00',to:'15:00',price:130},pay:['ביט','העברה בנקאית','מזומן','אשראי בתשלומים'],terms:'ביטול עד 12 שעות לפני האימון ללא חיוב. כל תשלום - עם קבלה.',upd:true});
+function rowCalc(r,D){const s=(D.rows.find(x=>x.t==='single')||{}).price||0;
+ if(r.t==='pack'){const n=+r.n||0,p=+r.price||0;const per=n?Math.round(p/n):0;const sv=s&&n?s*n-p:0;return {main:fmtN(p),sub:n?`${fmtN(per)} ש"ח לאימון`:'',save:sv>0?`חוסכים ${fmtN(sv)} ש"ח`:'',auto:[n?`${n} אימונים`:'',r.valid?`בתוקף ${r.valid} חודשים`:''].filter(Boolean).join(' · '),per,warn:s&&per>=s?'המחיר לאימון בסדרה לא זול מאימון בודד. כדאי להוריד את מחיר הסדרה.':''}}
+ const p=+r.price||0;if(r.t==='couple')return {main:fmtN(p),sub:'לאדם',save:'',auto:p?`${fmtN(p*2)} ש"ח לשניים`:'',warn:s&&p>=s?'מחיר לאדם באימון זוגי בדרך כלל נמוך ממחיר אימון בודד.':''};
+ if(r.t==='group')return {main:fmtN(p),sub:'לאדם, לאימון',save:'',auto:'',warn:''};
+ if(r.t==='intro')return {main:fmtN(p),sub:'מחיר היכרות, חד פעמי',save:'',auto:'',warn:s&&p>s?'אימון היכרות יקר מאימון בודד? בדרך כלל הוא זול יותר.':''};
+ return {main:fmtN(p),sub:'',save:'',auto:'',warn:''}}
+function priceDoc(D){const [a,c]=bcol(),L=D.lay||'classic';const rows=D.rows.filter(r=>r.name||r.price);
+ return `<div id="doc" class="doc lay-${L}">${docHead(D.title,L)}<div class="prows">${rows.map(r=>{const k=rowCalc(r,D);const det=[k.auto,r.note].filter(Boolean).join(' · ');
+  const rec=r.rec&&L!=='minimal'?`background:${a};color:#fff`:r.rec?`border-color:${a}`:'';
+  return `<div class="pr ${r.rec?'rec':''}" style="${rec}">${r.rec?`<span class="ptag" style="background:${c};color:${a}">הכי משתלם</span>`:''}<div><b>${esc(r.name)}</b>${det?`<small>${esc(det)}</small>`:''}${k.save?`<span class="psave" style="background:${r.rec&&L!=='minimal'?c:a+'18'};color:${a}">${k.save}</span>`:''}</div><span class="pp"><b>${k.main} ש"ח</b>${k.sub?`<small>${k.sub}</small>`:''}</span></div>`}).join('')}</div>
+ ${D.quiet&&D.quiet.on&&D.quiet.price?`<p class="pq" style="border-color:${c}">בשעות השקטות (${esc(D.quiet.from)}-${esc(D.quiet.to)}): ${fmtN(D.quiet.price)} ש"ח לאימון בודד</p>`:''}
+ ${D.pay&&D.pay.length?`<div class="pchips">${D.pay.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+ ${D.terms?`<p class="pf">${esc(D.terms)}</p>`:''}${docFoot(D.upd)}</div>`}
+function priceWA(D){const b=S.brand,[a,c]=bcol();const rows=D.rows.filter(r=>r.name||r.price);
+ return `<div id="wa" class="wa"><div class="wah" style="background:${a};color:#fff">${b.logo?`<span class="dlw" style="background:#fff;display:block"><img src="${b.logo}" alt="" class="dlogo"></span>`:mono(52)}<div><b>${esc(b.name||'שם העסק')}</b>${b.tag?`<small>${esc(b.tag)}</small>`:''}</div></div><div style="height:6px;background:${c}"></div>
+ <div class="wat" style="color:${a}">${esc(D.title)}</div><div class="war">${rows.map(r=>{const k=rowCalc(r,D);const det=[k.auto,k.save].filter(Boolean).join(' · ');return `<div class="${r.rec?'rec':''}" style="${r.rec?`background:${a};color:#fff`:''}">${r.rec?`<span class="ptag" style="background:${c};color:${a}">הכי משתלם</span>`:''}<div><b>${esc(r.name)}</b>${det?`<small>${esc(det)}</small>`:''}</div><span class="pp"><b>${k.main} ש"ח</b>${k.sub?`<small>${k.sub}</small>`:''}</span></div>`}).join('')}</div>
+ ${D.quiet&&D.quiet.on&&D.quiet.price?`<p class="waq" style="border-color:${c}">${esc(D.quiet.from)}-${esc(D.quiet.to)}: ${fmtN(D.quiet.price)} ש"ח לאימון</p>`:''}${D.terms?`<p class="waf">${esc(D.terms)}</p>`:''}
+ ${b.phone?`<div class="wap" style="background:${c};color:${a}" dir="ltr">${esc(b.phone)}</div>`:''}</div>`}
+function toolPrice(){let D=S.tools.price;if(!D||D.v!==2)D=S.tools.price=priceDef();save();let view=toolPrice.view||'a4';
+ const upd=()=>{$('#docw').innerHTML=view==='a4'?priceDoc(D):priceWA(D);fitDoc();D.rows.forEach((r,i)=>{const k=rowCalc(r,D),e=$('#rc'+i);if(e)e.innerHTML=(k.auto||k.sub||k.save?`<span>${[k.auto,r.t==='pack'&&k.sub,k.save].filter(Boolean).join(' · ')}</span>`:'')+(k.warn?`<span class="rw">${ic('warning')}${k.warn}</span>`:'')})};
+ const rowEd=(r,i)=>`<div class="prc ${r.rec?'on':''}"><div class="prt"><select data-rt="${i}" aria-label="סוג השורה">${Object.entries(PTN).map(([k,l])=>`<option value="${k}" ${r.t===k?'selected':''}>${l}</option>`).join('')}</select>
+  <span class="mv"><button type="button" class="ib" data-up="${i}" aria-label="להזיז למעלה" ${i?'':'disabled'}>▲</button><button type="button" class="ib" data-dn="${i}" aria-label="להזיז למטה" ${i<D.rows.length-1?'':'disabled'}>▼</button><button type="button" class="ib" data-del="${i}" aria-label="מחיקת השורה">${ic('trash')}</button></span></div>
+  <label>שם<input data-r="${i}" data-k="name" value="${esc(r.name)}" maxlength="40"></label>
+  <div class="prg">${r.t==='pack'?`<label>כמה אימונים<input data-r="${i}" data-k="n" value="${r.n||''}" inputmode="numeric" maxlength="3"></label><label>מחיר הסדרה (ש"ח)<input data-r="${i}" data-k="price" value="${r.price||''}" inputmode="numeric" maxlength="6"></label><label>תוקף (חודשים)<input data-r="${i}" data-k="valid" value="${r.valid||''}" inputmode="numeric" maxlength="2"></label>`
+   :`<label>${r.t==='couple'||r.t==='group'?'מחיר לאדם (ש"ח)':'מחיר (ש"ח)'}<input data-r="${i}" data-k="price" value="${r.price||''}" inputmode="numeric" maxlength="6"></label>`}</div>
+  <label>פירוט קצר (לא חובה)<input data-r="${i}" data-k="note" value="${esc(r.note||'')}" maxlength="60" placeholder="${r.t==='pack'?'למשל: כולל תוכנית לימים שבין האימונים':'למשל: 60 דקות, בבית או בפארק'}"></label>
+  <div class="prf"><output class="rcalc" id="rc${i}" aria-live="polite"></output><label class="opt sm"><input type="radio" name="rec" data-rec="${i}" ${r.rec?'checked':''}>הכי משתלם</label></div></div>`;
+ const render=()=>{const PAY=['ביט','פייבוקס','העברה בנקאית','מזומן','אשראי','אשראי בתשלומים'];
+  $('#main').innerHTML=backT()+head('בונה מחירון',T('[[מזין|מזינה]] מחיר לסדרה - והמחיר לאימון והחיסכון מחושבים לבד. רואים את התוצאה מיד.'))+brandBox()+`<div class="tl2"><div class="eds">
+  <section class="panel ed"><h3 class="eh">עיצוב וכותרת</h3><label>כותרת<input data-f="title" value="${esc(D.title)}" maxlength="30"></label>
+  <p class="note" style="margin:6px 0">עיצוב</p><div class="fbar" role="radiogroup" aria-label="עיצוב המחירון">${[['classic','קלאסי'],['band','פס צבע'],['minimal','מינימליסטי']].map(([k,l])=>`<button type="button" role="radio" data-lay="${k}" aria-checked="${D.lay===k}">${l}</button>`).join('')}</div></section>
+  <section class="panel ed"><h3 class="eh">שורות במחירון</h3><p class="note" style="margin:0 0 10px">${T('בסדרה [[מזינים|מזינים]] כמה אימונים ומחיר כולל - המחיר לאימון והחיסכון לעומת אימון בודד מחושבים אוטומטית. [[סמן|סמני]] שורה אחת כ"הכי משתלם", בדרך כלל סדרת 10 האימונים.')}</p>
+  ${D.rows.map(rowEd).join('')}${D.rows.length<8?`<div class="addr"><span class="note">הוספה:</span>${[['pack','+ סדרה'],['single','+ אימון בודד'],['couple','+ זוגי'],['group','+ קבוצתי'],['custom','+ שורה חופשית']].map(([k,l])=>`<button type="button" class="ghost sm" data-add="${k}">${l}</button>`).join('')}</div>`:'<p class="note">אפשר עד 8 שורות - מחירון קצר נקרא טוב יותר.</p>'}</section>
+  <section class="panel ed"><h3 class="eh">שעות שקטות</h3><label class="opt"><input type="checkbox" id="qOn" ${D.quiet.on?'checked':''}>להציג מחיר מיוחד לשעות השקטות</label>
+  <div class="prg"><label>משעה<input data-q="from" value="${esc(D.quiet.from)}" inputmode="numeric" maxlength="5"></label><label>עד שעה<input data-q="to" value="${esc(D.quiet.to)}" inputmode="numeric" maxlength="5"></label><label>מחיר לאימון<input data-q="price" value="${D.quiet.price||''}" inputmode="numeric" maxlength="5"></label></div></section>
+  <section class="panel ed"><h3 class="eh">תשלום ותנאים</h3><div class="fbar" role="group" aria-label="אמצעי תשלום">${PAY.map(p=>`<button type="button" data-pay="${p}" aria-pressed="${D.pay.includes(p)}">${p}</button>`).join('')}</div>
+  <label>שורת תנאים בתחתית<textarea data-f="terms" rows="2" maxlength="160">${esc(D.terms)}</textarea></label><label class="opt"><input type="checkbox" id="uOn" ${D.upd?'checked':''}>להציג "עודכן: ${monthTxt()}"</label>${resetL('price')}</section></div>
+  <div class="pvw"><div class="fbar" role="tablist" aria-label="תצוגה"><button type="button" role="tab" data-v="a4" aria-selected="${view==='a4'}" aria-pressed="${view==='a4'}">דף A4</button><button type="button" role="tab" data-v="wa" aria-selected="${view==='wa'}" aria-pressed="${view==='wa'}">תמונה לוואטסאפ</button></div>
+  <div id="docw" class="docw"></div><div class="tbar">${view==='a4'?`<button class="pri" type="button" id="pdfB">${ic('file')}הורדת PDF</button><button class="ghost" type="button" id="prnB">הדפסה</button>`:`<button class="pri" type="button" id="pngB">${ic('photo')}הורדת תמונה</button>`}</div>
+  <p class="note" style="margin-top:8px">${view==='a4'?'מתאים להדפסה ולשליחה כקובץ.':'תמונה אנכית, נוחה לשליחה בוואטסאפ ולסטורי.'}</p></div></div>`;
+  upd();watchFit();bindBrand(full=>full?render():upd());
+  const pb=$('#pdfB');if(pb)pb.onclick=e=>toPDF($('#doc'),'מחירון',e.currentTarget);const pr=$('#prnB');if(pr)pr.onclick=()=>printDoc($('#doc'));const pn=$('#pngB');if(pn)pn.onclick=e=>toPNG($('#wa'),'מחירון לוואטסאפ',e.currentTarget);
+  $$('[data-v]').forEach(b=>b.onclick=()=>{view=toolPrice.view=b.dataset.v;render()});
+  $$('[data-lay]').forEach(b=>b.onclick=()=>{D.lay=b.dataset.lay;save();render()});
+  $$('[data-f]').forEach(e=>e.oninput=()=>{D[e.dataset.f]=e.value;save();upd()});
+  $$('[data-r]').forEach(e=>e.oninput=()=>{const r=D.rows[e.dataset.r],k=e.dataset.k;r[k]=['n','price','valid'].includes(k)?numV(e.value):e.value;if(k!=='name'&&k!=='note'&&e.value!==String(r[k]||''))e.value=r[k]||'';
+   if(r.t==='pack'&&k==='n'&&(!r.name||/^סדרת \d* ?אימונים$/.test(r.name))){r.name=`סדרת ${r.n||''} אימונים`;const ne=$(`[data-r="${e.dataset.r}"][data-k="name"]`);if(ne)ne.value=r.name}save();upd()});
+  $$('[data-rt]').forEach(e=>e.onchange=()=>{const r=D.rows[e.dataset.rt],old=r.t;r.t=e.value;if(!r.name||r.name===PT[old][0]||/^סדרת/.test(r.name))r.name=r.t==='pack'?`סדרת ${r.n||10} אימונים`:PT[r.t][0];if(r.t==='pack'){r.n=r.n||10;r.valid=r.valid||3}save();render()});
+  $$('[data-rec]').forEach(e=>e.onchange=()=>{D.rows.forEach((r,i)=>r.rec=i==e.dataset.rec);save();render()});
+  $$('[data-del]').forEach(e=>e.onclick=()=>{D.rows.splice(+e.dataset.del,1);save();render();toast('השורה נמחקה')});
+  $$('[data-up]').forEach(e=>e.onclick=()=>{const i=+e.dataset.up;[D.rows[i-1],D.rows[i]]=[D.rows[i],D.rows[i-1]];save();render()});
+  $$('[data-dn]').forEach(e=>e.onclick=()=>{const i=+e.dataset.dn;[D.rows[i+1],D.rows[i]]=[D.rows[i],D.rows[i+1]];save();render()});
+  $$('[data-add]').forEach(e=>e.onclick=()=>{const t=e.dataset.add;D.rows.push(t==='pack'?{t,name:'סדרת 5 אימונים',n:5,price:700,valid:2,note:''}:{t,name:t==='custom'?'':PT[t][0],price:t==='group'?60:t==='couple'?90:150,note:''});save();render()});
+  $('#qOn').onchange=e=>{D.quiet.on=e.target.checked;save();upd()};$$('[data-q]').forEach(e=>e.oninput=()=>{D.quiet[e.dataset.q]=e.dataset.q==='price'?numV(e.value):e.value;save();upd()});
+  $('#uOn').onchange=e=>{D.upd=e.target.checked;save();upd()};
+  $$('[data-pay]').forEach(b=>b.onclick=()=>{const p=b.dataset.pay;D.pay=D.pay.includes(p)?D.pay.filter(x=>x!==p):[...D.pay,p];b.setAttribute('aria-pressed',D.pay.includes(p));save();upd()});
+  bindReset(toolPrice)};
  render()}
 
-document.head.insertAdjacentHTML('beforeend','<style>'+DOCCSS+'</style>');
+/* --- health declaration --- */
+const HQ=['האם רופא אמר לך אי פעם שיש לך מחלת לב, או שמותר לך להתאמן רק תחת השגחה רפואית?','האם הרגשת כאבים בחזה במנוחה, במאמץ או במהלך החודש האחרון?','האם קרה שאיבדת שיווי משקל בגלל סחרחורת, או איבדת הכרה?','האם יש לך לחץ דם גבוה, סוכרת, אסתמה או מחלה כרונית אחרת?','האם יש לך בעיה בעצמות, במפרקים או בגב שעלולה להחמיר בפעילות גופנית?','האם עברת ניתוח או פציעה בשנה האחרונה?','האם את בהיריון, או ילדת בחצי השנה האחרונה?','האם ידועה לך סיבה אחרת שבגללה לא כדאי לך להתאמן?'];
+function toolHealth(){const D=S.tools.health||(S.tools.health={meds:true,minor:true,bg:true,extra:''});if(D.bg==null)D.bg=true;
+ const prev=()=>{const [a,c]=bcol(),nm=S.brand.name||'המאמן/ת';let q=[...HQ,...(D.meds?['האם את/ה נוטל/ת תרופות באופן קבוע? אם כן, אילו:']:[]),...(D.extra?[D.extra]:[])];
+  const sec=(n,t)=>`<div class="hsec"><span style="background:${a}">${n}</span>${t}</div>`;let k=1;
+  return `<div id="doc" class="doc" style="padding-top:44px">${docHead('הצהרת בריאות וטופס פתיחה')}
+ ${sec(k++,'פרטים אישיים')}<div class="hf">${['שם מלא','תאריך לידה','טלפון','מייל','איש קשר לחירום','טלפון לחירום'].map(x=>`<span>${x}:<i></i></span>`).join('')}</div>
+ ${D.bg?`${sec(k++,'רקע ומטרות')}<div class="hf" style="grid-template-columns:1fr">${['פעילות גופנית כיום (מה ובאיזו תדירות)','המטרה העיקרית שלי באימונים','פציעות או מגבלות שחשוב שהמאמן/ת יידע/תדע'].map(x=>`<span>${x}:<i></i></span>`).join('')}</div>`:''}
+ ${sec(k++,'שאלון בריאות')}<table class="ht"><thead><tr><th>שאלה</th><th>כן</th><th>לא</th></tr></thead><tbody>${q.map((x,i)=>`<tr><td>${i+1}. ${esc(x)}</td><td class="bx">☐</td><td class="bx">☐</td></tr>`).join('')}</tbody></table>
+ <p class="hn" style="border-color:${c}">אם סימנת "כן" על אחת השאלות - נדרש אישור רופא בכתב לפני תחילת האימונים.</p>
+ ${sec(k++,'הצהרה וחתימה')}<p class="hd" style="margin-top:0">אני מצהיר/ה בפני ${esc(nm)} שהפרטים שמסרתי נכונים ומלאים, ושאעדכן על כל שינוי במצבי הבריאותי. ידוע לי שהטופס נשמר אצל המאמן/ת בלבד, לצורך התאמת האימונים, ולא יועבר לאחרים.</p>
+ <div class="sig"><span>תאריך:<i></i></span><span>חתימה:<i></i></span></div>
+ ${D.minor?`<div class="minor"><b>למתאמנים מתחת לגיל 18 - אישור הורה או אפוטרופוס:</b><div class="sig" style="margin:10px 0 0"><span>שם ההורה:<i></i></span><span>חתימה:<i></i></span></div></div>`:''}
+ <p class="dfoot">נוסח כללי. יש לוודא מול חברת הביטוח שהנוסח מקובל ותקף, ולבצע בו את ההתאמות הנדרשות. כל טופס חתום נשמר במקום מאובטח.</p></div>`};
+ const upd=()=>{$('#docw').innerHTML=prev();fitDoc()};
+ const render=()=>{$('#main').innerHTML=backT()+head('הצהרת בריאות',T('טופס פתיחה מלא עם הלוגו [[שלך|שלך]]. מדפיסים, או שולחים כ-PDF לפני אימון ההיכרות.'))+brandBox()+`<div class="tl2"><div class="eds"><section class="panel ed"><h3 class="eh">מה נכלל בטופס</h3>
+ <label class="opt"><input type="checkbox" id="hBg" ${D.bg?'checked':''}>רקע ומטרות (פעילות כיום, מטרה, פציעות)</label>
+ <label class="opt"><input type="checkbox" id="hMeds" ${D.meds?'checked':''}>שאלה על תרופות קבועות</label>
+ <label class="opt"><input type="checkbox" id="hMin" ${D.minor?'checked':''}>אישור הורה למתאמנים מתחת לגיל 18</label>
+ <label>שאלה נוספת משלך (לא חובה)<input id="hEx" value="${esc(D.extra)}" maxlength="120" placeholder="למשל: האם יש לך רגישות לחום או לשמש?"></label>
+ <div class="warn" style="margin-top:12px">${T('את הטופס החתום שומרים במקום מאובטח - לא בקבוצת וואטסאפ ולא בגלריה. זה מידע רפואי.')}</div>${resetL('health')}</section></div>
+ <div class="pvw"><div id="docw" class="docw"></div><div class="tbar"><button class="pri" type="button" id="pdfB">${ic('file')}הורדת PDF</button><button class="ghost" type="button" id="prnB">הדפסה</button></div></div></div>`;
+ upd();watchFit();bindBrand(full=>full?render():upd());$('#pdfB').onclick=e=>toPDF($('#doc'),'הצהרת בריאות',e.currentTarget);$('#prnB').onclick=()=>printDoc($('#doc'));
+ [['hBg','bg'],['hMeds','meds'],['hMin','minor']].forEach(([id,k])=>$('#'+id).onchange=e=>{D[k]=e.target.checked;save();upd()});$('#hEx').oninput=e=>{D.extra=e.target.value;save();upd()};bindReset(toolHealth)};
+ render()}
+
+/* --- terms --- */
+const TC=[['len','משך אימון',true,'60',v=>`כל אימון נמשך ${v} דקות, כולל חימום ושחרור.`,'דקות'],['cancel','ביטול',true,'12',v=>`ביטול עד ${v} שעות לפני האימון - ללא חיוב. ביטול מאוחר יותר או אי הגעה - האימון נספר.`,'שעות'],
+ ['late','איחורים',true,'האימון מסתיים בזמן שנקבע מראש',v=>v+'.',''],['pay','תשלום',true,'ביט, העברה בנקאית או מזומן - עם קבלה',v=>v+'. סדרה משולמת מראש.',''],
+ ['valid','תוקף סדרות',true,'סדרה של 10 אימונים בתוקף 3 חודשים, סדרה של 20 - חמישה חודשים',v=>v+'.',''],['freeze','הקפאה',true,'2',v=>`אפשר להקפיא סדרה עד ${v} שבועות בשנה, בהודעה מראש (חופשה, מחלה).`,'שבועות'],
+ ['refund','החזרים',true,'סדרה שנרכשה אינה ניתנת להחזר, למעט מצב רפואי באישור רופא - אז היתרה מוחזרת באופן יחסי',v=>v+'.',''],['weather','מזג אוויר',true,'בגשם או בחום קיצוני נעבור לאימון בבית, או נקבע מועד אחר',v=>v+'.',''],
+ ['change','שינוי מחירים',true,'30',v=>`על שינוי מחיר אודיע לפחות ${v} יום מראש. סדרה ששולמה - נשארת במחיר ששולם.`,'ימים'],['health','בריאות',true,'',()=>'לפני האימון הראשון ממלאים הצהרת בריאות, ומעדכנים על כל שינוי במצב הבריאותי.',''],
+ ['photo','צילום ופרסום',false,'',()=>'לא אצלם ולא אפרסם תמונות או סרטונים מהאימונים בלי אישור מפורש מראש.','']];
+function toolTerms(){let D=S.tools.terms;if(!D||D.v!==2){D=S.tools.terms={v:2,on:{},val:{},extra:''};TC.forEach(([k,,on,dv])=>{D.on[k]=on;D.val[k]=dv});save()}
+ const prev=()=>{const [a,c]=bcol();const it=TC.filter(x=>D.on[x[0]]).map(([k,h,,, f])=>[h,f(D.val[k]||'')]);if(D.extra)it.push(['נוסף',D.extra]);
+  return `<div id="doc" class="doc">${docHead('תנאי שירות - אימון אישי')}<div class="tl">${it.map(([h,t],i)=>`<div class="tli"><span class="tn" style="background:${c};color:${a}">${i+1}</span><div><b style="color:${a}">${esc(h)}:</b> ${esc(t)}</div></div>`).join('')}</div>
+ <p class="hd" style="margin-top:20px">קראתי את התנאים ואני מסכים/ה להם.</p><div class="sig"><span>שם:<i></i></span><span>תאריך:<i></i></span><span>חתימה:<i></i></span></div><p class="dfoot">נוסח כללי. יש לוודא מול חברת הביטוח שהנוסח מקובל ותקף, ולבצע בו את ההתאמות הנדרשות.</p>${docFoot()}</div>`};
+ const upd=()=>{$('#docw').innerHTML=prev();fitDoc()};
+ const render=()=>{$('#main').innerHTML=backT()+head('תנאי שירות בעמוד אחד',T('[[בוחר|בוחרת]] אילו סעיפים להכניס ומשנה ערכים. עמוד אחד שהמתאמן חותם עליו בהתחלה - וחוסך ויכוחים בהמשך.'))+brandBox()+`<div class="tl2"><div class="eds"><section class="panel ed"><h3 class="eh">סעיפים</h3>
+ ${TC.map(([k,h,,dv,f,u])=>`<div class="tcl ${D.on[k]?'':'off'}"><label class="opt sm"><input type="checkbox" data-on="${k}" ${D.on[k]?'checked':''}><b>${h}</b></label>${dv!==''?(u?`<label class="tin">${u}<input data-val="${k}" value="${esc(D.val[k])}" inputmode="numeric" maxlength="3"></label>`:`<input data-val="${k}" value="${esc(D.val[k])}" aria-label="${h}" maxlength="160">`):''}</div>`).join('')}
+ <label style="margin-top:8px">סעיף נוסף משלך (לא חובה)<input id="tEx" value="${esc(D.extra)}" maxlength="200"></label>${resetL('terms')}</section></div>
+ <div class="pvw"><div id="docw" class="docw"></div><div class="tbar"><button class="pri" type="button" id="pdfB">${ic('file')}הורדת PDF</button><button class="ghost" type="button" id="prnB">הדפסה</button></div></div></div>`;
+ upd();watchFit();bindBrand(full=>full?render():upd());$('#pdfB').onclick=e=>toPDF($('#doc'),'תנאי שירות',e.currentTarget);$('#prnB').onclick=()=>printDoc($('#doc'));
+ $$('[data-on]').forEach(e=>e.onchange=()=>{D.on[e.dataset.on]=e.checked;e.closest('.tcl').classList.toggle('off',!e.checked);save();upd()});
+ $$('[data-val]').forEach(e=>e.oninput=()=>{D.val[e.dataset.val]=e.value;save();upd()});$('#tEx').oninput=e=>{D.extra=e.target.value;save();upd()};bindReset(toolTerms)};
+ render()}
+
+/* --- calculator --- */
+function toolCalc(){const D=S.tools.calc||(S.tools.calc={});const df={price:150,per:12,weeks:46,other:0,exp:1500,target:12000};Object.keys(df).forEach(k=>{if(D[k]==null||D[k]==='')D[k]=df[k]});const CEIL=122833;
+ const out=()=>{const p=+D.price,n=+D.per,w=+D.weeks,o=+D.other,ex=+D.exp,tg=+D.target;const y=p*n*w+o,pc=y/CEIL*100,maxN=p&&w?Math.max(0,Math.floor((CEIL-o)/(p*w))):0;const mon=y/12,net=mon-ex;const need=p&&w?Math.ceil(((tg+ex)*12-o)/(p*w)):0;
+  const col=pc>=100?'#b42318':pc>=85?'#a15c00':'var(--brand)';
+  return `<div class="cres"><div><small>הכנסה שנתית (מחזור)</small><b>${fmtN(y)} ש"ח</b></div><div><small>ממוצע לחודש</small><b>${fmtN(mon)} ש"ח</b></div><div><small>אחרי הוצאות, לפני מס</small><b>${fmtN(net)} ש"ח</b></div></div>
+  <h3 style="font-size:17px;margin:18px 0 6px">תקרת עוסק פטור</h3><div class="cbar"><i style="width:${Math.min(100,pc)}%;background:${col}"></i><span style="inset-inline-start:${Math.min(100,85)}%" title="85%"></span></div>
+  <p style="margin:8px 0 0"><b style="color:${col}">${Math.round(pc)}% מהתקרה</b> · עד התקרה אפשר עד <b>${maxN}</b> אימונים בשבוע במחיר הזה.</p>
+  <p style="margin:6px 0 0">${pc>=100?T('<b>עוברים את התקרה.</b> צריך לעבור לעוסק מורשה ולהוסיף מע"מ (18%) למחיר, או להוריד היקף. זה הזמן לשיחה עם רואה חשבון.'):pc>=85?T('<b>קרובים לתקרה.</b> כדאי לעקוב כל חודש ולדבר עם רואה חשבון לפני שעוברים אותה.'):'יש מרווח עד התקרה. כדאי לבדוק שוב כל רבעון.'}</p>
+  <h3 style="font-size:17px;margin:18px 0 6px">היעד שלך</h3><p style="margin:0">${T(`כדי להגיע ל-<b>${fmtN(tg)} ש"ח בחודש</b> אחרי הוצאות, צריך כ-<b>${need}</b> אימונים בשבוע במחיר הזה.`)}${need>maxN&&maxN>0?` <span style="color:#a15c00">${T('זה מעל תקרת עוסק פטור - שווה לשקול מחיר גבוה יותר, קבוצות, או מעבר לעוסק מורשה.')}</span>`:''}</p>
+  <p class="note" style="margin:12px 0 0">החישוב לפי מחזור (כל מה שנכנס לעסק), לא לפי רווח. התקרה: ${fmtN(CEIL)} ש"ח לשנת 2026 ומתעדכנת כל שנה. מקור: רשות המסים, נבדק בדצמבר 2026. "אחרי הוצאות" הוא אומדן לפני מס הכנסה וביטוח לאומי.</p>`};
+ const F=[['price','מחיר ממוצע לאימון (ש"ח)'],['per','אימונים בשבוע'],['weeks','שבועות עבודה בשנה'],['other','הכנסה נוספת בשנה (קבוצות, סדנאות)'],['exp','הוצאות קבועות בחודש (ביטוח, דלק, ציוד)'],['target','יעד הכנסה חודשית אחרי הוצאות']];
+ $('#main').innerHTML=backT()+head('מחשבון הכנסה ותקרת עוסק פטור',T('ממלאים כמה מספרים ורואים איפה [[אתה עומד|את עומדת]] - ומה צריך כדי להגיע ליעד.'))+`<div class="tl2 calcl"><section class="panel ed"><div class="fgrid">${F.map(([k,l])=>`<label>${l}<input data-f="${k}" value="${D[k]}" inputmode="numeric" maxlength="7"></label>`).join('')}</div>${resetL('calc')}</section>
+ <section class="panel" id="cout" aria-live="polite">${out()}</section></div>`;
+ $$('[data-f]').forEach(e=>e.oninput=()=>{D[e.dataset.f]=numV(e.value);save();$('#cout').innerHTML=out()});bindReset(toolCalc)}
+
+/* --- progress card --- */
+function toolProgress(){const D=S.tools.progress||(S.tools.progress={});const df={goals:3,rows:12,m1:'משקל בתרגיל מרכזי',m2:'סבולת (דקות / חזרות)',m3:'היקף מותניים',client:''};Object.keys(df).forEach(k=>{if(D[k]==null)D[k]=df[k]});
+ const prev=()=>{const [a,c]=bcol();const sec=(n,t)=>`<div class="hsec"><span style="background:${a}">${n}</span>${t}</div>`;
+  return `<div id="doc" class="doc">${docHead('כרטיס התקדמות')}<div class="hf"><span>שם המתאמן/ת: ${D.client?`<b>${esc(D.client)}</b>`:'<i></i>'}</span><span>תאריך התחלה:<i></i></span></div>
+ ${sec(1,'היעדים שלנו')}${Array.from({length:+D.goals},(_,i)=>`<div class="gl"><span class="gn" style="background:${c};color:${a}">${i+1}</span><span class="ln"></span><span class="bx">☐</span></div>`).join('')}
+ ${sec(2,'מדידות - פעם בחודש')}<table class="ht"><thead><tr><th style="width:110px">תאריך</th><th>${esc(D.m1)}</th><th>${esc(D.m2)}</th><th>${esc(D.m3)}</th><th style="width:130px">איך מרגישים, 1 עד 10</th></tr></thead><tbody>${Array.from({length:4},()=>'<tr><td style="height:34px"></td><td></td><td></td><td></td><td></td></tr>').join('')}</tbody></table>
+ ${sec(3,'אימונים')}<div class="dots">${Array.from({length:+D.rows*2},(_,i)=>`<span>${i+1}</span>`).join('')}</div>
+ <p class="dfoot">עוברים על הכרטיס יחד פעם בחודש, 5 דקות בסוף אימון. התקדמות שרואים בעיניים - שומרת על מוטיבציה.</p>${docFoot()}</div>`};
+ const upd=()=>{$('#docw').innerHTML=prev();fitDoc()};
+ const render=()=>{$('#main').innerHTML=backT()+head('כרטיס התקדמות מתאמן',T('מדפיסים, נותנים למתאמן, ועוברים עליו יחד פעם בחודש. מתאמן שרואה התקדמות - נשאר.'))+brandBox()+`<div class="tl2"><div class="eds"><section class="panel ed"><h3 class="eh">התאמה</h3>
+ <label>שם המתאמן/ת (לא חובה - אפשר להשאיר ריק ולמלא ביד)<input data-t="client" value="${esc(D.client)}" maxlength="30"></label>
+ <div class="prg"><label>מספר יעדים<input data-n="goals" value="${D.goals}" inputmode="numeric" maxlength="1"></label><label>משבצות אימון (זוגות)<input data-n="rows" value="${D.rows}" inputmode="numeric" maxlength="2"></label></div>
+ <p class="note" style="margin:8px 0 4px">מה מודדים (3 מדדים)</p>${[1,2,3].map(i=>`<label>מדד ${i}<input data-t="m${i}" value="${esc(D['m'+i])}" maxlength="30"></label>`).join('')}${resetL('progress')}</section></div>
+ <div class="pvw"><div id="docw" class="docw"></div><div class="tbar"><button class="pri" type="button" id="pdfB">${ic('file')}הורדת PDF</button><button class="ghost" type="button" id="prnB">הדפסה</button></div></div></div>`;
+ upd();watchFit();bindBrand(full=>full?render():upd());$('#pdfB').onclick=e=>toPDF($('#doc'),'כרטיס התקדמות'+(D.client?' - '+D.client:''),e.currentTarget);$('#prnB').onclick=()=>printDoc($('#doc'));
+ $$('[data-t]').forEach(e=>e.oninput=()=>{D[e.dataset.t]=e.value;save();upd()});
+ $$('[data-n]').forEach(e=>e.oninput=()=>{const lim=e.dataset.n==='goals'?[1,5]:[4,16];const v=numV(e.value);if(!v)return;D[e.dataset.n]=Math.max(lim[0],Math.min(lim[1],v));save();upd()});
+ $$('[data-n]').forEach(e=>e.onblur=()=>{e.value=D[e.dataset.n]});bindReset(toolProgress)};
+ render()}
+
 
 /* legal */
 const L={
