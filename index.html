@@ -436,7 +436,7 @@ details.wk .task1{padding:12px 18px}
 @media(max-width:760px){
  .tabs{display:none!important}.pillp{display:none}
  .ahead{flex-wrap:nowrap!important;min-height:58px;padding-top:0!important}.ava{position:static!important;margin-inline-start:auto}
- .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;inset-inline:0;bottom:0;z-index:35;background:var(--paper);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
+ .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;inset-inline:0;bottom:0;z-index:35;background:var(--paper);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px))}
  .bnav button{display:flex;flex-direction:column;gap:2px;align-items:center;justify-content:center;min-height:54px;padding:4px;background:transparent;color:var(--mute);font-size:13px;font-weight:500;border-radius:12px;position:relative}
  .bnav button[aria-current=page]{color:var(--brand);font-weight:700}.bnav button[aria-current=page] svg{background:var(--lime);border-radius:10px;padding:3px;width:34px;height:28px}
  .bnav .cnt{position:absolute;top:2px;inset-inline-end:18%}
@@ -449,6 +449,19 @@ details.wk .task1{padding:12px 18px}
 @media(max-width:760px){.inlesson .backb{display:inline-flex;min-height:44px;min-width:44px;padding:0;background:transparent;color:var(--ink)}.inlesson .brand small{display:none}}
 .shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:18px}.shots figure{margin:0}.shots img{width:100%;height:auto;border-radius:22px;border:1px solid var(--line);box-shadow:0 10px 30px #152e2914}.shots figcaption{font-size:15px;color:var(--mute);margin-top:8px}
 @media(max-width:760px){.shots{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:72%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.shots figure{scroll-snap-align:start}}
+.tgrid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:12px}
+.toolc,.toollink{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit;min-height:64px}
+.toolc:hover,.toollink:hover{border-color:var(--brand2)}.toolc>span:nth-child(2),.toollink>span{flex:1}.toolc b,.toollink b{display:block;font-size:17px}.toolc span span,.toollink span{font-size:15px;color:var(--mute)}
+.toollink{background:light-dark(#fbfdf0,#1b2b20);border-color:var(--lime);margin-top:14px}.toollink b{color:var(--ink)}
+.tl2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:start}
+.ed label,.fgrid label{display:grid;gap:4px;font-size:14px;color:var(--mute);margin-bottom:10px}.ed label.opt{display:flex;color:var(--ink);font-size:16px}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:0 14px}
+.prow{border:1px solid var(--line);border-radius:12px;padding:10px;margin:0 0 10px;display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px}.prow .wide{grid-column:1/-1}.prow .opt.sm{min-height:40px;padding:4px 10px;font-size:14px;margin:0}.prow input{min-height:44px}
+.docw{background:var(--sagebg);border-radius:14px;padding:0;overflow:hidden;position:relative}.docw>.doc{zoom:var(--z,1);box-shadow:0 2px 12px #0002}
+.tbar{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.tbar .pri{flex:1}
+.cres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:10px}.cres>div{background:var(--sagebg);border-radius:12px;padding:12px}.cres small{display:block;color:var(--mute);font-size:13px}.cres b{font-size:22px}
+@media(max-width:900px){.tl2{grid-template-columns:minmax(0,1fr)}.tl2>div:last-child{order:-1}}
+@media(max-width:760px){.bnav button{font-size:12px}.cres{grid-template-columns:minmax(0,1fr)}}
 </style>
 
 <div id="root" dir="rtl" lang="he">
@@ -546,6 +559,7 @@ const dose=()=>({2:15,4:25,6:40})[S.answers.time]||20;
 const order=()=>{const o=['must','rec','skip'];return [...ALL].sort((x,y)=>o.indexOf(rel(x.id))-o.indexOf(rel(y.id)))};
 function todayLessons(){const d=dose();const out=[];let m=0;const o=order();const st=o.filter(t=>!S.read[t.id]&&S.pos[t.id]!=null);for(const t of [...st,...o.filter(t=>!st.includes(t))]){if(S.read[t.id]||rel(t.id)==='skip')continue;if(out.length&&m+t.mins>d)break;out.push(t);m+=t.mins;if(m>=d)break}return out}
 const nOf=(n,one,many)=>n===1?one:`${n} ${many}`;
+const taskTool=tx=>/הצהרת בריאות/.test(tx)?'health':/מחירון/.test(tx)?'price':/תנאי שירות/.test(tx)?'terms':'';
 function myTasks(){const a=S.answers;return TASKS.map((t,i)=>({w:t[0],txt:G(t[1]),ok:t[2](a),topic:t[3],id:'k'+i})).filter(t=>t.ok).filter((t,i,arr)=>a.time!=='2'||arr.filter(x=>x.w===t.w).indexOf(t)<3)}
 const curWeek=()=>Math.min(13,Math.floor((Date.now()-(S.since||Date.now()))/6048e5)+1);
 function streak(){let n=0,d=new Date();if(!S.days[dkey(d)])d.setDate(d.getDate()-1);while(S.days[dkey(d)]){n++;d.setDate(d.getDate()-1)}return n}
@@ -564,12 +578,12 @@ const Q=[
 let qi=0,draft={};
 
 /* router */
-const views={home,login,quiz,today:()=>app('today'),path:()=>app('path'),check:()=>app('check'),saved:()=>app('saved'),acc:()=>app('acc'),privacy:()=>legal('privacy'),terms:()=>legal('terms'),a11y:()=>legal('a11y'),cookies:()=>legal('cookies')};
+const views={home,login,quiz,tools:()=>app('tools'),today:()=>app('today'),path:()=>app('path'),check:()=>app('check'),saved:()=>app('saved'),acc:()=>app('acc'),privacy:()=>legal('privacy'),terms:()=>legal('terms'),a11y:()=>legal('a11y'),cookies:()=>legal('cookies')};
 let lesson=null;
-function route(){let h=(location.hash||'#home').slice(1);if(h.startsWith('l-')){lesson=h.slice(2);h='lesson'}
- const appv=['today','path','check','saved','acc','lesson'];
+function route(){let h=(location.hash||'#home').slice(1);if(h.startsWith('l-')){lesson=h.slice(2);h='lesson'}if(h.startsWith('tool-')){toolId=h.slice(5);h='tool'}
+ const appv=['today','path','check','saved','acc','lesson','tools','tool'];
  if(appv.includes(h)&&!S.email)return go('login');if(appv.includes(h)&&!S.answers)return go('quiz');if(h==='quiz'&&!S.email)return go('login');
- if(h==='lesson')app('lesson');else (views[h]||home)();window.scrollTo(0,0)}
+ if(h==='lesson'||h==='tool')app(h);else (views[h]||home)();window.scrollTo(0,0)}
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 
 const FOOT=()=>`<footer class="band"><div class="wrap"><nav aria-label="מסמכים"><a href="#privacy">מדיניות פרטיות</a><a href="#terms">תקנון</a><a href="#a11y">הצהרת נגישות</a><a href="#cookies">עוגיות</a><button class="link" id="cookieBtn" type="button">הגדרות עוגיות</button></nav>
@@ -636,7 +650,7 @@ function home(){
 <section class="band"><div class="wrap">
  <h2>מה יהיה לכם ביד אחרי 30 יום</h2>
  <p class="note" style="font-size:18px">לא עוד ידע תיאורטי. דברים מוכנים, שעובדים בשבילכם כבר מהחודש הראשון:</p>
- <div class="outc">${['תיק עסק מסודר ותנאי שירות של עמוד אחד','פרופיל עסק בגוגל עם תמונות ובקשות לביקורות','הצעה חדה ומשפט מיצוב שמזהים אתכם בו','מחירון מעוצב עם סדרה מומלצת','תסריט לשיחת מכירה ותשובות להתנגדויות','תשובות מהירות בוואטסאפ ורצף מעקב לפניות'].map(x=>`<div><span class="ic">${ic('check')}</span><span>${x}</span></div>`).join('')}</div>
+ <div class="outc">${['תיק עסק מסודר ותנאי שירות של עמוד אחד','פרופיל עסק בגוגל עם תמונות ובקשות לביקורות','הצעה חדה ומשפט מיצוב שמזהים אתכם בו','מחירון מעוצב עם סדרה מומלצת','תסריט לשיחת מכירה ותשובות להתנגדויות','תשובות מהירות בוואטסאפ ורצף מעקב לפניות','מחירון, הצהרת בריאות ותנאי שירות עם הלוגו שלכם, מוכנים להורדה'].map(x=>`<div><span class="ic">${ic('check')}</span><span>${x}</span></div>`).join('')}</div>
  <div class="founder"><span class="ic" style="color:var(--brand);flex:none">${ic('handshake')}</span><div><b style="font-size:18px">מי בנה את המסלול?</b><p style="margin:6px 0 0">מי שניהל בעצמו עסק של מאמני כושר אישיים, ושמאמנים פונים אליו עד היום כדי להתייעץ על שיווק. כל מה שעבד בשטח - ומה שלא עבד - נכנס לכאן.</p></div></div>
 </div></section>
 
@@ -705,18 +719,18 @@ function tree(){const nx=todayLessons()[0];const cp=lesson&&ALL.find(t=>t.id===l
  ${PARTS.map((p,k)=>{const pd=p.topics.every(t=>S.read[t.id]);return `<div class="tp ${curP===p.id?'on':''}"><button aria-expanded="${!!openParts[p.id]}" data-tp="${p.id}"><span>${ic(pd?'check':(PIC[p.id]||'spark'))}שלב ${k+1}: ${esc(p.title)}</span><svg class="i chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
  <ul ${openParts[p.id]?'':'hidden'}>${p.topics.map(t=>`<li><a href="#l-${t.id}" ${cp&&cp.id===t.id?'aria-current="page"':''}><span class="st2 ${S.read[t.id]?'ok':''}">${S.read[t.id]?ic('check'):(cp&&cp.id===t.id||(!cp&&nx&&nx.id===t.id))?'<i></i>':''}</span>${T(t.title)}${S.read[t.id]?'<span class="sr">(נקרא)</span>':''}</a></li>`).join('')}</ul></div>`}).join('')}`}
 function app(v){
- const nav=[['today','היום'],['path','המסלול שלי'],['check',"צ'קליסט 90 יום"],['saved','חשוב לי לזכור'],['acc','החשבון שלי']];
- const curNav=v==='lesson'?'path':v;const rdn=ALL.filter(t=>S.read[t.id]).length;
- $('#view').innerHTML=`<div class="appbg ${v==='lesson'?'inlesson':''}"><header class="ahead"><button class="backb" id="backb" type="button" aria-label="חזרה למסלול">${ic('back')}</button><a class="brand" href="#today"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L19 7" fill="none" stroke="#2f5b4e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>מסלול 90</b><small>פלטפורמת ליווי למאמנים</small></span></a>
+ const nav=[['today','היום'],['path','המסלול שלי'],['check',"צ'קליסט 90 יום"],['tools','ארגז כלים'],['saved','חשוב לי לזכור'],['acc','החשבון שלי']];
+ const curNav=v==='lesson'?'path':v==='tool'?'tools':v;const rdn=ALL.filter(t=>S.read[t.id]).length;
+ $('#view').innerHTML=`<div class="appbg ${v==='lesson'||v==='tool'?'inlesson':''}"><header class="ahead"><button class="backb" id="backb" type="button" aria-label="חזרה למסלול">${ic('back')}</button><a class="brand" href="#today"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L19 7" fill="none" stroke="#2f5b4e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>מסלול 90</b><small>פלטפורמת ליווי למאמנים</small></span></a>
  <nav class="tabs" aria-label="ניווט ראשי">${nav.map(([k,l])=>`<button data-nav="${k}" ${curNav===k?'aria-current="page"':''}>${l}${k==='saved'?` <span class="cnt" id="svc">${Object.keys(S.saved).length||''}</span>`:''}</button>`).join('')}</nav>
  <span class="pillp">${miniRing(Math.round(rdn/ALL.length*100))}${rdn}/${ALL.length} שיעורים</span><a class="ava" href="#acc" aria-label="החשבון שלי">${esc((S.email||"?")[0].toUpperCase())}</a></header>
  <div class="abody"><aside class="tree" id="tree" aria-label="שיעורים">${tree()}</aside><main class="amain" id="main" tabindex="-1"></main></div>
- <nav class="bnav" aria-label="ניווט ראשי">${[['today','today','היום'],['path','route','המסלול'],['check','tasks',"צ'קליסט"],['saved','bookmark','לזכור']].map(([k,i,l])=>`<button data-nav="${k}" ${curNav===k?'aria-current="page"':''}>${ic(i)}<span>${l}</span>${k==='saved'?`<span class="cnt">${Object.keys(S.saved).length||''}</span>`:''}</button>`).join('')}</nav></div>`;
- $('#backb').onclick=()=>go('path');
+ <nav class="bnav" aria-label="ניווט ראשי">${[['today','today','היום'],['path','route','המסלול'],['check','tasks',"צ'קליסט"],['tools','templates','כלים'],['saved','bookmark','לזכור']].map(([k,i,l])=>`<button data-nav="${k}" ${curNav===k?'aria-current="page"':''}>${ic(i)}<span>${l}</span>${k==='saved'?`<span class="cnt">${Object.keys(S.saved).length||''}</span>`:''}</button>`).join('')}</nav></div>`;
+ $('#backb').onclick=()=>go(v==='tool'?'tools':'path');
  $$('[data-nav]').forEach(b=>b.onclick=()=>go(b.dataset.nav));
  $$('[data-tp]').forEach(b=>b.onclick=()=>{const id=b.dataset.tp;openParts[id]=!openParts[id];b.setAttribute('aria-expanded',openParts[id]);b.nextElementSibling.hidden=!openParts[id]});
  $$('.tree a').forEach(a=>a.onclick=()=>$('#tree').classList.remove('open'));
- ({today,path,check,saved,acc,lesson:lessonView})[v]();$('#main').focus({preventScroll:true});
+ ({today,path,check,saved,acc,tools,tool,lesson:lessonView})[v]();$('#main').focus({preventScroll:true});
 }
 const head=(t,sub,right='')=>`<div class="top2"><div><p class="note" style="margin:0 0 4px">${sub}</p><h1>${t}</h1></div><div class="chips">${right}</div></div>`;
 const stTxt=()=>{const n=streak();return n===0?'מתחילים רצף היום':n===1?'יום 1 ברצף':n+' ימים ברצף'};
@@ -741,7 +755,7 @@ function today(){const tl=todayLessons(),tasks=myTasks(),w=curWeek();
   :`<section class="nextc"><div><p class="k">כל השיעורים הושלמו</p><h2>${T('עכשיו הכל ביישום')}</h2><a class="btn pri" href="#check">למשימות ${ic('arrow')}</a></div></section>`}
  <div class="tgrid"><div class="panel"><h3>משימות השבוע</h3>
    <p class="note" style="margin:0">שבוע ${w}: ${wkDone} מתוך ${wkAll.length} בוצעו</p><div class="weekbar" aria-hidden="true"><i style="width:${wkAll.length?wkDone/wkAll.length*100:0}%"></i></div>
-   ${pr?`<p class="note" style="margin:0">הכי חשוב עכשיו</p><label class="task1 prio1"><input type="checkbox" class="sq" data-k="${pr.id}"><span><b>${esc(pr.txt)}</b> <a href="#l-${pr.topic}" class="note">לשיעור</a></span></label>
+   ${pr?`<p class="note" style="margin:0">הכי חשוב עכשיו</p><label class="task1 prio1"><input type="checkbox" class="sq" data-k="${pr.id}"><span><b>${esc(pr.txt)}</b> <a href="#l-${pr.topic}" class="note">לשיעור</a>${taskTool(pr.txt)?` · <a href="#tool-${taskTool(pr.txt)}" class="note">לכלי המוכן</a>`:''}</span></label>
    ${rest.map(t=>`<label class="task1"><input type="checkbox" class="sq" data-k="${t.id}"><span>${esc(t.txt)}</span></label>`).join('')}`:`<p class="note">אין משימות פתוחות כרגע. יופי!</p>`}
    <button class="lnk" data-nav2="check">${open.length>4?`עוד ${open.length-4} בצ'קליסט`:"לכל הצ'קליסט"} ${ic('arrow')}</button></div>
   <div class="stiles"><div><span class="sic">${ic('lesson')}</span><div><b>${read}/${ALL.length}</b><small>שיעורים הושלמו</small></div></div><div><span class="sic">${ic('check')}</span><div><b>${done}/${tasks.length}</b><small>משימות בוצעו</small></div></div><div><span class="sic">${ic('bookmark')}</span><div><b>${Object.keys(S.saved).length}</b><small>ב"חשוב לי לזכור"</small></div></div></div></div>
@@ -753,6 +767,7 @@ function today(){const tl=todayLessons(),tasks=myTasks(),w=curWeek();
   <button class="pri" style="margin-top:10px">שמירה</button></form>`}</section>
  ${hwOpen.length?`<div class="panel" style="margin-top:16px"><h3>${ic('target')}שיעורי בית פתוחים</h3>${hwOpen.map(x=>`<label class="task1"><input type="checkbox" class="sq" data-hw="${x.k}"><span>${T(x.h)}<br><span class="note">מתוך "${esc(x.t.title)}"</span></span></label>`).join('')}</div>`:''}
  ${tipCard()}
+ <a class="toollink" href="#tools" style="margin-top:16px">${ic('templates')}<span><b>ארגז כלים</b>מחירון, הצהרת בריאות, תנאי שירות וכרטיס התקדמות - עם הלוגו ${T('[[שלך|שלך]]')}, להורדה כ-PDF</span>${ic('arrow')}</a>
  ${shareBox()}`;
  $$('[data-k]').forEach(c=>c.onchange=()=>{if(c.checked){S.checks[c.dataset.k]=Date.now();touch();toast(G('יופי! עוד צעד קדימה.'));setTimeout(today,600)}});
  $$('[data-hw]').forEach(c=>c.onchange=()=>{if(c.checked){S.hw[c.dataset.hw]=Date.now();touch();toast(G('שיעורי בית בוצעו. כל הכבוד!'));setTimeout(today,600)}});
@@ -819,8 +834,8 @@ const PRICE_DEMO=`<div class="pdemo" role="group" aria-label="מחירון לד�
  <div class="pdh"><span class="pdl" aria-hidden="true">TF</span><div><b>TAL FIT</b><small>אימון אישי בפארק, בבית ובבניין</small></div></div>
  <ul>
   <li><div><b>אימון בודד</b><small>60 דקות, אצלך או בפארק</small></div><span class="pp">150 ש"ח</span></li>
-  <li class="rec"><span class="tag">הכי משתלם</span><div><b>כרטיסייה - 4 אימונים</b><small>140 ש"ח לאימון · בתוקף חודשיים</small></div><span class="pp">560 ש"ח</span></li>
-  <li><div><b>כרטיסייה - 8 אימונים</b><small>130 ש"ח לאימון · בתוקף 3 חודשים</small></div><span class="pp">1,040 ש"ח</span></li>
+  <li class="rec"><span class="tag">הכי משתלם</span><div><b>סדרה - 10 אימונים</b><small>135 ש"ח לאימון · בתוקף 3 חודשים</small></div><span class="pp">1,350 ש"ח</span></li>
+  <li><div><b>סדרה - 20 אימונים</b><small>130 ש"ח לאימון · בתוקף 5 חודשים</small></div><span class="pp">2,600 ש"ח</span></li>
   <li><div><b>אימון זוגי</b><small>לאדם, כשמתאמנים שניים יחד</small></div><span class="pp">90 ש"ח</span></li>
  </ul>
  <p class="pdf">אימון היכרות ראשון: 100 ש"ח (מחיר היכרות, חד פעמי) · ביטול עד 12 שעות לפני האימון ללא חיוב · תשלום בביט, העברה או מזומן, עם קבלה</p>
@@ -828,6 +843,7 @@ const PRICE_DEMO=`<div class="pdemo" role="group" aria-label="מחירון לד�
 const im=n=>(S.answers&&S.answers.gender==='f'&&FSET.has(n)?'img/f/':'img/')+n+'.jpg';
 const KW=[[/מחיר|ש"ח|תשלום|לשלם|יקר/,'tag'],[/גוגל|חיפוש|Google/,'search'],[/ביטוח|הגנ|בטיחות/,'shield'],[/תמונ|צילום|מצלמ/,'camera'],[/וואטסאפ|הודעה|שיחה|שואלים/,'chat'],[/זמן|שעה|שעות|יומן|דקות|נסיעה/,'clock'],[/קבוצ|חברים|שותף|רשת|הורים/,'users'],[/כסף|הכנס|רווח|מחזור|הוצאות|מע"מ|קיזוז/,'wallet'],[/תעודה|מרשם|חוק|תיק|רשות|אישור/,'file'],[/מקום|אזור|פארק|בית|סטודיו|רדיוס/,'pin'],[/ביקורת|כוכב|המלצ/,'star'],[/AI|כלי|פרומפט/,'spark'],[/גוף|כוח|אימון|מדיד|תרגיל/,'bolt'],[/מסר|מיתוג|לוגו|שם/,'badge'],[/פרסום|מודעה|ממומן|רשתות|פוסט|תוכן/,'megaphone'],[/מתאמן|לקוח|קהל|גיל/,'user']];
 const icFor=(t)=>{for(const[r,n]of KW)if(r.test(t))return n;return null};
+const TL4={'t3:1':['health','הצהרת בריאות עם הלוגו שלך - להורדה כ-PDF'],'t3:3':['terms','תנאי שירות בעמוד אחד - בוחרים ומורידים'],'t15:3':['price','בונה מחירון - מעלים לוגו, עורכים ומורידים PDF'],'t15:7':['price','לבנות מחירון כזה בעצמך, תוך 5 דקות'],'t2:1':['calc','מחשבון הכנסה ותקרת עוסק פטור'],'t20:2':['progress','כרטיס התקדמות להדפסה'],'t20:5':['progress','כרטיס התקדמות עם הלוגו שלך']};
 function slideHTML(t,s,i,n){const lab=`aria-label="שקף ${i+1} מתוך ${n}"`;const ti=ALL.indexOf(t);
  const img=s.pic||(s.gallery?null:i===0?TIMG[t.id]:null);
  const pic=img?`<div class="pic"><img src="${im(img)}" alt="" ${i===0?'fetchpriority="high"':'loading="lazy"'} onerror="this.parentNode.remove()"></div>`:'';
@@ -844,7 +860,7 @@ function slideHTML(t,s,i,n){const lab=`aria-label="שקף ${i+1} מתוך ${n}"`
  ${s.demo==='price'?PRICE_DEMO:''}
  ${s.ex?`<div class="exc">${ic('quote')}<div><b style="display:block;font-size:14px">משפט לדוגמה</b>${T(s.ex)}</div></div>`:''}
  ${s.tip?`<div class="tipc">${ic('spark')}<div><b>טיפ:</b> ${T(s.tip)}</div></div>`:''}${s.warn?`<div class="warn">${T(s.warn)}</div>`:''}
- ${GO[t.id+':'+i]?`<div class="gonow"><span class="gi">${ic('rocket')}</span><div><b>${T('הצעד הבא [[שלך|שלך]]')}</b>${T(GO[t.id+':'+i])}</div></div>`:''}${s.src?`<p class="src">מקור: ${T(s.src)} · נבדק בדצמבר 2026</p>`:''}</div>${pic}</section>`}
+ ${TL4[t.id+':'+i]?`<a class="toollink" href="#tool-${TL4[t.id+':'+i][0]}">${ic('templates')}<span><b>יש לזה כלי מוכן</b>${TL4[t.id+':'+i][1]}</span>${ic('arrow')}</a>`:''}${GO[t.id+':'+i]?`<div class="gonow"><span class="gi">${ic('rocket')}</span><div><b>${T('הצעד הבא [[שלך|שלך]]')}</b>${T(GO[t.id+':'+i])}</div></div>`:''}${s.src?`<p class="src">מקור: ${T(s.src)} · נבדק בדצמבר 2026</p>`:''}</div>${pic}</section>`}
 function bmBtn(k,data,label){const on=!!S.saved[k];return `<button class="bm" type="button" data-bm="${esc(k)}" data-bmd="${esc(JSON.stringify(data))}" aria-pressed="${on}" aria-label="${label} ל'חשוב לי לזכור'" title="שמירה לרשימת 'חשוב לי לזכור'">${ic('bookmark')}<span class="bml">${on?'נשמר':(data.type==='topic'?'שמירת השיעור':'שמירה')}</span></button>`}
 function bindBm(){$$('[data-bm]').forEach(b=>b.onclick=()=>{const k=b.dataset.bm;if(S.saved[k]){delete S.saved[k];b.setAttribute('aria-pressed','false');b.querySelector('.bml').textContent=JSON.parse(b.dataset.bmd).type==='topic'?'שמירת השיעור':'שמירה';toast('הוסר מהרשימה')}else{S.saved[k]={...JSON.parse(b.dataset.bmd),ts:Date.now(),note:''};b.setAttribute('aria-pressed','true');b.querySelector('.bml').textContent='נשמר';toast('נשמר! מחכה לך בלשונית "חשוב לי לזכור"')}save();const c=$('#svc');if(c)c.textContent=Object.keys(S.saved).length||''})}
 
@@ -870,7 +886,7 @@ function saved(){const all=Object.entries(S.saved).sort((a,b)=>b[1].ts-a[1].ts);
 function check(){const tasks=myTasks(),w=curWeek(),weeks=[...new Set(tasks.map(t=>t.w))].sort((a,b)=>a-b),done=tasks.filter(t=>S.checks[t.id]).length;
  $('#main').innerHTML=head("צ'קליסט 90 יום",`${done} מתוך ${tasks.length} משימות בוצעו`,chipsBar())+`<p class="note" style="font-size:16px">${T('המשימות נבחרו לפי התשובות [[שלך|שלך]]. השבוע הנוכחי פתוח, ושאר השבועות מקופלים.')}</p>`+
  weeks.map(n=>{const ws=tasks.filter(t=>t.w===n),wd=ws.filter(t=>S.checks[t.id]).length;const op=ws.filter(t=>!S.checks[t.id]),dn=ws.filter(t=>S.checks[t.id]);
- const row=t=>`<label class="task1"><input type="checkbox" class="sq" data-k="${t.id}" ${S.checks[t.id]?'checked':''}><span>${esc(t.txt)} <a href="#l-${t.topic}" class="note">לשיעור</a></span></label>`;
+ const row=t=>`<label class="task1"><input type="checkbox" class="sq" data-k="${t.id}" ${S.checks[t.id]?'checked':''}><span>${esc(t.txt)} <a href="#l-${t.topic}" class="note">לשיעור</a>${taskTool(t.txt)?` · <a href="#tool-${taskTool(t.txt)}" class="note">לכלי המוכן</a>`:''}</span></label>`;
  return `<details class="wk" ${n===w?'open':''}><summary>${ic('chev','i chev')}שבוע ${n}${n===w?' · השבוע':n<w&&op.length?' · נשארו משימות':''}<small>${wd} מתוך ${ws.length}</small></summary>${op.map(row).join('')}${dn.length?`<p class="note" style="padding:4px 18px 0;margin:0">בוצעו</p>${dn.map(row).join('')}`:''}</details>`}).join('')+shareBox();
  $$('[data-k]').forEach(c=>c.onchange=()=>{if(c.checked){S.checks[c.dataset.k]=Date.now();touch();toast(G('יופי! עוד צעד קדימה.'))}else delete S.checks[c.dataset.k];save();const o=$$('details.wk').map(d=>d.open);check();$$('details.wk').forEach((d,i)=>d.open=o[i])});bindShare()}
 
@@ -921,16 +937,156 @@ function tour(i=0){
  $('#tNext').onclick=()=>i===D.length-1?end():tour(i+1);const sk=$('#tSkip');if(sk)sk.onclick=end;
  tip.onkeydown=e=>{if(e.key==='Escape')end()};$('#tNext').focus()}
 
+/* ===== tools ===== */
+let toolId='';
+S.brand=S.brand||{};S.tools=S.tools||{};
+const TOOLS=[
+ ['price','tag','בונה מחירון','מעלים לוגו, עורכים מחירים ומורידים מחירון מעוצב כ-PDF - לוואטסאפ או להדפסה.','t15'],
+ ['health','shield','הצהרת בריאות','טופס מוכן עם הלוגו והפרטים [[שלך|שלך]], להדפסה או לשליחה למתאמן לפני האימון הראשון.','t3'],
+ ['terms','file','תנאי שירות בעמוד אחד','ביטולים, תשלום, תוקף סדרה ואיחורים - בוחרים, ומקבלים מסמך מסודר להחתמה.','t3'],
+ ['calc','chart','מחשבון הכנסה ותקרת עוסק פטור','כמה אימונים בשבוע אפשר לפני שעוברים את התקרה, ומה ההכנסה השנתית הצפויה.','t2'],
+ ['progress','growth','כרטיס התקדמות מתאמן','כרטיס להדפסה עם יעדים, מדידות וסימון אימונים - כלי שימור פשוט וחזק.','t20']];
+const PAL={green:['#152E29','#D0E873'],navy:['#14213D','#FCA311'],black:['#111111','#E63946'],teal:['#0F4C5C','#F4A259'],purple:['#3D2C8D','#C2F970']};
+const bcol=()=>PAL[S.brand.pal||'green'];
+function brandBox(){const b=S.brand;return `<details class="pstage" ${b.name?'':'open'} style="margin-bottom:16px"><summary><span class="lic">${ic('user')}</span><span><b>פרטי העסק שלך</b><br><span class="sb">${b.name?esc(b.name)+' · נשמר לכל הכלים':'ממלאים פעם אחת, וזה נכנס לכל המסמכים'}</span></span>${ic('chev','i chev')}</summary>
+ <div style="padding:0 18px 18px"><div class="fgrid">
+ <label>שם העסק או השם שלך<input id="bName" value="${esc(b.name||'')}" placeholder="למשל: טל כהן - אימון אישי"></label>
+ <label>משפט קצר מתחת לשם<input id="bTag" value="${esc(b.tag||'')}" placeholder="למשל: אימון אישי בבית ובפארק, חיפה והקריות"></label>
+ <label>טלפון<input id="bPhone" value="${esc(b.phone||'')}" inputmode="tel" dir="ltr" placeholder="050-0000000"></label>
+ <label>אינסטגרם או אתר (לא חובה)<input id="bWeb" value="${esc(b.web||'')}" dir="ltr" placeholder="@tal.fit"></label></div>
+ <p class="note" style="margin:12px 0 6px">לוגו (PNG או JPG)</p><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${b.logo?`<img src="${b.logo}" alt="הלוגו שהועלה" style="height:56px;max-width:160px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px">`:''}<label class="btn ghost" style="cursor:pointer">${ic('photo')}${b.logo?'החלפת לוגו':'העלאת לוגו'}<input type="file" id="bLogo" accept="image/png,image/jpeg,image/webp" class="sr"></label>${b.logo?'<button class="link" id="bLogoRm" type="button">הסרת הלוגו</button>':''}</div>
+ <p class="note" style="margin:12px 0 6px">צבעי המסמך</p><div class="fbar" role="radiogroup" aria-label="צבעי המסמך">${Object.entries(PAL).map(([k,[a,c]])=>`<button type="button" data-pal="${k}" role="radio" aria-checked="${(b.pal||'green')===k}" aria-label="ערכת צבעים ${k}" style="gap:6px"><i style="width:18px;height:18px;border-radius:50%;background:${a};display:inline-block"></i><i style="width:18px;height:18px;border-radius:50%;background:${c};display:inline-block"></i></button>`).join('')}</div>
+ <p class="note" style="margin:10px 0 0">הלוגו והפרטים נשמרים רק בדפדפן הזה.</p></div></details>`}
+function bindBrand(re){const up=(k,v)=>{S.brand[k]=v;save();re(true)};
+ [['bName','name'],['bTag','tag'],['bPhone','phone'],['bWeb','web']].forEach(([id,k])=>{const e=$('#'+id);if(e)e.oninput=()=>{S.brand[k]=e.value;save();re(false)}});
+ $$('[data-pal]').forEach(b=>b.onclick=()=>up('pal',b.dataset.pal));
+ const rm=$('#bLogoRm');if(rm)rm.onclick=()=>up('logo','');
+ const f=$('#bLogo');if(f)f.onchange=()=>{const file=f.files[0];if(!file)return;if(file.size>8e6){toast('הקובץ גדול מדי');return}
+  const r=new FileReader();r.onload=()=>{const img=new Image();img.onload=()=>{const m=400,sc=Math.min(1,m/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*sc);c.height=Math.round(img.height*sc);c.getContext('2d').drawImage(img,0,0,c.width,c.height);let d=c.toDataURL('image/png');if(d.length>300000)d=c.toDataURL('image/jpeg',.85);up('logo',d);toast('הלוגו נשמר')};img.src=r.result};r.readAsDataURL(file)}}
+function docHead(title){const b=S.brand,[a,c]=bcol();return `<div class="dh" style="border-bottom:4px solid ${c}"><div>${b.logo?`<img src="${b.logo}" alt="" class="dlogo">`:`<span class="dmono" style="background:${a};color:${c}">${esc((b.name||'מ').trim()[0]||'מ')}</span>`}</div><div style="flex:1"><b class="dn" style="color:${a}">${esc(b.name||'שם העסק')}</b>${b.tag?`<span class="dt">${esc(b.tag)}</span>`:''}</div><div class="dc">${b.phone?`<span dir="ltr">${esc(b.phone)}</span>`:''}${b.web?`<span dir="ltr">${esc(b.web)}</span>`:''}</div></div>${title?`<h2 class="dtitle" style="color:${a}">${esc(title)}</h2>`:''}`}
+const DOCCSS=`.doc{width:794px;min-height:1123px;background:#fff;color:#1d2420;padding:56px 60px;box-sizing:border-box;font-family:Rubik,Arial,sans-serif;direction:rtl;text-align:right;font-size:16px;line-height:1.55}
+.doc *{box-sizing:border-box}.dh{display:flex;gap:18px;align-items:center;padding-bottom:18px;margin-bottom:22px}.dlogo{max-height:78px;max-width:180px;object-fit:contain;display:block}
+.dmono{width:64px;height:64px;border-radius:14px;display:grid;place-items:center;font-weight:800;font-size:30px}.dn{display:block;font-size:26px;font-weight:800;line-height:1.2}.dt{display:block;color:#56625c;font-size:15px}
+.dc{display:grid;gap:2px;text-align:left;font-size:15px;color:#36403b}.dtitle{font-size:30px;margin:0 0 18px;font-weight:800}
+.prows{display:grid;gap:10px}.pr{position:relative;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px 20px;border-radius:14px;background:#f3f3ee}.pr.rec{padding-top:24px}
+.pr b{display:block;font-size:19px}.pr small{display:block;font-size:14px;opacity:.85}.pp{font-weight:800;font-size:24px;white-space:nowrap}
+.ptag{position:absolute;top:-11px;right:18px;font-size:13px;font-weight:700;padding:2px 12px;border-radius:99px}
+.pq{margin:18px 0 0;padding:10px 14px;border-right:5px solid;background:#fafaf6;font-weight:600}.pf{margin:16px 0 0;color:#56625c;font-size:14px}
+.hf{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;margin-bottom:18px;font-size:15px}.hs{font-weight:700;margin:14px 0 8px;font-size:17px}
+.ht{width:100%;border-collapse:collapse;font-size:14.5px}.ht th,.ht td{border:1px solid #cfd3cc;padding:7px 9px;text-align:right;vertical-align:top}.ht th{background:#f3f3ee}.ht .bx,.bx{text-align:center;width:44px;font-size:18px}
+.hn{margin:14px 0;padding:10px 14px;border-right:5px solid;background:#fafaf6;font-weight:600}.hd{margin:14px 0}.sig{display:flex;gap:28px;flex-wrap:wrap;margin:18px 0}.minor{margin-top:12px;padding-top:10px;border-top:1px dashed #cfd3cc}
+.dfoot{margin-top:28px;font-size:12.5px;color:#5b6560}.tl{padding-right:22px;margin:0}.tl li{margin-bottom:10px}
+.gl{display:flex;gap:12px;align-items:center;margin-bottom:12px}.gn{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700}.ln{flex:1;border-bottom:1px solid #9aa39d;height:24px}
+.dots{display:grid;grid-template-columns:repeat(8,1fr);gap:10px}.dots span{border:2px solid #cfd3cc;border-radius:10px;height:44px;display:grid;place-items:center;color:#5b6560;font-size:13px}`;
+let libP=null;
+function loadLibs(){if(libP)return libP;const ld=u=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+ libP=Promise.all([ld('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js'),ld('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js')]).catch(e=>{libP=null;throw e});return libP}
+async function toPDF(el,name,btn){const old=btn.innerHTML;btn.disabled=true;btn.textContent='מכין את הקובץ...';
+ try{await loadLibs();const box=document.createElement('div');box.style.cssText='position:fixed;left:-10000px;top:0;';const cl=el.cloneNode(true);cl.removeAttribute('id');box.appendChild(cl);document.body.appendChild(box);const cv=await html2canvas(cl,{scale:2,backgroundColor:'#ffffff',useCORS:true});const {jsPDF}=window.jspdf;const pdf=new jsPDF({unit:'mm',format:'a4'});
+  const W=210,H=297,ih=cv.height*W/cv.width;let y=0;const img=cv.toDataURL('image/jpeg',.92);
+  if(ih<=H)pdf.addImage(img,'JPEG',0,0,W,ih);else if(ih<=H*1.4){const k=H/ih;pdf.addImage(img,'JPEG',(W-W*k)/2,0,W*k,H)}else{while(y<ih){pdf.addImage(img,'JPEG',0,-y,W,ih);y+=H;if(y<ih)pdf.addPage()}}
+  box.remove();pdf.save(name+'.pdf');toast('הקובץ ירד למכשיר')}
+ catch(e){document.querySelectorAll('body>div[style*="-10000px"]').forEach(x=>x.remove());toast('לא הצלחנו ליצור PDF. אפשר להשתמש בכפתור ההדפסה');console.log(e)}
+ btn.disabled=false;btn.innerHTML=old}
+function printDoc(el){const w=window.open('','_blank');if(!w){toast('צריך לאפשר חלונות קופצים');return}
+ w.document.write(`<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><title>הדפסה</title><style>${DOCCSS}body{margin:0}@page{size:A4;margin:0}</style></head><body>${el.outerHTML}<script>onload=()=>{print()}<\/script></body></html>`);w.document.close()}
+const toolBar=(pdfName)=>`<div class="tbar"><button class="pri" type="button" id="pdfB">${ic('file')}הורדת PDF</button><button class="ghost" type="button" id="prnB">הדפסה</button></div>`;
+function fitDoc(){const w=$('#docw');if(!w)return;const z=Math.min(1,(w.clientWidth-2)/794);w.style.setProperty('--z',z)}
+function bindBar(name){const d=$('#doc');fitDoc();if(!bindBar.ro&&'ResizeObserver' in window){bindBar.ro=new ResizeObserver(()=>fitDoc())}const w=$('#docw');if(bindBar.ro&&w){bindBar.ro.disconnect();bindBar.ro.observe(w)}$('#pdfB').onclick=e=>toPDF($('#doc'),name,e.currentTarget);$('#prnB').onclick=()=>printDoc($('#doc'))}
+function tools(){
+ $('#main').innerHTML=head('ארגז כלים',T('מסמכים וכלים מוכנים, עם הלוגו והפרטים [[שלך|שלך]]. בלי AI ובלי עיצוב מאפס.'))+`<div class="tgrid2">${TOOLS.map(([k,i,t,d])=>`<a class="toolc" href="#tool-${k}"><span class="lic">${ic(i)}</span><span><b>${t}</b><span>${T(d)}</span></span>${ic('arrow')}</a>`).join('')}</div>
+ <p class="note" style="margin-top:16px">${T('המסמכים הם תבניות. את ההצהרה והתנאים כדאי להעביר פעם אחת לבדיקה של עורך דין.')}</p>`}
+function tool(){const f={price:toolPrice,health:toolHealth,terms:toolTerms,calc:toolCalc,progress:toolProgress}[toolId];if(!f)return go('tools');f()}
+const backT=()=>`<a class="lnk" href="#tools" style="display:inline-flex;margin-bottom:8px">${ic('back')}לכל הכלים</a>`;
+/* --- price list --- */
+function toolPrice(){const D=S.tools.price||(S.tools.price={rows:[['אימון היכרות','חד פעמי, 60 דקות','100',false],['אימון בודד','60 דקות, בבית או בפארק','150',false],['סדרה - 10 אימונים','135 ש"ח לאימון · בתוקף 3 חודשים','1,350',true],['סדרה - 20 אימונים','130 ש"ח לאימון · בתוקף 5 חודשים','2,600',false],['אימון זוגי','לאדם, כששניים מתאמנים יחד','90',false]],quiet:'אימונים בין 10:00 ל-15:00: 130 ש"ח במקום 150',terms:'ביטול עד 12 שעות לפני האימון ללא חיוב · תשלום בביט, העברה או מזומן, עם קבלה',title:'מחירון'});
+ const prev=()=>{const [a,c]=bcol();return `<div id="doc" class="doc">${docHead(D.title)}<div class="prows">${D.rows.filter(r=>r[0]).map(r=>`<div class="pr ${r[3]?'rec':''}" style="${r[3]?`background:${a};color:#fff`:''}">${r[3]?`<span class="ptag" style="background:${c};color:${a}">הכי משתלם</span>`:''}<div><b>${esc(r[0])}</b>${r[1]?`<small>${esc(r[1])}</small>`:''}</div><span class="pp">${esc(r[2])}${/\d/.test(r[2])?' ש"ח':''}</span></div>`).join('')}</div>
+ ${D.quiet?`<p class="pq" style="border-color:${c}">${esc(D.quiet)}</p>`:''}${D.terms?`<p class="pf">${esc(D.terms)}</p>`:''}</div>`};
+ const draw=full=>{if(full){render();return}($('#docw').innerHTML=prev(),fitDoc())};
+ const render=()=>{$('#main').innerHTML=backT()+head('בונה מחירון',T('עורכים, רואים את התוצאה מיד, ומורידים PDF.'))+brandBox()+`<div class="tl2"><div class="panel ed">
+ <label>כותרת<input data-f="title" value="${esc(D.title)}"></label>
+ <h3 style="margin:14px 0 6px;font-size:17px">שורות במחירון</h3><p class="note" style="margin:0 0 8px">${T('[[סמן|סמני]] שורה אחת כ"הכי משתלם" - בדרך כלל סדרת 10 האימונים, ההמלצה הרווחת בשוק.')}</p>
+ ${D.rows.map((r,i)=>`<fieldset class="prow"><legend class="sr">שורה ${i+1}</legend><input data-r="${i}" data-c="0" value="${esc(r[0])}" aria-label="שם השורה" placeholder="שם"><input data-r="${i}" data-c="2" value="${esc(r[2])}" aria-label="מחיר בשקלים" placeholder="מחיר" inputmode="numeric" class="pin"><input data-r="${i}" data-c="1" value="${esc(r[1])}" aria-label="פירוט" placeholder="פירוט (לא חובה)" class="wide"><label class="opt sm"><input type="radio" name="rec" data-rec="${i}" ${r[3]?'checked':''}>הכי משתלם</label><button class="link" type="button" data-del="${i}" aria-label="מחיקת שורה ${i+1}">מחיקה</button></fieldset>`).join('')}
+ ${D.rows.length<8?'<button class="ghost" type="button" id="addR">+ הוספת שורה</button>':''}
+ <label style="margin-top:12px">מחיר לשעות השקטות (לא חובה)<input data-f="quiet" value="${esc(D.quiet)}"></label>
+ <label>תנאים בתחתית<textarea data-f="terms" rows="3">${esc(D.terms)}</textarea></label></div>
+ <div><div id="docw" class="docw">${prev()}</div>${toolBar()}</div></div>`;
+ bindBrand(draw);bindBar('מחירון');
+ $$('[data-f]').forEach(e=>e.oninput=()=>{D[e.dataset.f]=e.value;save();draw(false)});
+ $$('[data-r]').forEach(e=>e.oninput=()=>{D.rows[e.dataset.r][e.dataset.c]=e.value;save();draw(false)});
+ $$('[data-rec]').forEach(e=>e.onchange=()=>{D.rows.forEach((r,i)=>r[3]=i==e.dataset.rec);save();draw(false)});
+ $$('[data-del]').forEach(e=>e.onclick=()=>{D.rows.splice(e.dataset.del,1);save();render()});
+ const ad=$('#addR');if(ad)ad.onclick=()=>{D.rows.push(['','','',false]);save();render()}};
+ render()}
+/* --- health declaration --- */
+const HQ=['האם רופא אמר לך אי פעם שיש לך מחלת לב, או שמותר לך להתאמן רק תחת השגחה רפואית?','האם הרגשת כאבים בחזה במנוחה, במאמץ או במהלך החודש האחרון?','האם קרה שאיבדת שיווי משקל בגלל סחרחורת, או איבדת הכרה?','האם יש לך לחץ דם גבוה, סוכרת, אסתמה או מחלה כרונית אחרת?','האם יש לך בעיה בעצמות, במפרקים או בגב שעלולה להחמיר בפעילות גופנית?','האם עברת ניתוח או פציעה בשנה האחרונה?','האם את בהיריון, או ילדת בחצי השנה האחרונה?','האם ידועה לך סיבה אחרת שבגללה לא כדאי לך להתאמן?'];
+function toolHealth(){const D=S.tools.health||(S.tools.health={meds:true,minor:true,extra:''});
+ const prev=()=>{const [a]=bcol();return `<div id="doc" class="doc">${docHead('הצהרת בריאות לפני תחילת אימונים')}
+ <div class="hf"><span>שם מלא: ____________________</span><span>תאריך לידה: ___________</span><span>טלפון: ______________</span><span>איש קשר לחירום וטלפון: ____________________</span></div>
+ <p class="hs">נא לסמן תשובה לכל שאלה:</p><table class="ht"><thead><tr><th>שאלה</th><th>כן</th><th>לא</th></tr></thead><tbody>${[...HQ,...(D.meds?['האם את/ה נוטל/ת תרופות באופן קבוע? אם כן, אילו: ______________']:[]),...(D.extra?[D.extra]:[])].map((q,i)=>`<tr><td>${i+1}. ${esc(q)}</td><td class="bx">☐</td><td class="bx">☐</td></tr>`).join('')}</tbody></table>
+ <p class="hn" style="border-color:${a}">אם סימנת "כן" על אחת השאלות - נדרש אישור רופא בכתב לפני תחילת האימונים.</p>
+ <p class="hd">אני מצהיר/ה שהפרטים שמסרתי נכונים ומלאים, ושאעדכן את המאמן/ת על כל שינוי במצבי הבריאותי. ידוע לי שהטופס נשמר אצל המאמן/ת בלבד, לצורך התאמת האימונים, ולא יועבר לאחרים.</p>
+ <div class="sig"><span>תאריך: ___________</span><span>חתימה: ____________________</span></div>
+ ${D.minor?`<div class="minor"><b>למתאמנים מתחת לגיל 18 - אישור הורה:</b><div class="sig"><span>שם ההורה: ______________</span><span>חתימה: ______________</span></div></div>`:''}
+ <p class="dfoot">תבנית לשימוש עצמאי. מומלץ לבדוק את הנוסח מול עורך דין ולשמור כל טופס חתום במקום מאובטח.</p></div>`};
+ const render=()=>{$('#main').innerHTML=backT()+head('הצהרת בריאות',T('טופס מוכן עם הלוגו [[שלך|שלך]]. מדפיסים, או שולחים כ-PDF לפני אימון ההיכרות.'))+brandBox()+`<div class="tl2"><div class="panel ed">
+ <label class="opt"><input type="checkbox" id="hMeds" ${D.meds?'checked':''}>להוסיף שאלה על תרופות קבועות</label>
+ <label class="opt"><input type="checkbox" id="hMin" ${D.minor?'checked':''}>להוסיף אישור הורה למתאמנים מתחת לגיל 18</label>
+ <label>שאלה נוספת משלך (לא חובה)<input id="hEx" value="${esc(D.extra)}" placeholder="למשל: האם יש לך רגישות לחום?"></label>
+ <div class="warn" style="margin-top:12px">${T('את הטופס החתום שומרים במקום מאובטח, ולא בקבוצת וואטסאפ או בגלריה. זה מידע רפואי.')}</div></div>
+ <div><div id="docw" class="docw">${prev()}</div>${toolBar()}</div></div>`;
+ bindBrand(full=>full?render():($('#docw').innerHTML=prev(),fitDoc()));bindBar('הצהרת בריאות');
+ $('#hMeds').onchange=e=>{D.meds=e.target.checked;save();($('#docw').innerHTML=prev(),fitDoc())};$('#hMin').onchange=e=>{D.minor=e.target.checked;save();($('#docw').innerHTML=prev(),fitDoc())};$('#hEx').oninput=e=>{D.extra=e.target.value;save();($('#docw').innerHTML=prev(),fitDoc())}};
+ render()}
+/* --- terms --- */
+function toolTerms(){const D=S.tools.terms||(S.tools.terms={len:'60',cancel:'12',late:'האימון מסתיים בזמן שנקבע מראש',pay:'ביט, העברה בנקאית או מזומן - עם קבלה',valid:'סדרה של 10 אימונים בתוקף 3 חודשים, סדרה של 20 - חמישה חודשים',change:'30',weather:'בגשם או בחום קיצוני נעבור לאימון בבית, או נקבע מועד אחר',extra:''});
+ const items=()=>[['משך אימון',`כל אימון נמשך ${D.len} דקות, כולל חימום ושחרור.`],['ביטול',`ביטול עד ${D.cancel} שעות לפני האימון - ללא חיוב. ביטול מאוחר יותר או אי הגעה - האימון נספר.`],['איחורים',D.late+'.'],['תשלום',D.pay+'. סדרה משולמת מראש.'],['תוקף סדרות',D.valid+'.'],['מזג אוויר',D.weather+'.'],['שינוי מחירים',`על שינוי מחיר אודיע לפחות ${D.change} יום מראש. סדרה ששולמה - נשארת במחיר ששולם.`],['בריאות','לפני האימון הראשון ממלאים הצהרת בריאות, ומעדכנים על כל שינוי במצב הבריאותי.'],...(D.extra?[['נוסף',D.extra]]:[])];
+ const prev=()=>{const [a,c]=bcol();return `<div id="doc" class="doc">${docHead('תנאי שירות - אימון אישי')}<ol class="tl">${items().map(([h,t])=>`<li><b style="color:${a}">${esc(h)}:</b> ${esc(t)}</li>`).join('')}</ol>
+ <p class="hd">קראתי את התנאים ואני מסכים/ה להם.</p><div class="sig"><span>שם: ______________</span><span>תאריך: ___________</span><span>חתימה: ______________</span></div><p class="dfoot">תבנית לשימוש עצמאי. מומלץ לבדוק את הנוסח מול עורך דין.</p></div>`};
+ const F=[['len','משך אימון (דקות)','numeric'],['cancel','ביטול ללא חיוב עד כמה שעות לפני','numeric'],['late','מה קורה כשמתאמן מאחר'],['pay','אמצעי תשלום'],['valid','תוקף סדרות'],['weather','מה עושים בגשם או בחום'],['change','הודעה מראש על שינוי מחיר (ימים)','numeric'],['extra','סעיף נוסף משלך (לא חובה)']];
+ const render=()=>{$('#main').innerHTML=backT()+head('תנאי שירות בעמוד אחד',T('עמוד אחד שהמתאמן קורא וחותם עליו בהתחלה - וחוסך ויכוחים בהמשך.'))+brandBox()+`<div class="tl2"><div class="panel ed">${F.map(([k,l,m])=>`<label>${l}<input data-f="${k}" value="${esc(D[k])}" ${m?'inputmode="numeric"':''}></label>`).join('')}</div><div><div id="docw" class="docw">${prev()}</div>${toolBar()}</div></div>`;
+ bindBrand(full=>full?render():($('#docw').innerHTML=prev(),fitDoc()));bindBar('תנאי שירות');
+ $$('[data-f]').forEach(e=>e.oninput=()=>{D[e.dataset.f]=e.value;save();($('#docw').innerHTML=prev(),fitDoc())})};
+ render()}
+/* --- calculator --- */
+function toolCalc(){const D=S.tools.calc||(S.tools.calc={price:'150',per:'12',weeks:'46',other:'0'});const CEIL=122833;
+ const out=()=>{const p=+D.price||0,n=+D.per||0,w=+D.weeks||0,o=+D.other||0;const y=p*n*w+o,pc=y/CEIL*100,maxN=p&&w?Math.floor((CEIL-o)/(p*w)):0,fm=x=>Math.round(x).toLocaleString('he-IL');
+  return `<div class="cres"><div><small>הכנסה שנתית צפויה</small><b>${fm(y)} ש"ח</b></div><div><small>מתוך תקרת עוסק פטור (2026)</small><b>${Math.round(pc)}%</b></div><div><small>אימונים בשבוע עד התקרה</small><b>${maxN}</b></div></div>
+  <div class="weekbar" style="height:10px" aria-hidden="true"><i style="width:${Math.min(100,pc)}%;background:${pc>=100?'#b42318':pc>=85?'#c27c0e':'var(--brand)'}"></i></div>
+  <p style="margin:10px 0 0">${pc>=100?T('<b>עוברים את התקרה.</b> צריך לעבור לעוסק מורשה ולהוסיף מע"מ למחיר, או להוריד היקף. זה הזמן לשיחה עם רואה חשבון.'):pc>=85?T('<b>קרובים לתקרה.</b> כדאי לעקוב כל חודש ולדבר עם רואה חשבון לפני שעוברים אותה.'):T('יש מרווח עד התקרה. את המספר הזה כדאי לבדוק שוב כל רבעון.')}</p>
+  <p class="note" style="margin:8px 0 0">התקרה מתעדכנת כל שנה. החישוב לפי מחזור (כל מה שנכנס), לא לפי רווח. מקור: רשות המסים, נבדק בדצמבר 2026.</p>`};
+ $('#main').innerHTML=backT()+head('מחשבון הכנסה ותקרת עוסק פטור',T('ממלאים 3 מספרים ורואים איפה [[אתה עומד|את עומדת]].'))+`<div class="panel" style="max-width:760px"><div class="kv">
+ <label>מחיר ממוצע לאימון (ש"ח)<input data-f="price" value="${esc(D.price)}" inputmode="numeric"></label><label>אימונים בשבוע<input data-f="per" value="${esc(D.per)}" inputmode="numeric"></label><label>שבועות עבודה בשנה<input data-f="weeks" value="${esc(D.weeks)}" inputmode="numeric"></label></div>
+ <label class="note">הכנסה נוספת מהעסק בשנה, למשל קבוצות או סדנאות (ש"ח)<input data-f="other" value="${esc(D.other)}" inputmode="numeric"></label>
+ <div id="cout" style="margin-top:16px" aria-live="polite">${out()}</div></div>`;
+ $$('[data-f]').forEach(e=>e.oninput=()=>{D[e.dataset.f]=e.value.replace(/[^\d.]/g,'');save();$('#cout').innerHTML=out()})}
+/* --- progress card --- */
+function toolProgress(){const D=S.tools.progress||(S.tools.progress={goals:3,rows:12});
+ const prev=()=>{const [a,c]=bcol();return `<div id="doc" class="doc">${docHead('כרטיס התקדמות')}
+ <div class="hf"><span>שם המתאמן/ת: ____________________</span><span>תאריך התחלה: ___________</span></div>
+ <p class="hs" style="color:${a}">היעדים שלנו</p>${Array.from({length:+D.goals},(_,i)=>`<div class="gl"><span class="gn" style="background:${c};color:${a}">${i+1}</span><span class="ln"></span><span class="bx">☐</span></div>`).join('')}
+ <p class="hs" style="color:${a}">מדידות (פעם בחודש)</p><table class="ht"><thead><tr><th>תאריך</th><th>מדד 1</th><th>מדד 2</th><th>מדד 3</th><th>איך מרגישים</th></tr></thead><tbody>${Array.from({length:4},()=>'<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td></tr>').join('')}</tbody></table>
+ <p class="hs" style="color:${a}">אימונים</p><div class="dots">${Array.from({length:+D.rows*2},(_,i)=>`<span>${i+1}</span>`).join('')}</div>
+ <p class="dfoot">מדד יכול להיות כל דבר שקל למדוד: משקל בתרגיל, דקות הליכה, מספר שכיבות סמיכה, היקף מותניים.</p></div>`};
+ const render=()=>{$('#main').innerHTML=backT()+head('כרטיס התקדמות מתאמן',T('מדפיסים, נותנים למתאמן, ועוברים עליו יחד פעם בחודש. מתאמן שרואה התקדמות - נשאר.'))+brandBox()+`<div class="tl2"><div class="panel ed">
+ <label>מספר יעדים<input type="number" min="1" max="5" data-f="goals" value="${D.goals}"></label><label>מספר אימונים בכרטיס (שורות של 2)<input type="number" min="4" max="20" data-f="rows" value="${D.rows}"></label></div>
+ <div><div id="docw" class="docw">${prev()}</div>${toolBar()}</div></div>`;
+ bindBrand(full=>full?render():($('#docw').innerHTML=prev(),fitDoc()));bindBar('כרטיס התקדמות');
+ $$('[data-f]').forEach(e=>e.oninput=()=>{const v=Math.max(+e.min,Math.min(+e.max,+e.value||+e.min));D[e.dataset.f]=v;save();($('#docw').innerHTML=prev(),fitDoc())})};
+ render()}
+
+document.head.insertAdjacentHTML('beforeend','<style>'+DOCCSS+'</style>');
+
 /* legal */
 const L={
 privacy:['מדיניות פרטיות',`<p>אנחנו מתייחסים לפרטיות שלך ברצינות, ואוספים רק את מה שצריך כדי שהשירות יעבוד.</p>
-<h2>איזה מידע נאסף</h2><ul><li>כתובת מייל - לכניסה בקוד חד-פעמי ולתקשורת על החשבון.</li><li>תשובות השאלון, ההתקדמות, הפריטים השמורים וההערות האישיות - כדי להפעיל את המסלול האישי.</li><li>פרטי רכישה - מטופלים אצל ספק הסליקה. איננו שומרים פרטי כרטיס אשראי.</li><li>מידע טכני בסיסי - לאבטחה ולמניעת שימוש לרעה.</li></ul><p>איננו מבקשים מידע רפואי, ואיננו אוספים פרטים על המתאמנים שלך.</p>
+<h2>איזה מידע נאסף</h2><ul><li>כתובת מייל - לכניסה בקוד חד-פעמי ולתקשורת על החשבון.</li><li>תשובות השאלון, ההתקדמות, הפריטים השמורים וההערות האישיות - כדי להפעיל את המסלול האישי.</li><li>פרטי העסק והלוגו שמוזנים בארגז הכלים - לצורך יצירת המסמכים בלבד. המסמכים נוצרים במכשיר שלך, והטפסים שהמתאמנים ממלאים אינם מגיעים אלינו.</li><li>פרטי רכישה - מטופלים אצל ספק הסליקה. איננו שומרים פרטי כרטיס אשראי.</li><li>מידע טכני בסיסי - לאבטחה ולמניעת שימוש לרעה.</li></ul><p>איננו מבקשים מידע רפואי, ואיננו אוספים פרטים על המתאמנים שלך.</p>
 <h2>למה משתמשים במידע</h2><ul><li>להפעלת החשבון והמסלול האישי.</li><li>לשליחת קוד כניסה והודעות שירות.</li><li>לעדכונים שיווקיים - רק בהסכמה, עם אפשרות הסרה בכל הודעה.</li><li>לשיפור השירות - בנתונים מצטברים, ובעוגיות סטטיסטיקה רק באישור.</li></ul>
 <h2>עם מי משתפים</h2><p>רק עם ספקים שמפעילים עבורנו את השירות (אחסון, מיילים, סליקה), ובמידה הנדרשת. איננו מוכרים מידע.</p>
 <h2>כמה זמן שומרים</h2><p>כל עוד החשבון פעיל, ועד 30 יום אחרי סיום תקופת הגישה. מסמכי רכישה נשמרים לפי חובות הדין, למשל לצורכי מס.</p>
 <h2>אבטחה</h2><p>המידע נשמר אצל ספקים מאובטחים, בהצפנה בהעברה ובגישה מוגבלת, בהתאם לחוק הגנת הפרטיות ולתקנות אבטחת המידע.</p>
 <h2>הזכויות שלך</h2><p>אפשר לעיין במידע, לתקן אותו או למחוק אותו. מחיקה מלאה אפשרית גם בעצמך, מתוך "החשבון שלי".</p><h2>יצירת קשר</h2><p>בכתב: ת.ד. 2356, רמת ישי 3009500.</p>`],
-terms:['תקנון ותנאי שימוש',`<h2>השירות</h2><p>"מסלול 90" הוא כלי דיגיטלי למאמני ומאמנות כושר: שאלון, מסלול אישי, שיעורים, שיעורי בית וצ'קליסט, באזור אישי באתר.</p>
+terms:['תקנון ותנאי שימוש',`<h2>השירות</h2><p>"מסלול 90" הוא כלי דיגיטלי למאמני ומאמנות כושר: שאלון, מסלול אישי, שיעורים, שיעורי בית, צ'קליסט וארגז כלים ליצירת מסמכים, באזור אישי באתר.</p><h2>תבניות המסמכים</h2><p>המסמכים בארגז הכלים (הצהרת בריאות, תנאי שירות ועוד) הם תבניות לשימוש עצמאי ואינם ייעוץ משפטי. האחריות לנוסח הסופי ולשמירה מאובטחת של טפסים חתומים היא של המשתמש.</p>
 <h2>מידע כללי</h2><p>התוכן הוא מידע כללי בלבד, ואינו ייעוץ משפטי, חשבונאי, מיסויי או רפואי. איננו מבטיחים תוצאה עסקית מסוימת.</p>
 <h2>מחיר וגישה</h2><p>המחיר מוצג בדף הרכישה וכולל את כל המסים החלים. הגישה ניתנת ל-6 חודשים מיום הרכישה.</p>
 <h2>שימוש אישי</h2><p>הרישיון אישי ואינו ניתן להעברה. אין להעביר את פרטי הכניסה, להעתיק או להפיץ את התוכן. חשבון שנעשה בו שימוש חריג עלול להיחסם.</p>
