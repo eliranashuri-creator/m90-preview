@@ -996,10 +996,10 @@ const TURN_DEMO=`<figure class="tdemo" aria-label="דוגמה: 10 סטים של 
 const PRICE_DEMO=`<div class="pdemo" role="group" aria-label="מחירון לדוגמה">
  <div class="pdh"><span class="pdl" aria-hidden="true">TF</span><div><b>TAL FIT</b><small>אימון אישי בפארק, בבית ובבניין</small></div></div>
  <ul>
-  <li><div><b>סדרה - 20 אימונים</b><small>130 ש"ח לאימון · בתוקף 5 חודשים</small></div><span class="pp">2,600 ש"ח</span></li>
-  <li class="rec"><span class="tag">הכי משתלם</span><div><b>סדרה - 10 אימונים</b><small>135 ש"ח לאימון · בתוקף 3 חודשים</small></div><span class="pp">1,350 ש"ח</span></li>
-  <li><div><b>אימון בודד</b><small>60 דקות, אצלך או בפארק</small></div><span class="pp">150 ש"ח</span></li>
-  <li><div><b>אימון זוגי</b><small>לאדם, כשמתאמנים שניים יחד</small></div><span class="pp">90 ש"ח</span></li>
+  <li><div><b>סדרה - 20 אימונים</b><small>170 ש"ח לאימון · בתוקף 5 חודשים</small></div><span class="pp">3,400 ש"ח</span></li>
+  <li class="rec"><span class="tag">הכי משתלם</span><div><b>סדרה - 10 אימונים</b><small>180 ש"ח לאימון · בתוקף 3 חודשים</small></div><span class="pp">1,800 ש"ח</span></li>
+  <li><div><b>אימון בודד</b><small>60 דקות, אצלך או בפארק</small></div><span class="pp">220 ש"ח</span></li>
+  <li><div><b>אימון זוגי</b><small>לאדם, כשמתאמנים שניים יחד</small></div><span class="pp">120 ש"ח</span></li>
  </ul>
  <p class="pdf">אימון היכרות ראשון: 100 ש"ח (מחיר היכרות, חד פעמי) · ביטול עד 12 שעות לפני האימון ללא חיוב · תשלום בביט, העברה או מזומן, עם קבלה</p>
  <p class="note" style="margin:8px 0 0">המותג והמחירים להמחשה בלבד.</p></div>`;
@@ -1212,7 +1212,7 @@ function tool(){const f={price:toolPrice,health:toolHealth,terms:toolTerms,calc:
 /* --- price list --- */
 const PT={intro:['אימון היכרות','price'],single:['אימון בודד','price'],pack:['סדרת אימונים','pack'],couple:['אימון זוגי','price'],group:['אימון קבוצתי','price'],custom:['שורה חופשית','price']};
 const PTN={intro:'אימון היכרות',single:'אימון בודד',pack:'סדרה',couple:'זוגי (לאדם)',group:'קבוצתי (לאדם)',custom:'אחר'};
-const priceDef=()=>({v:2,title:'מחירון',lay:'classic',rows:[{t:'pack',name:'סדרת 20 אימונים',n:20,price:2600,valid:5,note:''},{t:'pack',name:'סדרת 10 אימונים',n:10,price:1350,valid:3,rec:true,note:''},{t:'single',name:'אימון בודד',price:150,note:'60 דקות, בבית או בפארק'},{t:'couple',name:'אימון זוגי',price:90,note:''},{t:'intro',name:'אימון היכרות',price:100,note:'60 דקות · נכיר ונבנה תוכנית'}],quiet:{on:true,from:'10:00',to:'15:00',price:130},pay:['ביט','העברה בנקאית','מזומן','אשראי בתשלומים'],terms:'ביטול עד 12 שעות לפני האימון ללא חיוב. כל תשלום - עם קבלה.',upd:true});
+const priceDef=()=>({v:2,title:'מחירון',lay:'classic',rows:[{t:'pack',name:'סדרת 20 אימונים',n:20,price:3400,valid:5,note:''},{t:'pack',name:'סדרת 10 אימונים',n:10,price:1800,valid:3,rec:true,note:''},{t:'single',name:'אימון בודד',price:220,note:'60 דקות, בבית או בפארק'},{t:'couple',name:'אימון זוגי',price:120,note:''},{t:'intro',name:'אימון היכרות',price:100,note:'60 דקות · נכיר ונבנה תוכנית'}],quiet:{on:true,from:'10:00',to:'15:00',price:150},pay:['ביט','העברה בנקאית','מזומן','אשראי בתשלומים'],terms:'ביטול עד 12 שעות לפני האימון ללא חיוב. כל תשלום - עם קבלה.',upd:true});
 function rowCalc(r,D){const s=(D.rows.find(x=>x.t==='single')||{}).price||0;
  if(r.t==='pack'){const n=+r.n||0,p=+r.price||0;const per=n?Math.round(p/n):0;const sv=s&&n?s*n-p:0;return {main:fmtN(p),sub:n?`${fmtN(per)} ש"ח לאימון`:'',save:sv>0?`חוסכים ${fmtN(sv)} ש"ח`:'',auto:[n?`${n} אימונים`:'',r.valid?`בתוקף ${r.valid} חודשים`:''].filter(Boolean).join(' · '),per,warn:s&&per>=s?'המחיר לאימון בסדרה לא זול מאימון בודד. כדאי להוריד את מחיר הסדרה.':''}}
  const p=+r.price||0;if(r.t==='couple')return {main:fmtN(p),sub:'לאדם',save:'',auto:p?`${fmtN(p*2)} ש"ח לשניים`:'',warn:s&&p>=s?'מחיר לאדם באימון זוגי בדרך כלל נמוך ממחיר אימון בודד.':''};
@@ -1265,7 +1265,7 @@ function toolPrice(){let D=S.tools.price;if(!D||D.v!==2)D=S.tools.price=priceDef
   $$('[data-del]').forEach(e=>e.onclick=()=>{D.rows.splice(+e.dataset.del,1);save();render();toast('השורה נמחקה')});
   $$('[data-up]').forEach(e=>e.onclick=()=>{const i=+e.dataset.up;[D.rows[i-1],D.rows[i]]=[D.rows[i],D.rows[i-1]];save();render()});
   $$('[data-dn]').forEach(e=>e.onclick=()=>{const i=+e.dataset.dn;[D.rows[i+1],D.rows[i]]=[D.rows[i],D.rows[i+1]];save();render()});
-  $$('[data-add]').forEach(e=>e.onclick=()=>{const t=e.dataset.add;D.rows.push(t==='pack'?{t,name:'סדרת 5 אימונים',n:5,price:700,valid:2,note:''}:{t,name:t==='custom'?'':PT[t][0],price:t==='group'?60:t==='couple'?90:150,note:''});save();render()});
+  $$('[data-add]').forEach(e=>e.onclick=()=>{const t=e.dataset.add;D.rows.push(t==='pack'?{t,name:'סדרת 5 אימונים',n:5,price:950,valid:2,note:''}:{t,name:t==='custom'?'':PT[t][0],price:t==='group'?80:t==='couple'?120:220,note:''});save();render()});
   $('#qOn').onchange=e=>{D.quiet.on=e.target.checked;save();upd()};$$('[data-q]').forEach(e=>e.oninput=()=>{D.quiet[e.dataset.q]=e.dataset.q==='price'?numV(e.value):e.value;save();upd()});
   $('#uOn').onchange=e=>{D.upd=e.target.checked;save();upd()};
   $$('[data-pay]').forEach(b=>b.onclick=()=>{const p=b.dataset.pay;D.pay=D.pay.includes(p)?D.pay.filter(x=>x!==p):[...D.pay,p];b.setAttribute('aria-pressed',D.pay.includes(p));save();upd()});
