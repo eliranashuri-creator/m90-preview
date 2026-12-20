@@ -477,6 +477,15 @@ details.wk .task1{padding:12px 18px}
 .cbar{position:relative;height:14px;border-radius:8px;background:var(--line);overflow:visible}.cbar i{display:block;height:100%;border-radius:8px}.cbar span{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--mute)}
 @media(max-width:900px){.pvw{position:static}}
 .mbar{display:none}@media(max-width:900px){.mbar{display:block;position:fixed;inset-inline:0;bottom:0;z-index:36;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--paper);border-top:1px solid var(--line)}.mbar .pri{width:100%}#main:has(.mbar){padding-bottom:110px}}
+.sc{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:36px;align-items:center;margin-top:22px}
+.scs{display:grid;gap:10px}.scs button{display:flex;gap:14px;align-items:flex-start;text-align:right;background:transparent;border:2px solid transparent;border-radius:16px;padding:16px 18px;color:var(--ink);font:inherit;cursor:pointer;min-height:64px}
+.scs button:hover{background:#ffffff80}.scs button[aria-selected=true]{background:var(--paper);border-color:var(--brand);box-shadow:0 8px 24px #152e2914}
+.scn{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;background:var(--paper);border:2px solid var(--line);color:var(--brand)}.scs button[aria-selected=true] .scn{background:var(--brand);border-color:var(--brand);color:var(--lime)}
+.scs b{display:block;font-size:19px}.scd{display:block;font-size:15.5px;color:var(--mute);font-weight:400;margin-top:4px}
+.phone{background:#101614;border-radius:44px;padding:34px 11px 14px;box-shadow:0 24px 60px #152e2933;max-width:320px;margin:0 auto;position:relative}.phone::before{content:"";position:absolute;top:12px;left:50%;transform:translateX(-50%);width:70px;height:10px;border-radius:6px;background:#2a332f}
+.phone img{display:block;width:100%;height:auto;border-radius:24px;aspect-ratio:1/2;object-fit:cover;object-position:top}
+.sccap{display:none}.scsh{display:none!important}
+@media(max-width:860px){.sc{grid-template-columns:minmax(0,1fr);gap:16px}.scs{grid-auto-flow:column;grid-auto-columns:max-content;overflow-x:auto;padding:4px 2px 8px}.scs button{min-height:48px;padding:8px 14px;align-items:center;border-color:var(--line);background:var(--paper)}.scs button .scd{display:none}.scs .scl{display:none}.scs .scsh{display:block!important}.scs b{font-size:15px;white-space:nowrap}.scn{width:28px;height:28px;font-size:14px}.sccap{display:block;text-align:center;font-size:16px;margin:14px auto 0;max-width:340px}.phone{max-width:270px}}
 </style>
 
 <div id="root" dir="rtl" lang="he">
@@ -631,10 +640,12 @@ function home(){
   <div><span class="ic">${ic('repeat')}</span><span>ותיקים בתחום? יש מתאמנים, אבל היומן אף פעם לא באמת מלא, והמחיר תקוע כבר שנים.</span></div>
  </div></div></section>
 
-<section class="band" style="background:var(--sagebg)"><div class="wrap">
- <h2>ככה זה נראה מבפנים</h2>
- <p class="note" style="font-size:18px">צילומי מסך אמיתיים מהמערכת, בטלפון.</p>
- <div class="shots" tabindex="0" role="region" aria-label="צילומי מסך מהמערכת">${[['app-today','מסך היום: השיעור הבא, משימות השבוע ובדיקת מצב שבועית'],['app-path','המסלול: 5 שלבים, מצב לכל שיעור וחיפוש בכל התוכן'],['app-lesson','שיעור: שקפים קצרים, שמירה בלחיצה והצעד הבא']].map(([f,c])=>`<figure><img src="img/${f}.jpg" alt="${c}" loading="lazy" width="520" height="1040"><figcaption>${c}</figcaption></figure>`).join('')}</div>
+<section class="band" style="background:var(--sagebg)" aria-labelledby="sch"><div class="wrap">
+ <h2 id="sch">ככה זה עובד, יום אחרי יום</h2>
+ <p class="note" style="font-size:18px;max-width:640px">לא קורס שצריך לפנות לו ערב. 4 מסכים פשוטים בטלפון, שמובילים אתכם מהעסק שיש לכם היום ליומן מלא.</p>
+ <div class="sc"><div class="scs" role="tablist" aria-label="איך עובדים עם המסלול">${SC.map((x,i)=>`<button type="button" role="tab" id="sct${i}" aria-controls="scp" aria-selected="${i===0}" tabindex="${i?-1:0}" data-sc="${i}"><span class="scn">${i+1}</span><span><b class="scl">${x[1]}</b><b class="scsh">${x[4]}</b><span class="scd">${x[2]}</span></span></button>`).join('')}</div>
+ <div class="scv" id="scp" role="tabpanel" aria-labelledby="sct0"><div class="phone"><img id="scimg" src="img/${SC[0][0]}.jpg" alt="${SC[0][3]}" width="600" height="1200"></div><p class="sccap" id="sccap">${SC[0][2]}</p></div></div>
+ <p style="margin-top:22px;font-size:18px"><a class="btn pri" href="#login">להתחלת המסלול - 49 ש"ח</a></p>
 </div></section>
 
 <section class="band"><div class="wrap">
@@ -691,6 +702,9 @@ function home(){
  <details><summary>מה אם זה לא יעזור לי?</summary><p>תעבדו עם המסלול 30 יום. אם הוא לא נתן לכם לפחות 3 דברים שאפשר ליישם, אפשר לבקש החזר מלא מהיום ה-30 ועד היום ה-45 מהרכישה. למה רק אחרי 30 יום? כי שינוי בעסק לוקח כמה שבועות של עבודה, ואנחנו רוצים שתיתנו לו הזדמנות אמיתית.</p></details>
  <details><summary>אפשר לבטל?</summary><p>כן, לפי התנאים בתקנון, בנוסף לאחריות.</p></details>
 </div></section></main>${FOOT()}<div class="sticky" id="stk" aria-hidden="true"><span><b>מסלול 90</b> · 49 ש"ח</span><a class="btn lime" href="#login" tabindex="-1">להתחיל</a></div>`;bindFoot();
+ const scb=$$('[data-sc]');const scSel=i=>{scb.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});const im=$('#scimg');im.src='img/'+SC[i][0]+'.jpg';im.alt=SC[i][3];$('#sccap').textContent=SC[i][2];$('#scp').setAttribute('aria-labelledby','sct'+i)};
+ scb.forEach((b,i)=>{b.onclick=()=>scSel(i);b.onkeydown=e=>{const d={ArrowLeft:1,ArrowRight:-1,ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(i+d+scb.length)%scb.length;scSel(n);scb[n].focus()}}});
+ SC.forEach(x=>{const im=new Image();im.src='img/'+x[0]+'.jpg'});
  const hero=$('.hero'),stk=$('#stk');if(hero&&stk&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>{const on=!e.isIntersecting;stk.classList.toggle('on',on);stk.setAttribute('aria-hidden',String(!on));stk.querySelector('a').tabIndex=on?0:-1}).observe(hero)}}
 
 /* login + quiz */
@@ -845,6 +859,7 @@ function finish(t){S.read[t.id]=Date.now();delete S.pos[t.id];touch();save();con
  d.onkeydown=e=>{if(e.key==='Escape'){close();go('today')}};(n?$('#mNext'):$('#mToday')).focus()}
 const FSET=new Set(['couple-training','female-trainer','group-park','hero-trainer-park','home-training','photo-day','photo-ex-1','photo-ex-2','photo-ex-3','photo-ex-4','photo-ex-5','photo-ex-6','senior-strength','studio-small','teens-prep','trainer-planning']); /* שמות קבצים שקיימים גם בסט המאמנות: img/f/ */
 const VERT=new Set(['ex-intro-offer','ex-pricelist-phone']);
+const SC=[['sc-today','פותחים - ויודעים מה עושים היום','מסך היום מראה שיעור אחד הבא, לפי הזמן שבחרתם, והמשימה הכי חשובה השבוע. בלי לחשוב מאיפה להתחיל.','מסך היום: השיעור הבא ומשימות השבוע','מה עושים היום'],['sc-lesson','לומדים 10 דקות, עם דוגמאות מהשטח','שיעורים קצרים בשקפים, עם דוגמאות, משפטים מוכנים ו"הצעד הבא שלך" בסוף כל שקף. שומרים כל פסקה בלחיצה.','שיעור על תמחור: שקפים קצרים עם דוגמאות','שיעור קצר'],['sc-check','מסמנים משימה - ורואים התקדמות','צ\'קליסט של 13 שבועות, שנבנה לפי התשובות שלכם. כל משימה מקושרת לשיעור ולכלי המוכן.','צ\'קליסט 90 יום לפי שבועות','משימות'],['sc-tool','מורידים מחירון עם הלוגו שלכם','ארגז כלים: מחירון שמחשב לבד מחיר לאימון וחיסכון, הצהרת בריאות ותנאי שירות - PDF או תמונה לוואטסאפ, תוך דקות.','בונה המחירון: מחירון מעוצב עם הלוגו','כלים מוכנים']];
 const PRICE_DEMO=`<div class="pdemo" role="group" aria-label="מחירון לדוגמה">
  <div class="pdh"><span class="pdl" aria-hidden="true">TF</span><div><b>TAL FIT</b><small>אימון אישי בפארק, בבית ובבניין</small></div></div>
  <ul>
