@@ -110,6 +110,10 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .lp-tw{display:inline-block;font-size:14px;font-weight:800;background:var(--brand);color:var(--lime);border-radius:20px;padding:3px 12px;margin-bottom:10px}.lp-tline b{display:block;font-size:20px;margin-bottom:6px}.lp-tline p{margin:0}
 .lp-why{margin:18px 0 0;font-size:17px;background:var(--sagebg);border-radius:14px;padding:14px 18px;max-width:900px}
 @media (max-width:760px){.lp-tline{grid-template-columns:minmax(0,1fr)}}
+.lp-vid{background:var(--paper);padding-top:clamp(28px,4vw,56px)}.lp-vid h2{text-align:center}
+.lp-vbox{max-width:960px;margin:18px auto 0;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px #0b3d3333;background:#062820}
+.lp-vbox video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#062820}.lp-vbox video.tall{aspect-ratio:9/16}
+@media (max-width:760px){.lp-vbox{max-width:420px}}
 .lp-ba{background:var(--paper)}.lp-batbl{margin-top:18px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
 .lp-bah,.lp-bar{display:grid;grid-template-columns:1fr 1fr}.lp-bah span{padding:14px 20px;font-weight:800;font-size:18px}.lp-bah span:first-child{background:#ece9e2;color:#5b6560}.lp-bah span:last-child{background:var(--brand);color:var(--lime)}
 .lp-bar span{padding:14px 20px;border-top:1px solid var(--line);font-size:16.5px}.lp-bar span:first-child{color:#5b6560;background:var(--bg)}.lp-bar span:last-child{font-weight:600;background:#f3f8e6}
@@ -748,6 +752,12 @@ function home(){
 
 <section class="lp-stats"><div class="wrap">${[[ALL.length,'שיעורים מעשיים'],[nGuide,'פרקים במדריך המעשי'],[5,'כלים עם הלוגו שלכם'],['עד '+nTasks,"משימות בצ'קליסט, לפי השאלון"],[nCheat,'תשובות מוכנות ל"יקר לי" ודומיו']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></section>
 
+<section class="band lp-vid" aria-labelledby="vidh"><div class="wrap">
+ <h2 id="vidh">מסלול 90 ב-45 שניות</h2>
+ <div class="lp-vbox"><video id="lpv" controls playsinline preload="none" aria-describedby="vidd"></video></div>
+ <p id="vidd" class="note" style="text-align:center;margin-top:10px">הסרטון כולל קריינות וכתוביות בעברית.</p>
+</div></section>
+
 <section class="band"><div class="wrap statement">
  <div><h2>הקורס לימד אתכם לאמן. אף אחד לא לימד אתכם לבנות עסק.</h2><p class="note" style="font-size:18px">ושם, בדיוק בפער הזה, נתקעים רוב המאמנים והמאמנות הטובים. זה לא חוסר כישרון - זה פשוט החלק שלא מלמדים. עד עכשיו.</p></div>
  <div class="plist">
@@ -856,6 +866,7 @@ function home(){
  const scb=$$('[data-sc]');const scSel=i=>{scb.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});const im=$('#scimg');im.src='img/'+SC[i][0]+'.jpg';im.alt=SC[i][3];$('#sccap').textContent=SC[i][2];$('#scp').setAttribute('aria-labelledby','sct'+i)};
  scb.forEach((b,i)=>{b.onclick=()=>scSel(i);b.onkeydown=e=>{const d={ArrowLeft:1,ArrowRight:-1,ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(i+d+scb.length)%scb.length;scSel(n);scb[n].focus()}}});
  SC.forEach(x=>{const im=new Image();im.src='img/'+x[0]+'.jpg'});
+ {const v=$('#lpv');if(v){const tall=matchMedia('(max-width:760px)').matches;v.poster='vid/poster-'+(tall?'9x16':'16x9')+'.jpg';v.src='vid/m90-'+(tall?'9x16':'16x9')+'.mp4';v.classList.toggle('tall',tall)}}
  const hero=$('.lp-hero'),stk=$('#stk');if(hero&&stk&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>{const on=!e.isIntersecting;stk.classList.toggle('on',on);stk.setAttribute('aria-hidden',String(!on));stk.querySelector('a').tabIndex=on?0:-1}).observe(hero)}}
 
 /* login + quiz */
