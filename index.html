@@ -524,7 +524,7 @@ const G=t=>{let s=String(t);const f=S.answers&&S.answers.gender==='f';
  if(!S.answers)return s;
  s=s.replace(/(^|[^\u05d0-\u05ea])(ו?כ?ש?)את\/ה/g,(m,p,q)=>p+q+(f?'את':'אתה'));
  s=s.replace(/([\u05d0-\u05ea]+)\/([\u05d0-\u05ea]{2,})/g,(m,a,b)=>KEEP.includes(m)?m:(f?b:a));
- s=s.replace(/([\u05d0-\u05ea]+)\/([\u05d4\u05ea\u05d9])(?![\u05d0-\u05ea])/g,(m,a,b)=>KEEP.includes(m)?m:(f?a+b:a));return s};
+ s=s.replace(/([\u05d0-\u05ea]+)\/([\u05d4\u05ea\u05d9])(?![\u05d0-\u05ea])/g,(m,a,b)=>KEEP.includes(m)?m:(f?a.replace(/[םןץףך]$/,c=>({'ם':'מ','ן':'נ','ץ':'צ','ף':'פ','ך':'כ'})[c])+b:a));return s};
 const T=t=>esc(G(t));
 const ALL=PARTS.flatMap(p=>p.topics.map(t=>({...t,part:p,...(EXTRA[t.id]||{})})));
 const PIMG={a:'v2/stage-a',b:'v2/stage-b',c:'v2/stage-c',d:'v2/stage-d',e:'v2/stage-e'};
@@ -874,14 +874,14 @@ function finish(t){S.read[t.id]=Date.now();delete S.pos[t.id];touch();save();con
  if(n)$('#mNext').onclick=()=>{close();lesson=n.id;location.hash='l-'+n.id};$('#mToday').onclick=()=>{close();go('today')};
  d.onkeydown=e=>{if(e.key==='Escape'){close();go('today')}};(n?$('#mNext'):$('#mToday')).focus()}
 const FSET=new Set(['couple-training','female-trainer','group-park','hero-trainer-park','home-training','photo-day','photo-ex-1','photo-ex-2','photo-ex-3','photo-ex-4','photo-ex-5','photo-ex-6','senior-strength','studio-small','teens-prep','trainer-planning']); /* שמות קבצים שקיימים גם בסט המאמנות: img/f/ */
-const VERT=new Set(['ex-intro-offer','ex-pricelist-phone']);
+const VERT=new Set(['ex-intro-offer','ex-pricelist-phone','ex-pricelist']);
 const SC=[['sc-today','פותחים - ויודעים מה עושים היום','מסך היום מראה שיעור אחד הבא, לפי הזמן שבחרתם, והמשימה הכי חשובה השבוע. בלי לחשוב מאיפה להתחיל.','מסך היום: השיעור הבא ומשימות השבוע','מה עושים היום'],['sc-lesson','לומדים 10 דקות, עם דוגמאות מהשטח','שיעורים קצרים בשקפים, עם דוגמאות, משפטים מוכנים ו"הצעד הבא שלך" בסוף כל שקף. שומרים כל פסקה בלחיצה.','שיעור על תמחור: שקפים קצרים עם דוגמאות','שיעור קצר'],['sc-check','מסמנים משימה - ורואים התקדמות','צ\'קליסט של 13 שבועות, שנבנה לפי התשובות שלכם. כל משימה מקושרת לשיעור ולכלי המוכן.','צ\'קליסט 90 יום לפי שבועות','משימות'],['sc-tool','מורידים מחירון עם הלוגו שלכם','ארגז כלים: מחירון שמחשב לבד מחיר לאימון וחיסכון, הצהרת בריאות ותנאי שירות - PDF או תמונה לוואטסאפ, תוך דקות.','בונה המחירון: מחירון מעוצב עם הלוגו','כלים מוכנים']];
 const PRICE_DEMO=`<div class="pdemo" role="group" aria-label="מחירון לדוגמה">
  <div class="pdh"><span class="pdl" aria-hidden="true">TF</span><div><b>TAL FIT</b><small>אימון אישי בפארק, בבית ובבניין</small></div></div>
  <ul>
-  <li><div><b>אימון בודד</b><small>60 דקות, אצלך או בפארק</small></div><span class="pp">150 ש"ח</span></li>
-  <li class="rec"><span class="tag">הכי משתלם</span><div><b>סדרה - 10 אימונים</b><small>135 ש"ח לאימון · בתוקף 3 חודשים</small></div><span class="pp">1,350 ש"ח</span></li>
   <li><div><b>סדרה - 20 אימונים</b><small>130 ש"ח לאימון · בתוקף 5 חודשים</small></div><span class="pp">2,600 ש"ח</span></li>
+  <li class="rec"><span class="tag">הכי משתלם</span><div><b>סדרה - 10 אימונים</b><small>135 ש"ח לאימון · בתוקף 3 חודשים</small></div><span class="pp">1,350 ש"ח</span></li>
+  <li><div><b>אימון בודד</b><small>60 דקות, אצלך או בפארק</small></div><span class="pp">150 ש"ח</span></li>
   <li><div><b>אימון זוגי</b><small>לאדם, כשמתאמנים שניים יחד</small></div><span class="pp">90 ש"ח</span></li>
  </ul>
  <p class="pdf">אימון היכרות ראשון: 100 ש"ח (מחיר היכרות, חד פעמי) · ביטול עד 12 שעות לפני האימון ללא חיוב · תשלום בביט, העברה או מזומן, עם קבלה</p>
@@ -889,7 +889,7 @@ const PRICE_DEMO=`<div class="pdemo" role="group" aria-label="מחירון לד�
 const im=n=>(S.answers&&S.answers.gender==='f'&&FSET.has(n)?'img/f/':'img/')+n+'.jpg';
 const KW=[[/מחיר|ש"ח|תשלום|לשלם|יקר/,'tag'],[/גוגל|חיפוש|Google/,'search'],[/ביטוח|הגנ|בטיחות/,'shield'],[/תמונ|צילום|מצלמ/,'camera'],[/וואטסאפ|הודעה|שיחה|שואלים/,'chat'],[/זמן|שעה|שעות|יומן|דקות|נסיעה/,'clock'],[/קבוצ|חברים|שותף|רשת|הורים/,'users'],[/כסף|הכנס|רווח|מחזור|הוצאות|מע"מ|קיזוז/,'wallet'],[/תעודה|מרשם|חוק|תיק|רשות|אישור/,'file'],[/מקום|אזור|פארק|בית|סטודיו|רדיוס/,'pin'],[/ביקורת|כוכב|המלצ/,'star'],[/AI|כלי|פרומפט/,'spark'],[/גוף|כוח|אימון|מדיד|תרגיל/,'bolt'],[/מסר|מיתוג|לוגו|שם/,'badge'],[/פרסום|מודעה|ממומן|רשתות|פוסט|תוכן/,'megaphone'],[/מתאמן|לקוח|קהל|גיל/,'user']];
 const icFor=(t)=>{for(const[r,n]of KW)if(r.test(t))return n;return null};
-const TL4={'t3:1':['health','הצהרת בריאות עם הלוגו שלך - להורדה כ-PDF'],'t3:3':['terms','תנאי שירות בעמוד אחד - בוחרים ומורידים'],'t15:3':['price','בונה מחירון - מעלים לוגו, עורכים ומורידים PDF'],'t15:7':['price','לבנות מחירון כזה בעצמך, תוך 5 דקות'],'t2:1':['calc','מחשבון הכנסה ותקרת עוסק פטור'],'t20:2':['progress','כרטיס התקדמות להדפסה'],'t20:5':['progress','כרטיס התקדמות עם הלוגו שלך']};
+const TL4={'t3:1':['health','הצהרת בריאות עם הלוגו שלך - להורדה כ-PDF'],'t3:3':['terms','תנאי שירות בעמוד אחד - בוחרים ומורידים'],'t15:3':['price','בונה מחירון - מעלים לוגו, עורכים ומורידים PDF'],'t15:7':['price','לבנות מחירון כזה בעצמך, תוך 5 דקות'],'t2:1':['calc','מחשבון הכנסה ותקרת עוסק פטור'],'t20:3':['progress','כרטיס התקדמות להדפסה'],'t20:6':['progress','כרטיס התקדמות עם הלוגו שלך']};
 function slideHTML(t,s,i,n){const lab=`aria-label="שקף ${i+1} מתוך ${n}"`;const ti=ALL.indexOf(t);
  const img=s.pic||(s.gallery?null:i===0?TIMG[t.id]:null);
  const pic=img?`<div class="pic"><img src="${im(img)}" alt="" ${i===0?'fetchpriority="high"':'loading="lazy"'} onerror="this.parentNode.remove()"></div>`:'';
@@ -1073,7 +1073,7 @@ function tools(){
  $('#main').innerHTML=head('ארגז כלים',T('מסמכים וכלים מוכנים, עם הלוגו והפרטים [[שלך|שלך]]. ממלאים פעם אחת, מורידים כמה שרוצים.'))+`<a class="toolc gcard" href="#guide"><span class="lic">${ic('map')}</span><span><b>המדריך המעשי</b><span>${GUIDE.length} פרקים, צעד אחרי צעד: כלי AI, גוגל, אתר, נגישות, רשתות ועוד.</span></span>${ic('arrow')}</a><div class="tgrid2">${TOOLS.map(([k,i,t,d])=>`<a class="toolc" href="#tool-${k}"><span class="lic">${ic(i)}</span><span><b>${t}</b><span>${T(d)}</span></span>${ic('arrow')}</a>`).join('')}</div>
  <p class="note" style="margin-top:16px">${T('המסמכים הם נוסח כללי. את הצהרת הבריאות ותנאי השירות יש לוודא מול חברת הביטוח [[שלך|שלך]] - שהנוסח מקובל ותקף - ולבצע בו את ההתאמות הנדרשות.')}</p>`}
 let guideId='';
-const GLINK={'t9:0':'google','t9:1':'google','t9:2':'site','t9:4':'legal','t9:5':'seo','t10:3':'reels','t10:5':'insta','t8:0':'photo','t8:3':'photo','t7:4':'qr','t23:0':'ai','t24:1':'wa','t2:0':'money'};
+const GLINK={'t9:0':'google','t9:1':'google','t9:2':'site','t9:4':'legal','t9:5':'seo','t10:3':'reels','t10:5':'insta','t8:0':'photo','t8:3':'photo','t7:4':'qr','t23:0':'ai','t23:4':'auto','t23:5':'ai','t24:1':'wa','t24:4':'auto','t2:0':'money'};
 function glinkHTML(id){const c=GUIDE.find(x=>x.id===id);if(!c)return '';return `<a class="toollink glink" href="#guide-${id}">${ic('map')}<span><b>להרחבה צעד אחרי צעד</b>במדריך המעשי: ${esc(c.title)}</span>${ic('arrow')}</a>`}
 function gDone(c){return c.steps.filter((_,j)=>S.gd[c.id+':'+j]).length}
 function guideList(){
@@ -1092,7 +1092,7 @@ function tool(){const f={price:toolPrice,health:toolHealth,terms:toolTerms,calc:
 /* --- price list --- */
 const PT={intro:['אימון היכרות','price'],single:['אימון בודד','price'],pack:['סדרת אימונים','pack'],couple:['אימון זוגי','price'],group:['אימון קבוצתי','price'],custom:['שורה חופשית','price']};
 const PTN={intro:'אימון היכרות',single:'אימון בודד',pack:'סדרה',couple:'זוגי (לאדם)',group:'קבוצתי (לאדם)',custom:'אחר'};
-const priceDef=()=>({v:2,title:'מחירון',lay:'classic',rows:[{t:'intro',name:'אימון היכרות',price:100,note:'60 דקות · נכיר ונבנה תוכנית'},{t:'single',name:'אימון בודד',price:150,note:'60 דקות, בבית או בפארק'},{t:'pack',name:'סדרת 10 אימונים',n:10,price:1350,valid:3,rec:true,note:''},{t:'pack',name:'סדרת 20 אימונים',n:20,price:2600,valid:5,note:''},{t:'couple',name:'אימון זוגי',price:90,note:''}],quiet:{on:true,from:'10:00',to:'15:00',price:130},pay:['ביט','העברה בנקאית','מזומן','אשראי בתשלומים'],terms:'ביטול עד 12 שעות לפני האימון ללא חיוב. כל תשלום - עם קבלה.',upd:true});
+const priceDef=()=>({v:2,title:'מחירון',lay:'classic',rows:[{t:'pack',name:'סדרת 20 אימונים',n:20,price:2600,valid:5,note:''},{t:'pack',name:'סדרת 10 אימונים',n:10,price:1350,valid:3,rec:true,note:''},{t:'single',name:'אימון בודד',price:150,note:'60 דקות, בבית או בפארק'},{t:'couple',name:'אימון זוגי',price:90,note:''},{t:'intro',name:'אימון היכרות',price:100,note:'60 דקות · נכיר ונבנה תוכנית'}],quiet:{on:true,from:'10:00',to:'15:00',price:130},pay:['ביט','העברה בנקאית','מזומן','אשראי בתשלומים'],terms:'ביטול עד 12 שעות לפני האימון ללא חיוב. כל תשלום - עם קבלה.',upd:true});
 function rowCalc(r,D){const s=(D.rows.find(x=>x.t==='single')||{}).price||0;
  if(r.t==='pack'){const n=+r.n||0,p=+r.price||0;const per=n?Math.round(p/n):0;const sv=s&&n?s*n-p:0;return {main:fmtN(p),sub:n?`${fmtN(per)} ש"ח לאימון`:'',save:sv>0?`חוסכים ${fmtN(sv)} ש"ח`:'',auto:[n?`${n} אימונים`:'',r.valid?`בתוקף ${r.valid} חודשים`:''].filter(Boolean).join(' · '),per,warn:s&&per>=s?'המחיר לאימון בסדרה לא זול מאימון בודד. כדאי להוריד את מחיר הסדרה.':''}}
  const p=+r.price||0;if(r.t==='couple')return {main:fmtN(p),sub:'לאדם',save:'',auto:p?`${fmtN(p*2)} ש"ח לשניים`:'',warn:s&&p>=s?'מחיר לאדם באימון זוגי בדרך כלל נמוך ממחיר אימון בודד.':''};
@@ -1109,7 +1109,7 @@ function priceDoc(D){const [a,c]=bcol(),L=D.lay||'classic';const rows=D.rows.fil
 function priceWA(D){const b=S.brand,[a,c]=bcol();const rows=D.rows.filter(r=>r.name||r.price);
  return `<div id="wa" class="wa"><div class="wah" style="background:${a};color:#fff">${b.logo?`<span class="dlw" style="background:#fff;display:block"><img src="${b.logo}" alt="" class="dlogo"></span>`:mono(52)}<div><b>${esc(b.name||'שם העסק')}</b>${b.tag?`<small>${esc(b.tag)}</small>`:''}</div></div><div style="height:6px;background:${c}"></div>
  <div class="wat" style="color:${a}">${esc(D.title)}</div><div class="war">${rows.map(r=>{const k=rowCalc(r,D);const det=[k.auto,k.save].filter(Boolean).join(' · ');return `<div class="${r.rec?'rec':''}" style="${r.rec?`background:${a};color:#fff`:''}">${r.rec?`<span class="ptag" style="background:${c};color:${a}">הכי משתלם</span>`:''}<div><b>${esc(r.name)}</b>${det?`<small>${esc(det)}</small>`:''}</div><span class="pp"><b>${k.main} ש"ח</b>${k.sub?`<small>${k.sub}</small>`:''}</span></div>`}).join('')}</div>
- ${D.quiet&&D.quiet.on&&D.quiet.price?`<p class="waq" style="border-color:${c}">${esc(D.quiet.from)}-${esc(D.quiet.to)}: ${fmtN(D.quiet.price)} ש"ח לאימון</p>`:''}${D.terms?`<p class="waf">${esc(D.terms)}</p>`:''}
+ ${D.quiet&&D.quiet.on&&D.quiet.price?`<p class="waq" style="border-color:${c}">בשעות השקטות (${esc(D.quiet.from)}-${esc(D.quiet.to)}): ${fmtN(D.quiet.price)} ש"ח לאימון בודד</p>`:''}${D.terms?`<p class="waf">${esc(D.terms)}</p>`:''}
  ${b.phone?`<div class="wap" style="background:${c};color:${a}" dir="ltr">${esc(b.phone)}</div>`:''}</div>`}
 function toolPrice(){let D=S.tools.price;if(!D||D.v!==2)D=S.tools.price=priceDef();save();let view=toolPrice.view||'a4';
  const upd=()=>{$('#docw').innerHTML=view==='a4'?priceDoc(D):priceWA(D);fitDoc();D.rows.forEach((r,i)=>{const k=rowCalc(r,D),e=$('#rc'+i);if(e)e.innerHTML=(k.auto||k.sub||k.save?`<span>${[k.auto,r.t==='pack'&&k.sub,k.save].filter(Boolean).join(' · ')}</span>`:'')+(k.warn?`<span class="rw">${ic('warning')}${k.warn}</span>`:'')})};
@@ -1124,7 +1124,7 @@ function toolPrice(){let D=S.tools.price;if(!D||D.v!==2)D=S.tools.price=priceDef
   $('#main').innerHTML=backT()+head('בונה מחירון',T('[[מזין|מזינה]] מחיר לסדרה - והמחיר לאימון והחיסכון מחושבים לבד. רואים את התוצאה מיד.'))+brandBox()+`<div class="tl2"><div class="eds">
   <section class="panel ed"><h3 class="eh">עיצוב וכותרת</h3><label>כותרת<input data-f="title" value="${esc(D.title)}" maxlength="30"></label>
   <p class="note" style="margin:6px 0">עיצוב</p><div class="fbar" role="radiogroup" aria-label="עיצוב המחירון">${[['classic','קלאסי'],['band','פס צבע'],['minimal','מינימליסטי']].map(([k,l])=>`<button type="button" role="radio" data-lay="${k}" aria-checked="${D.lay===k}">${l}</button>`).join('')}</div></section>
-  <section class="panel ed"><h3 class="eh">שורות במחירון</h3><p class="note" style="margin:0 0 10px">${T('בסדרה [[מזינים|מזינים]] כמה אימונים ומחיר כולל - המחיר לאימון והחיסכון לעומת אימון בודד מחושבים אוטומטית. [[סמן|סמני]] שורה אחת כ"הכי משתלם", בדרך כלל סדרת 10 האימונים.')}</p>
+  <section class="panel ed"><h3 class="eh">שורות במחירון</h3><p class="note" style="margin:0 0 10px">${T('בסדרה [[מזינים|מזינים]] כמה אימונים ומחיר כולל - המחיר לאימון והחיסכון לעומת אימון בודד מחושבים אוטומטית. [[סמן|סמני]] שורה אחת כ"הכי משתלם", בדרך כלל סדרת 10 האימונים. הסדר חשוב: את הסדרה הגדולה שמים למעלה - היא העוגן, ולידה הסדרה המומלצת נראית משתלמת. מזיזים שורות עם החצים.')}</p>
   ${D.rows.map(rowEd).join('')}${D.rows.length<8?`<div class="addr"><span class="note">הוספה:</span>${[['pack','+ סדרה'],['single','+ אימון בודד'],['couple','+ זוגי'],['group','+ קבוצתי'],['custom','+ שורה חופשית']].map(([k,l])=>`<button type="button" class="ghost sm" data-add="${k}">${l}</button>`).join('')}</div>`:'<p class="note">אפשר עד 8 שורות - מחירון קצר נקרא טוב יותר.</p>'}</section>
   <section class="panel ed"><h3 class="eh">שעות שקטות</h3><label class="opt"><input type="checkbox" id="qOn" ${D.quiet.on?'checked':''}>להציג מחיר מיוחד לשעות השקטות</label>
   <div class="prg"><label>משעה<input data-q="from" value="${esc(D.quiet.from)}" inputmode="numeric" maxlength="5"></label><label>עד שעה<input data-q="to" value="${esc(D.quiet.to)}" inputmode="numeric" maxlength="5"></label><label>מחיר לאימון<input data-q="price" value="${D.quiet.price||''}" inputmode="numeric" maxlength="5"></label></div></section>
