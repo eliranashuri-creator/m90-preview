@@ -104,6 +104,10 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .lp-badge.b1{inset-inline-end:0;bottom:40px}.lp-badge.b2{inset-inline-start:0;top:46%}
 .lp-stats{background:var(--lime);color:var(--brand);padding:18px max(5vw,16px)}.lp-stats .wrap{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;text-align:center}
 .lp-stats b{display:block;font-size:clamp(26px,3.4vw,38px);font-weight:900;line-height:1.1}.lp-stats span{font-size:14px;font-weight:600}
+.lp-ba{background:var(--paper)}.lp-batbl{margin-top:18px;border-radius:20px;overflow:hidden;border:1px solid var(--line)}
+.lp-bah,.lp-bar{display:grid;grid-template-columns:1fr 1fr}.lp-bah span{padding:14px 20px;font-weight:800;font-size:18px}.lp-bah span:first-child{background:#ece9e2;color:#5b6560}.lp-bah span:last-child{background:var(--brand);color:var(--lime)}
+.lp-bar span{padding:14px 20px;border-top:1px solid var(--line);font-size:16.5px}.lp-bar span:first-child{color:#5b6560;background:var(--bg)}.lp-bar span:last-child{font-weight:600;background:#f3f8e6}
+@media (max-width:760px){.lp-bah span,.lp-bar span{padding:12px 12px;font-size:15px}}
 .lp-math{background:var(--paper)}.lp-mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
 .lp-mgrid>div{border:2px solid var(--line);border-radius:20px;padding:20px;text-align:center;background:var(--bg)}.lp-mgrid span{display:block;font-weight:700;color:var(--mute)}.lp-mgrid b{display:block;font-size:clamp(32px,4.4vw,48px);font-weight:900;color:var(--brand);line-height:1.15;margin:6px 0}.lp-mgrid small{color:var(--mute);font-size:14px}
 .lp-mgrid .hl{background:var(--brand);border-color:var(--brand)}.lp-mgrid .hl span,.lp-mgrid .hl small{color:#dcefe7}.lp-mgrid .hl b{color:var(--lime)}
@@ -739,14 +743,9 @@ function home(){
   <div><span class="ic">${ic('repeat')}</span><span>ותיקים בתחום? יש מתאמנים, אבל היומן אף פעם לא באמת מלא, והמחיר תקוע כבר שנים.</span></div>
  </div></div></section>
 
-<section class="band lp-math"><div class="wrap">
- <h2>החשבון הכי פשוט שתעשו השנה</h2>
- <div class="lp-mgrid">
-  <div><span>המסלול</span><b>${PR.now} ש"ח</b><small>תשלום אחד</small></div>
-  <div class="hl"><span>מתאמן אחד בסדרת 10</span><b>1,350 ש"ח</b><small>למשל 135 ש"ח לאימון</small></div>
-  <div><span>החזר על מתאמן אחד</span><b>פי ${Math.floor(1350/PR.now)}</b><small>ומתאמן טוב נשאר שנים</small></div>
- </div>
- <p class="lp-mnote">ואם רק תפסיקו להוריד מחיר ב"יקר לי" - 10 ש"ח יותר לאימון, ב-10 אימונים בשבוע, הם 400 ש"ח בכל חודש. מהחודש הראשון.</p>
+<section class="band lp-ba"><div class="wrap">
+ <h2>מה משתנה ב-90 יום</h2>
+ <div class="lp-batbl" role="table" aria-label="לפני המסלול ואחריו"><div class="lp-bah" role="row"><span role="columnheader">היום</span><span role="columnheader">אחרי 90 יום</span></div><div class="lp-bar" role="row"><span role="cell">"כמה עולה אימון?" - ואתם מתחילים להתנצל</span><span role="cell">משפט אחד בביטחון, מחיר לאימון, ושותקים</span></div><div class="lp-bar" role="row"><span role="cell">"יקר לי" - ואתם מורידים מחיר</span><span role="cell">שאלה אחת שמבררת מה באמת עוצר, ותשובה מוכנה</span></div><div class="lp-bar" role="row"><span role="cell">מחירון בוורד, או בכלל לא</span><span role="cell">מחירון ממותג עם הלוגו שלכם, ב-PDF ובוואטסאפ</span></div><div class="lp-bar" role="row"><span role="cell">פרופיל גוגל ריק, ואין ביקורות</span><span role="cell">פרופיל מאומת, תמונות, וביקורות שנאספות בשיטה</span></div><div class="lp-bar" role="row"><span role="cell">רילסים שמקבלים לייקים ולא פניות</span><span role="cell">פתיחה חזקה, הזמנה אחת ברורה, ואוטומציה שעונה בשבילכם</span></div><div class="lp-bar" role="row"><span role="cell">פניות שנעלמות בין הצ'אטים</span><span role="cell">מענה מהיר, מעקב מסודר, ואימון היכרות שנקבע כבר בשיחה הראשונה</span></div></div>
 </div></section>
 
 <section class="band" style="background:var(--sagebg)" aria-labelledby="sch"><div class="wrap">
@@ -803,7 +802,7 @@ function home(){
  </div>
  <div class="lp-paycard">
   ${priceTag(true)}
-  <p class="lp-pnote">פחות מאימון אחד. תשלום אחד, בלי מנוי, גישה ל-6 חודשים.</p>
+  <p class="lp-pnote">פחות מאימון אחד - ומתאמן חדש אחד מחזיר את זה פי כמה. תשלום אחד, בלי מנוי, גישה ל-6 חודשים.</p>
   <a class="btn lime lp-cta" href="#login">אני רוצה להתחיל ${ic('arrow')}</a>
   <div class="lp-guar"><span>${ic('shield')}</span><div><b>החזר מלא עד 45 יום</b><p>נכנסים, עובדים, מנסים. לא מתאים לכם - שולחים מייל בתוך 45 יום מהרכישה ומקבלים את כל הכסף בחזרה. בלי לחכות ובלי תנאים.</p></div></div>
   <div class="lp-friend"><b>${ic('share')}יש לכם חבר מאמן?</b><p>מחיר ההשקה תקף גם לו - כל עוד הוא נמשך.</p><a class="btn out" id="lpShare" href="#" target="_blank" rel="noopener">שליחה לחבר בוואטסאפ</a></div>
