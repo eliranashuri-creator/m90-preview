@@ -577,6 +577,13 @@ details.wk .task1{padding:12px 18px}
 .shead{display:flex;gap:20px;align-items:center;margin-bottom:6px}.sht{flex:1;min-width:0}.sill{flex:none;width:clamp(110px,20%,170px);height:auto;aspect-ratio:1;border-radius:22px;background:#F7F6F0;order:2}
 @media(max-width:600px){.shead{flex-direction:column;align-items:stretch;gap:10px}.sill{order:0;width:140px;align-self:center}}
 .lthumb{width:52px;height:52px;border-radius:12px;flex:none;object-fit:cover;background:#F7F6F0}
+.doc table{color:#1d2420}.lgi,.lgi span{color:var(--ink)!important}.chlk{color:light-dark(var(--brand),var(--lime))!important}.lp-ggrid .pill{color:light-dark(var(--brand),var(--lime))!important}
+.mk-d{display:none!important}@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .mk-l{display:none!important}:root:not([data-theme=light]) .mk-d{display:block!important}}:root[data-theme=dark] .mk-l{display:none!important}:root[data-theme=dark] .mk-d{display:block!important}
+.tabs button[aria-current=page]{color:light-dark(var(--brand),var(--lime))!important;border-bottom-color:light-dark(var(--brand),var(--lime))!important}
+.doc,.dlw{color-scheme:light}
+.lp-bar span:first-child{color:light-dark(#5b6560,#b5c1bb)!important}.lp-bar span:last-child{background:light-dark(#f3f8e6,#1d2f29)!important}
+.lp-vbox:focus-within{outline:3px solid var(--coral);outline-offset:4px}
+.lp-tr{max-width:960px;margin:12px auto 0}.lp-tr summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:center}.lp-tr p{margin:6px 0 0}
 </style>
 
 <div id="root" dir="rtl" lang="he">
@@ -726,7 +733,7 @@ function home(){
  const PR=PRICE;const totM=ALL.reduce((a,t)=>a+t.mins,0),totH=Math.round(totM/30)/2;const nTasks=(window.TASKS||[]).length,nCheat=(window.CHEAT||[]).length,nGuide=GUIDE.length;
  const TEASE={a:['3 דברים שמאמנים מבזבזים עליהם כסף כבר בחודש הראשון','הטעות שיכולה לגמור קריירה לפני שהיא התחילה'],b:['איזה קהל משלם יותר - וגם נשאר יותר','למה מתאמן שגר רחוק עולה לכם כסף'],c:['המבנה של רילס שמביא פניות, לא רק לייקים','הדרך החינמית שבה גוגל שולח אליכם מתאמנים'],d:['מה אומרים מיד אחרי שאומרים את המחיר','מה עונים ל"יקר לי" - בלי להוריד שקל'],e:['למה מתאמנים עוזבים, ומה גורם להם להישאר שנים','איך AI עונה בשבילכם - בלי שאף אחד ירגיש בוט']};
  const chaps=PARTS.map((p,k)=>`<div class="chap"><img src="img/${PIMG[p.id]}.webp" alt="" loading="lazy"><div><span class="chn">שלב ${k+1} · ${p.topics.length} שיעורים</span><h3 style="margin:2px 0 0">${esc(p.title)}</h3><p class="note" style="margin:0">${esc(p.sub)}</p><ul>${(TEASE[p.id]||[]).map(x=>`<li>${ic('spark')}${esc(x)}</li>`).join('')}</ul><p class="chlk">${ic('lock')}הכל מחכה בפנים</p></div></div>`).join('');
- const priceTag=(big)=>`<span class="lp-price${big?' big':''}"><s aria-label="מחיר רגיל ${PR.full} ש&quot;ח">${PR.full} ש"ח</s><b>${PR.now} ש"ח</b></span>`;
+ const priceTag=(big)=>`<span class="lp-price${big?' big':''}"><s aria-label="המחיר המלא אחרי ההשקה ${PR.full} ש&quot;ח">${PR.full} ש"ח</s><b>${PR.now} ש"ח</b></span>`;
  const CTA=(t)=>`<a class="btn pri lp-cta" href="#login">${t||'מתחילים עכשיו - '+PR.now+' ש"ח'} ${ic('arrow')}</a>`;
  const TOOLS_LP=[['ex-pricelist','בונה מחירון','מזינים מחיר לסדרה - המחיר לאימון והחיסכון מחושבים לבד. 3 עיצובים, PDF ותמונה לוואטסאפ, עם הלוגו שלכם.'],['ex-health','הצהרת בריאות וטופס פתיחה','פרטים, רקע, שאלון בריאות וחתימה - מסמך מקצועי שמתאמן ממלא לפני האימון הראשון.'],['ex-progress','כרטיס התקדמות','יעדים, מדדי כושר, שקילה והיקפים בהסכמה, וסימון אימונים. מגיעים איתו לאימון - ונראים הכי רציניים שיש.'],['ex-terms','תנאי שירות בעמוד אחד','בוחרים סעיפים, משנים ערכים, ומקבלים מסמך מסודר לחתימה. סוף לוויכוחים על ביטולים.']];
  const STACK=[['route','מסלול אישי','שאלון של 3 דקות קובע מה חשוב לכם עכשיו ועל מה מדלגים. שבועיים של למידה, 90 יום של ליווי ביישום'],['lesson',ALL.length+' שיעורים מעשיים','קצרים, עם דוגמאות מהשטח, "הצעד הבא" בכל שקף, סיכום ושיעורי בית'],['tasks',"צ'קליסט 90 יום",'עד '+nTasks+' משימות לפי שבועות, מותאמות לשאלון - תמיד יודעים מה עושים השבוע'],['templates','5 כלים עם הלוגו שלכם','מחירון, הצהרת בריאות, תנאי שירות, כרטיס התקדמות ומחשבון הכנסה ותקרה'],['map','המדריך המעשי - '+nGuide+' פרקים','גוגל, אתר, נגישות, רשתות, אוטומציות וכלי AI - צעד אחרי צעד'],['chat','"מה עונים" - '+nCheat+' מצבים','"יקר לי", "אחשוב על זה", ביטולים - והתשובה שעובדת, מוכנה להעתקה'],['spark','פרומפטים ותבניות','תיאור לגוגל, חודש של תוכן, הודעות מעקב - מעתיקים ומדביקים'],['calendar','שיבוץ ביומן בלחיצה','כל משימה שלא עושים היום נקבעת ביומן, עם תזכורת'],['bookmark','"חשוב לי לזכור"','שומרים פסקה, שקף או שיעור - ומוצאים הכל במקום אחד']];
@@ -754,8 +761,8 @@ function home(){
 
 <section class="band lp-vid" aria-labelledby="vidh"><div class="wrap">
  <h2 id="vidh">מסלול 90 ב-45 שניות</h2>
- <div class="lp-vbox"><video id="lpv" controls playsinline preload="none" aria-describedby="vidd"></video></div>
- <p id="vidd" class="note" style="text-align:center;margin-top:10px">הסרטון כולל קריינות וכתוביות בעברית.</p>
+ <div class="lp-vbox"><video id="lpv" controls playsinline preload="none" aria-label="סרטון היכרות עם מסלול 90" aria-describedby="vidd"></video></div>
+ <p id="vidd" class="note" style="text-align:center;margin-top:10px">הסרטון כולל קריינות וכתוביות בעברית.</p><details class="lp-tr"><summary>תמליל הסרטון</summary><p>כמה שנים לוקח לבנות עסק אימונים שמתמלא? שנים של ניסוי וטעייה. פרסום ששורף כסף, שיחות שלא נסגרות, ומחיר שרק יורד.</p><p>מסלול 90 מרכז את כל מה שלמדנו מעבודה עם יותר ממאה מאמנים - בכלי אחד. מה עובד ומה לא. מאיפה מגיעים מתאמנים. איך מתמחרים, איך סוגרים, ואיך שומרים אותם שנים.</p><p>כל הידע הזה מפורק לצעדים קטנים. שבועיים של שיעורים קצרים, וליווי עד שרואים תוצאות. ובדרך - גם כלים מוכנים, עם הלוגו שלכם.</p><p>ניסיון של שנים. כאן ועכשיו. ב-49 שקלים בלבד. ואם זה לא בשבילכם - מקבלים את הכסף בחזרה. מסלול 90. במקום שנים של ניסוי וטעייה.</p><p class="note">הגרף בסרטון הוא להמחשה ואינו התחייבות לתוצאה.</p></details>
 </div></section>
 
 <section class="band"><div class="wrap statement">
@@ -840,7 +847,7 @@ function home(){
   ${priceTag(true)}
   <p class="lp-pnote">פחות מאימון אחד - ומתאמן חדש אחד מחזיר את זה פי כמה. תשלום אחד, בלי מנוי, גישה ל-6 חודשים.</p>
   <a class="btn lime lp-cta" href="#login">אני רוצה להתחיל ${ic('arrow')}</a>
-  <div class="lp-guar"><span>${ic('shield')}</span><div><b>החזר מלא עד 45 יום</b><p>נכנסים, עובדים, מנסים. לא מתאים לכם - שולחים מייל בתוך 45 יום מהרכישה ומקבלים את כל הכסף בחזרה. בלי לחכות ובלי תנאים.</p></div></div>
+  <div class="lp-guar"><span>${ic('shield')}</span><div><b>החזר מלא עד 45 יום</b><p>נכנסים, עובדים, מנסים. לא מתאים לכם - מבקשים החזר מתוך "החשבון שלי" בתוך 45 יום מהרכישה ומקבלים את כל הכסף בחזרה. בלי לחכות ובלי תנאים.</p></div></div>
   <div class="lp-friend"><b>${ic('share')}יש לכם חבר מאמן?</b><p>מחיר ההשקה תקף גם לו - כל עוד הוא נמשך.</p><a class="btn out" id="lpShare" href="#" target="_blank" rel="noopener">שליחה לחבר בוואטסאפ</a></div>
  </div>
 </div></section>
@@ -853,7 +860,7 @@ function home(){
  <details><summary>זה מתאים גם למאמנות?</summary><p>בטח. בתחילת השאלון בוחרים איך לפנות אליכם - כמאמן או כמאמנת - וכל הכלי מדבר בהתאם.</p></details>
  <details><summary>אני ממש בתחילת הדרך. זה מוקדם מדי?</summary><p>להפך. הכי קל לבנות נכון מההתחלה - תיק עוסק, ביטוח, מחיר והמתאמנים הראשונים - מאשר לתקן אחר כך.</p></details>
  <details><summary>זה ייעוץ משפטי או חשבונאי?</summary><p>לא. זה מידע כללי שנבדק מול מקורות רשמיים, עם המלצה לפנות לאיש מקצוע בכל נושא כזה.</p></details>
- <details><summary>מה אם זה לא יעזור לי?</summary><p>יש לכם 45 יום מיום הרכישה. לא מתאים - שולחים מייל ומקבלים החזר מלא. עם ההחזר, הגישה לאזור האישי נסגרת.</p></details>
+ <details><summary>מה אם זה לא יעזור לי?</summary><p>יש לכם 45 יום מיום הרכישה. לא מתאים - לוחצים על "לבקש החזר" ב"החשבון שלי" ומקבלים החזר מלא, תוך 14 יום. עם ההחזר, הגישה לאזור האישי נסגרת.</p></details>
  <details><summary>למה ${PR.now} ש"ח ולא ${PR.full}?</summary><p>זה מחיר ההשקה. המחיר הרגיל הוא ${PR.full} ש"ח, ומי שמצטרף עכשיו נהנה מהמחיר המיוחד - וגם חבר שהוא שולח אליו את הקישור.</p></details>
 </div></section>
 
@@ -872,7 +879,7 @@ function home(){
 /* login + quiz */
 function login(){
  $('#view').innerHTML=`<main id="main" tabindex="-1"><section class="authbg band"><div class="card">
- <div style="margin-bottom:14px">${LOGO.replace('color:#fff','')}</div>
+ <div style="margin-bottom:14px">${LOGO.replace('class="logo"','class="logo lgi"').replace('<img src="img/logo/mark-dark.svg"','<img class="mk-l" src="img/logo/mark-light.svg" alt="" width="49" height="31"><img class="mk-d" src="img/logo/mark-dark.svg"')}</div>
  <h1 style="font-size:32px">כניסה לאזור האישי</h1><p>מזינים מייל ומקבלים קוד חד-פעמי. בלי סיסמה לזכור.</p>
  <form id="f1" novalidate><label for="em">מייל</label><input id="em" type="email" autocomplete="email" inputmode="email" dir="ltr" required value="${esc(S.email||'')}"><p id="emErr" class="note" role="alert"></p><label class="opt" style="margin:4px 0 14px;font-size:15px"><input type="checkbox" id="mkt" ${S.mkt?'checked':''}>אשמח לקבל במייל טיפים שיווקיים ועדכונים על בונוסים. אפשר להסיר בכל הודעה.</label><button class="pri" style="width:100%">שלחו לי קוד</button></form>
  <form id="f2" hidden novalidate><label for="cd">הקוד שנשלח למייל</label><input id="cd" class="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required><div class="demo" id="demoCode"></div><p id="cdErr" class="note" role="alert"></p><button class="pri" style="width:100%">כניסה</button></form>
@@ -913,7 +920,7 @@ function tree(){const nx=todayLessons()[0];const cp=lesson&&ALL.find(t=>t.id===l
 function app(v){
  const nav=[['today','היום'],['path','המסלול שלי'],['check',"צ'קליסט 90 יום"],['tools','ארגז כלים'],['saved','חשוב לי לזכור'],['acc','החשבון שלי']];
  const curNav=v==='lesson'?'path':['tool','guide','gch'].includes(v)?'tools':v;const rdn=ALL.filter(t=>S.read[t.id]).length;
- $('#view').innerHTML=`<div class="appbg ${['lesson','tool','gch'].includes(v)?'inlesson':''}"><header class="ahead"><button class="backb" id="backb" type="button" aria-label="חזרה למסלול">${ic('back')}</button><a class="brand" href="#today" aria-label="מסלול 90 - היום"><span><b>מסלול</b><small>פלטפורמת ליווי למאמנים</small></span><img class="bmark" src="img/logo/mark-light.svg" alt="" width="44" height="28"></a>
+ $('#view').innerHTML=`<div class="appbg ${['lesson','tool','gch'].includes(v)?'inlesson':''}"><header class="ahead"><button class="backb" id="backb" type="button" aria-label="חזרה למסלול">${ic('back')}</button><a class="brand" href="#today" aria-label="מסלול 90 - היום"><span><b>מסלול</b><small>פלטפורמת ליווי למאמנים</small></span><img class="bmark mk-l" src="img/logo/mark-light.svg" alt="" width="44" height="28"><img class="bmark mk-d" src="img/logo/mark-dark.svg" alt="" width="44" height="28"></a>
  <nav class="tabs" aria-label="ניווט ראשי">${nav.map(([k,l])=>`<button data-nav="${k}" ${curNav===k?'aria-current="page"':''}>${l}${k==='saved'?` <span class="cnt" id="svc">${Object.keys(S.saved).length||''}</span>`:''}</button>`).join('')}</nav>
  <span class="pillp">${miniRing(Math.round(rdn/ALL.length*100))}${rdn}/${ALL.length} שיעורים</span><a class="ava" href="#acc" aria-label="החשבון שלי">${esc((S.email||"?")[0].toUpperCase())}</a></header>
  <div class="abody"><aside class="tree" id="tree" aria-label="שיעורים">${tree()}</aside><main class="amain" id="main" tabindex="-1"></main></div>
@@ -1098,10 +1105,13 @@ function acc(){const until=new Date(S.since||Date.now());until.setMonth(until.ge
  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ghost" href="#quiz">לעדכן את התשובות בשאלון</a><button class="ghost" id="reTour">להציג שוב את ההדרכה</button><button class="ghost" id="out">יציאה</button></div></div>
  <p class="note" style="max-width:720px">עדכון התשובות משנה את סדר השיעורים והמשימות, בלי למחוק התקדמות, שמורים או הערות.</p>
  ${Object.keys(S.wk).length?`<div class="panel" style="max-width:720px;margin-top:16px"><h3>המספרים שלי</h3><table class="mtab"><thead><tr><th>שבוע</th><th>פניות</th><th>אימוני היכרות</th><th>מתאמנים חדשים</th></tr></thead><tbody>${Object.keys(S.wk).sort((a,b)=>a-b).map(k=>`<tr><td>${k}</td><td>${S.wk[k].l}</td><td>${S.wk[k].i}</td><td>${S.wk[k].n}</td></tr>`).join('')}</tbody></table></div>`:''}
+ <div class="panel" style="max-width:720px;margin-top:16px"><h3>ביטול והחזר כספי</h3><p class="note">בתוך 45 יום מיום הרכישה - החזר מלא, בלי צורך לנמק. ההחזר מבוצע תוך 14 יום לאמצעי התשלום, והגישה לאזור האישי נסגרת.</p><button class="ghost" id="rf">לבקש החזר</button>
+ <div id="rfC" hidden><p>לשלוח בקשת החזר? אישור יגיע למייל שלך.</p><button class="pri" id="rfY">כן, לשלוח</button> <button class="ghost" id="rfN">ביטול</button></div></div>
+ <div class="panel" style="max-width:720px;margin-top:16px"><h3>פנייה אלינו</h3><p class="note">שאלה, תקלה, בקשה בנושא פרטיות או נגישות - כתבו כאן ונחזור אליכם במייל.</p><label for="ctm" class="sr">תוכן הפנייה</label><textarea id="ctm" rows="3" placeholder="מה תרצו לשאול או לבקש?"></textarea><div style="margin-top:10px"><button class="ghost" id="ctS">לשלוח</button></div></div>
  <div class="panel" style="max-width:720px;margin-top:16px"><h3>מחיקת הנתונים שלי</h3><p class="note">מוחק את התשובות, ההתקדמות, השמורים והחשבון. אי אפשר לשחזר.</p><button class="danger" id="del">למחוק את הנתונים</button>
  <div id="delC" hidden><p>הפעולה סופית. למחוק?</p><button class="pri" id="delY">כן, למחוק</button> <button class="ghost" id="delN">ביטול</button></div></div>
  <p class="note" style="margin-top:20px"><a href="#privacy">מדיניות פרטיות</a> · <a href="#terms">תקנון</a> · <a href="#a11y">הצהרת נגישות</a></p>`;
- $('#out').onclick=()=>{delete S.email;save();go('home')};$('#reTour').onclick=()=>{S.tour=0;save();go('today')};$('#del').onclick=()=>{$('#delC').hidden=false;$('#delY').focus()};$('#delN').onclick=()=>{$('#delC').hidden=true};
+ $('#out').onclick=()=>{delete S.email;save();go('home')};$('#reTour').onclick=()=>{S.tour=0;save();go('today')};$('#del').onclick=()=>{$('#delC').hidden=false;$('#delY').focus()};$('#delN').onclick=()=>{$('#delC').hidden=true};$('#rf').onclick=()=>{$('#rfC').hidden=false;$('#rfY').focus()};$('#rfN').onclick=()=>{$('#rfC').hidden=true};$('#rfY').onclick=()=>{$('#rfC').hidden=true;toast('הבקשה נשלחה. אישור יגיע למייל שלך')};$('#ctS').onclick=()=>{const t=$('#ctm');if(!t.value.trim()){t.focus();return}t.value='';toast('הפנייה נשלחה. נחזור אליך במייל')};
  $('#delY').onclick=()=>{const c=S.cookie;S={read:{},checks:{},saved:{},hw:{},days:{},pos:{},wk:{},cookie:c};save();go('home');toast('הנתונים נמחקו')}}
 
 function tipCard(){const d=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);const n=d%TIPS.length,k='tip:'+n;
@@ -1403,23 +1413,31 @@ function toolProgress(){const D=S.tools.progress||(S.tools.progress={});const df
 /* legal */
 const L={
 privacy:['מדיניות פרטיות',`<p>אנחנו מתייחסים לפרטיות שלך ברצינות, ואוספים רק את מה שצריך כדי שהשירות יעבוד.</p>
+<h2>מי אחראי למידע</h2><p>מפעיל השירות "מסלול 90". פרטי המפעיל מופיעים תחת "צוות האתר" בתחתית כל עמוד.</p>
 <h2>איזה מידע נאסף</h2><ul><li>כתובת מייל - לכניסה בקוד חד-פעמי ולתקשורת על החשבון.</li><li>תשובות השאלון, ההתקדמות, הפריטים השמורים וההערות האישיות - כדי להפעיל את המסלול האישי.</li><li>פרטי העסק והלוגו שמוזנים בארגז הכלים - לצורך יצירת המסמכים בלבד. המסמכים נוצרים במכשיר שלך, והטפסים שהמתאמנים ממלאים אינם מגיעים אלינו.</li><li>פרטי רכישה - מטופלים אצל ספק הסליקה. איננו שומרים פרטי כרטיס אשראי.</li><li>מידע טכני בסיסי - לאבטחה ולמניעת שימוש לרעה.</li></ul><p>איננו מבקשים מידע רפואי, ואיננו אוספים פרטים על המתאמנים שלך.</p>
-<h2>למה משתמשים במידע</h2><ul><li>להפעלת החשבון והמסלול האישי.</li><li>לשליחת קוד כניסה והודעות שירות.</li><li>לעדכונים שיווקיים - רק בהסכמה, עם אפשרות הסרה בכל הודעה.</li><li>לשיפור השירות - בנתונים מצטברים, ובעוגיות סטטיסטיקה רק באישור.</li></ul>
-<h2>עם מי משתפים</h2><p>רק עם ספקים שמפעילים עבורנו את השירות (אחסון, מיילים, סליקה), ובמידה הנדרשת. איננו מוכרים מידע.</p>
-<h2>כמה זמן שומרים</h2><p>כל עוד החשבון פעיל, ועד 30 יום אחרי סיום תקופת הגישה. מסמכי רכישה נשמרים לפי חובות הדין, למשל לצורכי מס.</p>
+<h2>האם חובה למסור את המידע</h2><p>אין חובה חוקית למסור לנו מידע. בלי כתובת מייל אי אפשר להיכנס לשירות, ובלי תשובות לשאלון המסלול לא יותאם אישית.</p>
+<h2>למה משתמשים במידע</h2><ul><li>להפעלת החשבון והמסלול האישי.</li><li>לשליחת קוד כניסה, אישור רכישה והודעות שירות.</li><li>לעדכונים שיווקיים - רק בהסכמה מפורשת, עם אפשרות הסרה בכל הודעה.</li><li>לשיפור השירות - בנתונים מצטברים, ובעוגיות סטטיסטיקה רק באישור.</li></ul>
+<h2>עם מי משתפים</h2><p>רק עם ספקים שמפעילים עבורנו את השירות (אחסון, מיילים, סליקה), ובמידה הנדרשת לכך. איננו מוכרים מידע. חלק מהספקים שומרים מידע בשרתים מחוץ לישראל, במדינות עם הגנה מתאימה על מידע או בהתחייבות חוזית לשמור עליו.</p>
+<h2>כמה זמן שומרים</h2><p>כל עוד החשבון פעיל, ועד 30 יום אחרי סיום תקופת הגישה או ביצוע החזר. מסמכי רכישה נשמרים לפי חובות הדין, למשל לצורכי מס.</p>
 <h2>אבטחה</h2><p>המידע נשמר אצל ספקים מאובטחים, בהצפנה בהעברה ובגישה מוגבלת, בהתאם לחוק הגנת הפרטיות ולתקנות אבטחת המידע.</p>
-<h2>הזכויות שלך</h2><p>אפשר לעיין במידע, לתקן אותו או למחוק אותו. מחיקה מלאה אפשרית גם בעצמך, מתוך "החשבון שלי".</p><h2>יצירת קשר</h2><p>בכתב: ת.ד. 2356, רמת ישי 3009500.</p>`],
-terms:['תקנון ותנאי שימוש',`<h2>השירות</h2><p>"מסלול 90" הוא כלי דיגיטלי למאמני ומאמנות כושר: שאלון, מסלול אישי, שיעורים, שיעורי בית, צ'קליסט וארגז כלים ליצירת מסמכים, באזור אישי באתר.</p><h2>תבניות המסמכים</h2><p>המסמכים בארגז הכלים (הצהרת בריאות, תנאי שירות ועוד) הם נוסח כללי לשימוש עצמאי ואינם ייעוץ משפטי. על המשתמש לוודא מול חברת הביטוח שלו שהנוסח מקובל ותקף, ולבצע בו את ההתאמות הנדרשות. האחריות לנוסח הסופי ולשמירה מאובטחת של טפסים חתומים היא של המשתמש.</p>
-<h2>מידע כללי</h2><p>התוכן הוא מידע כללי בלבד, ואינו ייעוץ משפטי, חשבונאי, מיסויי או רפואי. איננו מבטיחים תוצאה עסקית מסוימת.</p>
-<h2>מחיר וגישה</h2><p>המחיר מוצג בדף הרכישה וכולל את כל המסים החלים. הגישה ניתנת ל-6 חודשים מיום הרכישה.</p>
-<h2>שימוש אישי</h2><p>הרישיון אישי ואינו ניתן להעברה. אין להעביר את פרטי הכניסה, להעתיק או להפיץ את התוכן. חשבון שנעשה בו שימוש חריג עלול להיחסם.</p>
-<h2>ביטול עסקה</h2><p>אפשר לבטל בתוך 14 יום מיום הרכישה ולקבל החזר מלא, כל עוד לא הושלם השאלון. לאחר מכן הביטול יהיה לפי הוראות חוק הגנת הצרכן החלות על תוכן דיגיטלי. בקשת ביטול - בכתב, לכתובת למטה.</p>
-<h2>אחריות החזר מלא - 45 יום</h2><p>בנוסף לזכות הביטול לפי החוק: בתוך 45 יום מיום הרכישה אפשר לבקש החזר מלא של התשלום, בפנייה בכתב, בלי צורך לנמק. עם ביצוע ההחזר, הגישה לאזור האישי נסגרת. האחריות ניתנת פעם אחת לכל אדם.</p>
-<h2>קניין רוחני</h2><p>כל התוכן שייך למפעיל האתר ומוגן בזכויות יוצרים.</p>
-<h2>קישורי שותפים</h2><p>חלק מההמלצות על כלים ושירותים עשויות לכלול קישורי שותפים. במקרה כזה זה יצוין ליד הקישור, וההמלצה ניתנת רק כשהכלי באמת מתאים.</p><h2>יצירת קשר</h2><p>בכתב: ת.ד. 2356, רמת ישי 3009500.</p>`],
-a11y:['הצהרת נגישות',`<p>האתר נבנה בהתאם לתקן הישראלי 5568 ברמה AA (על בסיס WCAG 2.0), ולתקנות שוויון זכויות לאנשים עם מוגבלות.</p>
-<h2>מה עשינו</h2><ul><li>ניווט מלא במקלדת, סימון פוקוס ברור ודילוג לתוכן.</li><li>מבנה כותרות תקין ותוויות לכל שדה ולכל כפתור.</li><li>ניגודיות מספקת ומצב כהה.</li><li>הגדלת טקסט עד 200% בלי לאבד תוכן.</li><li>מעבר בין שקפים בחצים ובכפתורים, וכיבוי אנימציות למי שביקש להפחית תנועה.</li><li>טקסט חלופי לתמונות.</li></ul>
-<h2>אם משהו לא נגיש</h2><p>נשמח לדעת ולתקן. פניות בנושא נגישות בכתב: ת.ד. 2356, רמת ישי 3009500.</p><p class="note">עודכן בדצמבר 2026.</p>`],
+<h2>הזכויות שלך</h2><p>אפשר לעיין במידע, לבקש לתקן אותו או למחוק אותו. מחיקה מלאה אפשרית גם בעצמך, מתוך "החשבון שלי". אם לא קיבלת מענה מספק, אפשר לפנות לרשות להגנת הפרטיות.</p><h2>יצירת קשר</h2><p>בקשות, שאלות ותלונות - דרך "החשבון שלי", או בכתב לכתובת שמופיעה תחת "צוות האתר" בתחתית העמוד.</p><p class="note">עודכן בדצמבר 2026.</p>`],
+terms:['תקנון ותנאי שימוש',`<p>השימוש באתר וברכישה כפוף לתנאים האלה. הם כתובים בלשון רבים ופונים לכולם.</p>
+<h2>השירות</h2><p>"מסלול 90" הוא כלי דיגיטלי למאמני ומאמנות כושר: שאלון, מסלול אישי, שיעורים, שיעורי בית, צ'קליסט, מדריך מעשי וארגז כלים ליצירת מסמכים, באזור אישי באתר. השירות מיועד לבני 18 ומעלה. פרטי המפעיל מופיעים תחת "צוות האתר" בתחתית כל עמוד.</p>
+<h2>מחיר ותשלום</h2><p>המחיר מוצג בדף הרכישה וכולל את כל המסים החלים. זה תשלום חד-פעמי, בלי מנוי ובלי חיוב חוזר. מחיר ההשקה, 49 ש"ח, תקף לתקופת ההשקה בלבד. אחריה המחיר המלא יהיה 99 ש"ח. אישור רכישה וחשבונית נשלחים למייל.</p>
+<h2>תקופת הגישה</h2><p>הגישה ניתנת ל-6 חודשים מיום הרכישה. התוכנית בנויה ל-90 יום, והזמן הנוסף נועד למי שמתקדם בקצב שלו.</p>
+<h2>ביטול והחזר כספי</h2><p>בתוך 45 יום מיום הרכישה אפשר לבטל ולקבל החזר מלא של כל התשלום, בלי צורך לנמק ובלי דמי ביטול. ההתחייבות הזאת ניתנת בנוסף לזכויות לפי חוק הגנת הצרכן, ואינה גורעת מהן.</p><p>את הבקשה שולחים דרך "החשבון שלי" או בכתב, לכתובת שתחת "צוות האתר". ההחזר מבוצע לאמצעי התשלום המקורי תוך 14 יום מקבלת הבקשה, ועם ביצועו הגישה לאזור האישי נסגרת. ההחזר ניתן פעם אחת לכל אדם.</p>
+<h2>תבניות המסמכים</h2><p>המסמכים בארגז הכלים (הצהרת בריאות, תנאי שירות ועוד) הם נוסח כללי לשימוש עצמאי ואינם ייעוץ משפטי. יש לוודא מול חברת הביטוח, ובמידת הצורך מול עורך דין, שהנוסח מתאים לעסק, ולבצע בו את ההתאמות הנדרשות. האחריות לנוסח הסופי ולשמירה מאובטחת של טפסים חתומים היא של המשתמש.</p>
+<h2>מידע כללי</h2><p>התוכן הוא מידע כללי, ואינו ייעוץ משפטי, חשבונאי, מיסויי או רפואי. איננו מבטיחים תוצאה עסקית מסוימת - התוצאות תלויות בעבודה, בשוק ובנסיבות של כל אחד. מספרים, דוגמאות וגרפים באתר ובסרטון הם להמחשה.</p>
+<h2>שימוש אישי</h2><p>הרישיון אישי ואינו ניתן להעברה. אין להעביר את פרטי הכניסה, להעתיק או להפיץ את התוכן. חשבון שנעשה בו שימוש חריג עלול להיחסם, אחרי פנייה והסבר.</p>
+<h2>קניין רוחני</h2><p>התוכן שייך למפעיל האתר ומוגן בזכויות יוצרים. המסמכים שנוצרים בארגז הכלים, עם פרטי העסק שלכם, מיועדים לשימוש חופשי בעסק שלכם.</p>
+<h2>קישורי שותפים</h2><p>חלק מההמלצות על כלים ושירותים עשויות לכלול קישורי שותפים. במקרה כזה זה יצוין ליד הקישור, וההמלצה ניתנת רק כשהכלי באמת מתאים.</p>
+<h2>זמינות ושינויים</h2><p>אנחנו עושים מאמץ שהשירות יפעל ברציפות, אבל ייתכנו תקלות והפסקות לתחזוקה. מותר לנו לעדכן ולשפר את התוכן. שינוי בתנאים יפורסם כאן, ולא יחול לרעה על רכישה שכבר בוצעה.</p>
+<h2>הדין החל</h2><p>על התנאים חל הדין הישראלי, והסמכות נתונה לבתי המשפט המוסמכים בישראל.</p><h2>יצירת קשר</h2><p>בקשות, שאלות ותלונות - דרך "החשבון שלי", או בכתב לכתובת שמופיעה תחת "צוות האתר" בתחתית העמוד.</p><p class="note">עודכן בדצמבר 2026.</p>`],
+a11y:['הצהרת נגישות',`<p>אנחנו רוצים שכל מאמן ומאמנת יוכלו להשתמש במסלול 90 בנוחות. האתר נבנה בהתאם לתקן הישראלי 5568 ברמה AA (על בסיס WCAG 2.0), ולתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013.</p>
+<h2>מה עשינו</h2><ul><li>ניווט מלא במקלדת, סימון פוקוס ברור ודילוג לתוכן.</li><li>מבנה כותרות תקין ותוויות לכל שדה ולכל כפתור.</li><li>ניגודיות מספקת, גם במצב כהה.</li><li>הגדלת טקסט עד 200% ותצוגה תקינה במסכים צרים, בלי גלילה לרוחב.</li><li>מעבר בין שקפים בחצים ובכפתורים, וכיבוי אנימציות למי שביקש להפחית תנועה.</li><li>טקסט חלופי לתמונות.</li><li>סרטון עם קריינות, כתוביות ותמליל מלא בטקסט.</li></ul>
+<h2>איך בדקנו</h2><p>בדיקה אוטומטית בכלי axe בכל העמודים, במצב בהיר ובמצב כהה, ובדיקה ידנית של ניווט במקלדת, הגדלה ומסכים צרים.</p>
+<h2>מגבלות ידועות</h2><ul><li>קובצי ה-PDF שנוצרים בארגז הכלים נשמרים כתמונה, ולכן קורא מסך לא יקרא אותם. כל התוכן שלהם מוצג כטקסט על המסך לפני ההורדה.</li><li>הכתוביות בסרטון צרובות בתמונה ואי אפשר לכבות אותן. התמליל המלא מופיע מתחת לסרטון.</li><li>קישורים לאתרים חיצוניים אינם בשליטתנו.</li></ul>
+<h2>אם משהו לא נגיש</h2><p>נשמח לדעת ולתקן. פניות בנושא נגישות - דרך "החשבון שלי", או בכתב לכתובת שתחת "צוות האתר" בתחתית העמוד. אנחנו משתדלים להשיב תוך 7 ימי עסקים.</p><p class="note">עודכן בדצמבר 2026.</p>`],
 cookies:['מדיניות עוגיות',`<p>עוגיות הן קבצים קטנים שנשמרים בדפדפן.</p><h2>חיוניות</h2><p>שומרות את הכניסה לאזור האישי ואת ההעדפות. פעילות תמיד.</p><h2>סטטיסטיקה</h2><p>עוזרות להבין מה עוזר יותר, בנתונים מצטברים. רק באישור.</p><h2>שיווק</h2><p>אם נוסיף בעתיד כלי פרסום, הם יופעלו רק באישור נפרד.</p><p>אפשר לשנות את הבחירה בכל רגע דרך "הגדרות עוגיות" בתחתית העמוד.</p>`]};
 function legal(k){const[t,b]=L[k];$('#view').innerHTML=`<header class="band" style="background:var(--brand);padding-block:16px">${LOGO}</header><main id="main" tabindex="-1" class="band"><div class="legal"><div class="draft">טיוטה - לבדיקת עורך דין לפני השקה.</div><h1 style="font-size:40px">${t}</h1>${b}</div></main>${FOOT()}`;bindFoot()}
 
