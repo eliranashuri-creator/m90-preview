@@ -16,7 +16,7 @@
 <meta name="twitter:image" content="https://eliranashuri-creator.github.io/m90-preview/img/og.jpg">
 <meta name="claude:search" content="אב-טיפוס של כלי דיגיטלי בעברית למאמני ומאמנות כושר אישיים: דף נחיתה, כניסה בקוד למייל, שאלון ותוכנית שיווק אישית ל-90 יום. מסך 'היום' עם מנת למידה יומית ומשימה, מפת שיעורים עם אייקונים, שיעורים כשקפים עם סיכום ושיעורי בית, רשימת 'חשוב לי לזכור' וצ'קליסט שבועי. דומה לאפליקציית למידה בסגנון מסלול.">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="img/logo/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="img/logo/icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
@@ -46,7 +46,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 /* marketing */
 .mhead{position:absolute;inset-inline:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:16px max(5vw,16px)}
 .logo{display:flex;gap:10px;align-items:center;font-weight:900;font-size:22px;text-decoration:none;color:#fff;letter-spacing:-.02em}
-.logo b{background:var(--lime);color:var(--brand);border-radius:8px;padding:0 7px}
+.logo b{background:var(--lime);color:var(--brand);border-radius:8px;padding:0 7px}.logo img{height:30px;width:auto;display:block}
 .hero{position:relative;min-height:min(92vh,760px);display:flex;align-items:flex-end;color:#fff;background:#0b3d33 url(img/v2/hero.webp) 30% center/cover}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,#062820f0 0%,#062820c0 45%,#06282020 80%),linear-gradient(0deg,#062820 0%,transparent 40%)}
 .hero .wrap{position:relative;z-index:2;width:100%}
@@ -278,9 +278,9 @@ pre{background:var(--bg);border-radius:14px;padding:16px;white-space:pre-wrap;fo
 .appbg{background:light-dark(#f3f4f1,#08201b);min-height:100vh}
 .ahead{position:sticky;top:0;z-index:30;background:var(--paper);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;padding:0 max(3vw,16px);min-height:68px}
 .brand{display:flex;gap:10px;align-items:center;text-decoration:none;color:var(--ink);flex:none}
-.brand .mark{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--brand);display:grid;place-items:center;color:var(--brand)}
+.brand .bmark{height:28px;width:auto;display:block}.brand .mark{width:40px;height:40px;border-radius:50%;border:2.5px solid var(--brand);display:grid;place-items:center;color:var(--brand)}
 .brand .mark svg{width:22px;height:22px;stroke-width:3}
-.brand b{display:block;font-size:18px;line-height:1.1}.brand small{color:var(--mute);font-size:12px}
+.brand b{display:block;font-size:20px;line-height:1.05;font-weight:900}.brand small{color:var(--mute);font-size:12px}
 .tabs{display:flex;gap:4px;flex:1;justify-content:center;overflow-x:auto;align-self:stretch}
 .tabs button{background:none;box-shadow:none;border-radius:0;color:var(--mute);font-weight:500;padding:0 14px;min-height:68px;border-bottom:3px solid transparent;flex:none}
 .tabs button[aria-current=page]{color:var(--brand);font-weight:700;border-bottom-color:var(--brand)}
@@ -719,7 +719,7 @@ const FOOT=()=>`<footer class="band"><div class="wrap"><nav aria-label="מסמכ
 <p class="note" style="margin:0;width:100%">המידע באתר הוא מידע כללי בלבד, ואינו ייעוץ משפטי, חשבונאי, מיסויי או רפואי.</p></div></footer>`;
 function bindFoot(){const t=$('#teamBtn');if(t)t.onclick=()=>{const i=$('#teamInfo');i.hidden=!i.hidden;t.setAttribute('aria-expanded',!i.hidden)};const c=$('#cookieBtn');if(c)c.onclick=()=>{$('#cookie').hidden=false;$('#ckEss').focus()}}
 const PRICE={now:49,full:99};
-const LOGO=`<a class="logo" href="#home" aria-label="מסלול 90 - דף הבית">מסלול <b>90</b></a>`;
+const LOGO=`<a class="logo" href="#home" aria-label="מסלול 90 - דף הבית"><span>מסלול</span><img src="img/logo/mark-dark.svg" alt="" width="49" height="31"></a>`;
 
 /* landing */
 function home(){
@@ -913,7 +913,7 @@ function tree(){const nx=todayLessons()[0];const cp=lesson&&ALL.find(t=>t.id===l
 function app(v){
  const nav=[['today','היום'],['path','המסלול שלי'],['check',"צ'קליסט 90 יום"],['tools','ארגז כלים'],['saved','חשוב לי לזכור'],['acc','החשבון שלי']];
  const curNav=v==='lesson'?'path':['tool','guide','gch'].includes(v)?'tools':v;const rdn=ALL.filter(t=>S.read[t.id]).length;
- $('#view').innerHTML=`<div class="appbg ${['lesson','tool','gch'].includes(v)?'inlesson':''}"><header class="ahead"><button class="backb" id="backb" type="button" aria-label="חזרה למסלול">${ic('back')}</button><a class="brand" href="#today"><span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12.5l4 4L19 7" fill="none" stroke="#2f5b4e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><b>מסלול 90</b><small>פלטפורמת ליווי למאמנים</small></span></a>
+ $('#view').innerHTML=`<div class="appbg ${['lesson','tool','gch'].includes(v)?'inlesson':''}"><header class="ahead"><button class="backb" id="backb" type="button" aria-label="חזרה למסלול">${ic('back')}</button><a class="brand" href="#today" aria-label="מסלול 90 - היום"><span><b>מסלול</b><small>פלטפורמת ליווי למאמנים</small></span><img class="bmark" src="img/logo/mark-light.svg" alt="" width="44" height="28"></a>
  <nav class="tabs" aria-label="ניווט ראשי">${nav.map(([k,l])=>`<button data-nav="${k}" ${curNav===k?'aria-current="page"':''}>${l}${k==='saved'?` <span class="cnt" id="svc">${Object.keys(S.saved).length||''}</span>`:''}</button>`).join('')}</nav>
  <span class="pillp">${miniRing(Math.round(rdn/ALL.length*100))}${rdn}/${ALL.length} שיעורים</span><a class="ava" href="#acc" aria-label="החשבון שלי">${esc((S.email||"?")[0].toUpperCase())}</a></header>
  <div class="abody"><aside class="tree" id="tree" aria-label="שיעורים">${tree()}</aside><main class="amain" id="main" tabindex="-1"></main></div>
