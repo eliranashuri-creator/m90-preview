@@ -635,6 +635,8 @@ details.wk .task1{padding:12px 18px}
 }
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.lp-ba .lp-bar,.lp-tline li,.lp-stack li,.lp-obj>div,.lp-paycard{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}@keyframes rise{from{transform:translateY(34px)}}}}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
+.rfp{max-width:720px;margin-top:16px}.rfp h4{font-size:19px;margin:16px 0 8px;outline:0}.rfw{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}.rfw li{display:flex;gap:8px;align-items:center;background:var(--sagebg);border-radius:12px;padding:10px 12px}.rfw svg{color:var(--brand2);width:20px;height:20px}
+.rfq{font-weight:700;margin:18px 0 8px}.rfo{display:flex;flex-wrap:wrap;gap:8px}.rfo button{min-height:44px;padding:8px 14px;font-weight:500;background:var(--paper);color:var(--ink);border:1.5px solid var(--line);border-radius:22px;box-shadow:none}.rfo button[aria-pressed=true]{background:var(--sagebg);border-color:var(--brand2);font-weight:700}.rfa{background:var(--sagebg);border-radius:14px;padding:14px 16px;margin-top:12px}.rfa p{margin:0 0 10px}.rfb{border-top:1px solid var(--line);margin-top:18px;padding-top:16px}
 </style>
 
 <div id="root" dir="rtl" lang="he">
@@ -1209,18 +1211,38 @@ function check(){const tasks=myTasks(),w=curWeek(),weeks=[...new Set(tasks.map(t
  return `<details class="wk" ${n===w?'open':''}><summary>${ic('chev','i chev')}שבוע ${n}${n===w?' · השבוע':n<w&&op.length?' · נשארו משימות':''}<small>${wd} מתוך ${ws.length}</small></summary>${op.map(row).join('')}${dn.length?`<p class="note" style="padding:4px 18px 0;margin:0">בוצעו</p>${dn.map(row).join('')}`:''}</details>`}).join('')+shareBox();
  $$('[data-k]').forEach(c=>c.onchange=()=>{if(c.checked){S.checks[c.dataset.k]=Date.now();linkTask(c.dataset.k,1);touch();toast(G('יופי! עוד צעד קדימה.'))}else{delete S.checks[c.dataset.k];linkTask(c.dataset.k,0)}save();const o=$$('details.wk').map(d=>d.open);check();$$('details.wk').forEach((d,i)=>d.open=o[i])});bindShare()}
 
+/* החזר: מראים ערך ופותרים את מה שתקוע. כפתור ההחזר גלוי בכל שלב, בלי תנאים */
+const RF=[
+ ['אין לי זמן','קריאה מהירה: כל שיעור בכותרות, ופותחים רק מה שמעניין. דקה-שתיים לשיעור.','לנסות קריאה מהירה',()=>{S.brief='1';const n=todayLessons()[0]||ALL[0];return 'l-'+n.id}],
+ ['עוד לא רואים תוצאות','יומן מתמלא בדרך כלל אחרי כמה שבועות של עבודה, לא אחרי קריאה. המקום המהיר להתחיל בו: מה עונים כשמישהו שואל כמה זה עולה.','לתרגל שיחה, 2 דקות',()=>'sim-price'],
+ ['זה בסיסי מדי בשבילי','אז מדלגים קדימה: תמחור, שעות זהב, מתאמנים במחיר של פעם וקבוצות.','לשיעור התמחור',()=>'l-t15'],
+ ['הסתבכתי עם הצד הטכני','במדריך המעשי כל דבר מפורק לצעדים, ויש בקשה מוכנה שהופכת כלי AI למדריך אישי, מסך אחרי מסך.','למדריך המעשי',()=>'guide'],
+ ['לא ברור לי מאיפה להתחיל','משימה אחת, הכי חשובה עכשיו, מחכה במסך "היום". רק אותה.','למשימה שלי',()=>'today']];
+const rfLeft=()=>Math.max(0,45-Math.floor((Date.now()-(S.since||Date.now()))/864e5));
+function refundHTML(){const l=rfLeft();return `<section class="panel rfp" aria-labelledby="rfh"><h3 id="rfh">${ic('shield')}הרכישה שלך מוגנת</h3><p style="margin:0 0 12px">${l?`${l===1?'נשאר לך עוד יום אחד':'יש לך עוד '+l+' ימים'} לנסות בלי סיכון. לא מתאים? מקבלים את כל הכסף בחזרה, בלי לנמק.`:'תקופת ההחזר של 45 יום הסתיימה. לכל שאלה אפשר לכתוב לנו כאן למטה.'}</p>${l?`<button class="ghost" id="rf" aria-expanded="false" aria-controls="rfC">לבקש החזר</button>`:''}<div id="rfC" hidden></div></section>`}
+function bindRefund(){const b=$('#rf');if(!b)return;const box=$('#rfC');
+ const last=()=>{box.innerHTML=`<h4 tabindex="-1">לשלוח את הבקשה?</h4><p>כל הכסף חוזר לאמצעי התשלום תוך 14 יום, והגישה לאזור האישי נסגרת. מסמכים שכבר הורדת נשארים שלך.</p><div class="simb"><button class="pri" id="rfY">כן, לשלוח בקשת החזר</button><button class="ghost" id="rfN">חזרה</button></div>`;box.querySelector('h4').focus();
+  $('#rfN').onclick=close;$('#rfY').onclick=()=>{close();toast('גרסת הדגמה: הבקשה לא נשלחה')}};
+ const close=()=>{box.hidden=true;b.hidden=false;b.setAttribute('aria-expanded','false');b.focus()};
+ b.onclick=()=>{b.hidden=true;b.setAttribute('aria-expanded','true');box.hidden=false;const l=rfLeft();
+  const rd=ALL.filter(t=>S.read[t.id]).length,dn=myTasks().filter(t=>S.checks[t.id]).length,sv=Object.keys(S.saved).length,sm=Object.keys(S.sim||{}).length;
+  const W=[[rd,'שיעור אחד הושלם','שיעורים הושלמו'],[dn,'משימה אחת בוצעה בעסק','משימות בוצעו בעסק'],[sm,'שיחה אחת תורגלה','שיחות תורגלו'],[sv,'דבר אחד שמור לך','דברים שמורים לך']].filter(x=>x[0]);
+  box.innerHTML=`${W.length?`<h4 tabindex="-1">מה כבר יש לך כאן</h4><ul class="rfw">${W.map(([n,o,m])=>`<li>${ic('check')}${n===1?o:`<b>${n}</b> ${m}`}</li>`).join('')}</ul>`:`<h4 tabindex="-1">עוד לא התחלת, וזה בסדר</h4><p>${T('השיעור הראשון לוקח כ-'+(todayLessons()[0]||ALL[0]).mins+' דקות.')} ${l>1?`ההחזר נשאר פתוח עוד ${l} ימים, כך שאפשר לנסות ולהחליט אחר כך.`:'אפשר לנסות ולהחליט עוד היום.'}</p>`}
+  <p class="rfq" id="rfq">מה חסר לך? אולי יש לזה פתרון מהיר <span class="note">(לא חובה)</span></p><div class="rfo" role="group" aria-labelledby="rfq">${RF.map((x,i)=>`<button type="button" data-rf="${i}" aria-pressed="false">${x[0]}</button>`).join('')}</div><div id="rfA" aria-live="polite"></div>
+  <div class="simb rfb"><button class="ghost" id="rfGo">להמשיך לבקשת החזר</button><button class="ghost" id="rfS">${T('[[נשאר|נשארת]] בינתיים')}</button></div>`;
+  box.querySelector('h4').focus();$('#rfGo').onclick=last;$('#rfS').onclick=close;
+  $$('[data-rf]').forEach(q=>q.onclick=()=>{const x=RF[+q.dataset.rf];$$('[data-rf]').forEach(z=>z.setAttribute('aria-pressed',z===q));$('#rfA').innerHTML=`<div class="rfa"><p>${esc(x[1])}</p><button type="button" class="btn pri" id="rfT">${x[2]} ${ic('arrow')}</button></div>`;$('#rfT').onclick=()=>{const h=x[3]();save();go(h)}})}}
 function acc(){const until=new Date(S.since||Date.now());until.setMonth(until.getMonth()+6);
  $('#main').innerHTML=head('החשבון שלי','')+`<div class="panel" style="max-width:720px"><p><b>מייל:</b> <span dir="ltr">${esc(S.email)}</span></p><p><b>גישה עד:</b> ${fmt(until)}</p>
  <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn ghost" href="#quiz">לעדכן את התשובות בשאלון</a><button class="ghost" id="reTour">להציג שוב את ההדרכה</button><button class="ghost" id="out">יציאה</button></div></div>
  <p class="note" style="max-width:720px">עדכון התשובות משנה את סדר השיעורים והמשימות, בלי למחוק התקדמות, שמורים או הערות.</p>
  ${Object.keys(S.wk).length?`<div class="panel" style="max-width:720px;margin-top:16px"><h3>המספרים שלי</h3><table class="mtab"><thead><tr><th>שבוע</th><th>פניות</th><th>אימוני היכרות</th><th>מתאמנים חדשים</th></tr></thead><tbody>${Object.keys(S.wk).sort((a,b)=>a-b).map(k=>`<tr><td>${k}</td><td>${S.wk[k].l}</td><td>${S.wk[k].i}</td><td>${S.wk[k].n}</td></tr>`).join('')}</tbody></table></div>`:''}
- <div class="panel" style="max-width:720px;margin-top:16px"><h3>ביטול והחזר כספי</h3><p class="note">בתוך 45 יום מיום הרכישה - החזר מלא, בלי צורך לנמק. ההחזר מבוצע תוך 14 יום לאמצעי התשלום, והגישה לאזור האישי נסגרת.</p><button class="ghost" id="rf">לבקש החזר</button>
- <div id="rfC" hidden><p>לשלוח בקשת החזר? אישור יגיע למייל שלך.</p><button class="pri" id="rfY">כן, לשלוח</button> <button class="ghost" id="rfN">ביטול</button></div></div>
+ ${refundHTML()}
  <div class="panel" style="max-width:720px;margin-top:16px"><h3>פנייה אלינו</h3><p class="note">שאלה, תקלה, בקשה בנושא פרטיות או נגישות - כתבו כאן ונחזור אליכם במייל.</p><label for="ctm" class="sr">תוכן הפנייה</label><textarea id="ctm" rows="3" placeholder="מה תרצו לשאול או לבקש?"></textarea><div style="margin-top:10px"><button class="ghost" id="ctS">לשלוח</button></div></div>
  <div class="panel" style="max-width:720px;margin-top:16px"><h3>מחיקת הנתונים שלי</h3><p class="note">מוחק את התשובות, ההתקדמות, השמורים והחשבון. אי אפשר לשחזר.</p><button class="danger" id="del">למחוק את הנתונים</button>
  <div id="delC" hidden><p>הפעולה סופית. למחוק?</p><button class="pri" id="delY">כן, למחוק</button> <button class="ghost" id="delN">ביטול</button></div></div>
  <p class="note" style="margin-top:20px"><a href="#privacy">מדיניות פרטיות</a> · <a href="#terms">תקנון</a> · <a href="#a11y">הצהרת נגישות</a></p>`;
- $('#out').onclick=()=>{delete S.email;save();go('home')};$('#reTour').onclick=()=>{S.tour=0;save();go('today')};$('#del').onclick=()=>{$('#delC').hidden=false;$('#delY').focus()};$('#delN').onclick=()=>{$('#delC').hidden=true};$('#rf').onclick=()=>{$('#rfC').hidden=false;$('#rfY').focus()};$('#rfN').onclick=()=>{$('#rfC').hidden=true};$('#rfY').onclick=()=>{$('#rfC').hidden=true;toast('גרסת הדגמה: הבקשה לא נשלחה')};$('#ctS').onclick=()=>{const t=$('#ctm');if(!t.value.trim()){t.focus();return}toast('גרסת הדגמה: הפנייה לא נשלחה')};
+ $('#out').onclick=()=>{delete S.email;save();go('home')};$('#reTour').onclick=()=>{S.tour=0;save();go('today')};$('#del').onclick=()=>{$('#delC').hidden=false;$('#delY').focus()};$('#delN').onclick=()=>{$('#delC').hidden=true};bindRefund();$('#ctS').onclick=()=>{const t=$('#ctm');if(!t.value.trim()){t.focus();return}toast('גרסת הדגמה: הפנייה לא נשלחה')};
  $('#delY').onclick=()=>{const c=S.cookie;S={read:{},checks:{},saved:{},hw:{},days:{},pos:{},wk:{},cookie:c};save();go('home');toast('הנתונים נמחקו')}}
 
 function tipCard(){const d=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);const n=d%TIPS.length,k='tip:'+n;
