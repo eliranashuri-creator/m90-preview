@@ -584,6 +584,57 @@ details.wk .task1{padding:12px 18px}
 .lp-bar span:first-child{color:light-dark(#5b6560,#b5c1bb)!important}.lp-bar span:last-child{background:light-dark(#f3f8e6,#1d2f29)!important}
 .lp-vbox:focus-within{outline:3px solid var(--coral);outline-offset:4px}
 .lp-tr{max-width:960px;margin:12px auto 0}.lp-tr summary{cursor:pointer;font-weight:700;min-height:44px;display:flex;align-items:center;justify-content:center}.lp-tr p{margin:6px 0 0}
+
+/* ===== v59 ===== */
+.lp-pl{align-self:center;background:var(--lime);color:#152E29;font-size:13px;font-weight:800;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.lp-price b,.lp-price s{white-space:nowrap}.lp-paycard .lp-price{flex-wrap:wrap;justify-content:center}
+@media(min-width:641px){.scard .pic{aspect-ratio:auto!important;height:190px}}
+.lp-sim{background:var(--sagebg)}.lp-sgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(20px,4vw,56px);align-items:center}.lp-sim h2{font-size:clamp(28px,4.2vw,46px)}.lp-sp{font-size:18px}
+.sim{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.simt{display:flex;gap:12px;align-items:center;background:var(--brand);color:#fff;padding:12px 16px}.simt b{display:block;line-height:1.2}.simt small{color:#cfdcd5;font-size:13px}
+.simav{width:42px;height:42px;border-radius:50%;background:var(--lime);color:#152E29;display:grid;place-items:center;font-weight:800;font-size:19px;flex:none}
+.simm{margin-inline-start:auto;width:84px;flex:none}.simm i{display:block;height:8px;border-radius:8px;background:#ffffff2e;overflow:hidden;margin-top:3px}.simm s{display:block;height:100%;background:#f1c84b;border-radius:8px;transition:width .5s,background .3s}.simm s.lo{background:#ff8a70}.simm s.hi{background:var(--lime)}
+.simc{padding:16px;display:flex;flex-direction:column;gap:10px;height:min(330px,44vh);overflow-y:auto;overscroll-behavior:contain}
+.sb{max-width:84%;padding:10px 14px;border-radius:18px;line-height:1.45;animation:sbin .28s ease-out}.sb.in{align-self:flex-start;background:var(--sagebg);border-start-start-radius:5px}.sb.me{align-self:flex-end;background:#dff0b0;color:#152E29;border-start-end-radius:5px}
+.sb.why{align-self:stretch;max-width:none;background:none;border-inline-start:4px solid var(--line);border-radius:0;padding:2px 12px;font-size:15px;color:var(--mute)}.sb.why b{display:flex;gap:6px;align-items:center;color:var(--ink)}.sb.why svg{width:18px;height:18px}.sb.why.w2{border-color:#8fb52c}.sb.why.w0{border-color:#d63a1c}.sb.why.w1{border-color:#c79a14}
+@keyframes sbin{from{transform:translateY(10px)}}
+.simo{border-top:1px solid var(--line);padding:12px 16px 16px;display:grid;gap:8px}.simq{margin:0;font-weight:700}
+.simo>button{justify-content:flex-start;text-align:start;font-weight:500;line-height:1.4;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);box-shadow:none;border-radius:16px;padding:10px 14px}.simo>button:hover{border-color:var(--brand2);background:var(--sagebg)}
+.simend{outline:0}.simend>b{font-size:20px}.simend p{margin:4px 0 12px}.simb{display:flex;gap:10px;flex-wrap:wrap}
+.simh{font-size:clamp(26px,3.4vw,36px);margin:0 0 14px}#simbox{max-width:760px}
+.simg{display:grid;gap:10px;max-width:760px}.simk{display:flex;gap:14px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-decoration:none}.simk b{display:block;font-size:18px}.simk small{color:var(--mute);font-size:14px}.simst{margin-inline-start:auto;font-size:14px;font-weight:700;color:var(--brand2);white-space:nowrap}
+.simcta{display:flex;gap:14px;align-items:center;background:var(--lime);color:#152E29;border-radius:16px;padding:14px 16px;margin-top:16px;text-decoration:none;line-height:1.4}.simcta b{display:block;font-size:18px}.simcta>svg:last-child{margin-inline-start:auto}
+.trk h3{margin:0}.trv{position:relative;margin:8px 0}.trv svg{display:block;width:100%;height:auto}.trv path{fill:none;stroke-width:15}.tb{stroke:light-dark(#e2e1d8,#2a3b35)}.tn{stroke:light-dark(#9fb3a6,#5d7a6d)}.tf{stroke:light-dark(#8fb52c,#D0E873)}
+.trc{position:absolute;inset:0;display:grid;place-content:center;text-align:center;line-height:1.15}.trc b{font-size:38px;font-weight:900}.trc small{color:var(--mute);font-size:13px}
+.trs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center;font-size:14px;color:var(--mute)}.trs b{display:block;font-size:19px;color:var(--ink)}
+@media(min-width:981px){.tgrid{grid-template-columns:minmax(0,1fr) 300px}}
+.howto{margin-top:16px}.howto summary{display:flex;gap:10px;align-items:center;cursor:pointer;list-style:none;min-height:32px}.howto summary::-webkit-details-marker{display:none}.howto .chev{margin-inline-start:auto;transition:transform .2s}.howto[open] .chev{transform:rotate(180deg)}.howto ol{margin:12px 0 0;padding-inline-start:22px;display:grid;gap:8px}
+.rmode{display:inline-flex;background:var(--sagebg);border-radius:14px;padding:4px;margin:12px 0 10px}.rmode button{min-height:40px;padding:6px 14px;border-radius:11px;background:none;color:var(--ink);font-size:15px;box-shadow:none}.rmode button[aria-pressed=true]{background:var(--paper);box-shadow:0 1px 3px #0002}.rmode svg{width:17px;height:17px}
+.it{flex:1}.it summary{font-weight:700;cursor:pointer;list-style:none;padding:2px 0}.it summary::-webkit-details-marker{display:none}.it p{margin:2px 0 0}
+.brief .lead2,.brief .exc,.brief .tipc,.brief .calb{display:none}.brief .irow{padding:8px 4px;align-items:center}.brief .it:not([open]) summary::after{content:"+";float:left;color:var(--brand2);font-size:20px;line-height:1}
+.cont{display:flex;gap:6px;align-items:center;font-weight:700;color:var(--brand2);margin:14px 0 0}.cont svg{width:18px;height:18px}
+.wid{background:var(--sagebg);border-radius:18px;padding:18px;margin:18px 0;max-width:620px}.wid h3{display:flex;gap:8px;align-items:center;margin:0 0 4px}.wr{display:grid;grid-template-columns:1fr auto;gap:0 10px;margin-top:12px;font-weight:600;font-size:15.5px}.wr output{font-weight:800}.wr input{grid-column:1/-1;min-height:36px;padding:0;border:0;background:none;accent-color:var(--brand2);direction:rtl;touch-action:pan-y}
+.wo{background:var(--brand);color:#fff;border-radius:14px;padding:14px 16px;margin-top:14px}.wo b{font-size:25px;color:var(--lime);line-height:1.2}.wo i{display:block;height:10px;border-radius:10px;background:#ffffff26;margin:8px 0;overflow:hidden}.wo s{display:block;height:100%;background:var(--lime);border-radius:10px;transition:width .25s}.wo span{font-size:15px}
+.lp-vbox{position:relative}.lp-play{position:absolute;inset:auto 0 3%;margin:auto;width:78px;height:78px;border-radius:50%;background:var(--lime);color:#152E29;z-index:2;padding:0;box-shadow:0 10px 40px #0007}.lp-play svg{width:36px;height:36px;fill:currentColor}
+.lp-more{margin-top:18px;background:var(--sagebg);border-radius:18px;padding:16px 18px}.lp-more summary{display:flex;gap:12px;align-items:center;cursor:pointer;list-style:none}.lp-more summary::-webkit-details-marker{display:none}.lp-more summary b{display:block;font-size:18px}.lp-more summary small{font-size:15px;color:var(--mute)}.lp-more .chev{margin-inline-start:auto;transition:transform .2s}.lp-more[open] .chev{transform:rotate(180deg)}.lp-more .lp-gl{margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.lp-for .founder{margin-top:22px}
+@media(max-width:760px){
+ .lp-sgrid{grid-template-columns:minmax(0,1fr)}.lp-sim .note{display:none}
+ .lp-tgrid,.chapters,.lp-fgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);padding-bottom:8px;scrollbar-width:none}.lp-tgrid>*,.chapters>*,.lp-fgrid>*{flex:0 0 78%;scroll-snap-align:center}
+ .band:not(.lp-hero){padding-block:40px}.lp-hvis{min-height:330px}.lp-hero{padding-bottom:28px}
+}
+.amain{overflow-wrap:anywhere}.amain #cout p>b{color:inherit!important}
+/* שיעור במובייל: הכותרת והתוכן נראים מיד */
+@media(max-width:640px){
+ .inlesson .crumb>span:first-child{display:none}.inlesson .crumb{flex-wrap:nowrap}.inlesson .amain{padding-top:12px}.inlesson #lintro{font-size:15px;line-height:1.5;margin-bottom:12px!important}.inlesson .amain>h1{font-size:25px!important;margin-top:6px!important}
+ .rmode{margin:8px 0}.scard .pic{aspect-ratio:auto;height:92px}.scard{gap:14px;padding:16px}
+ .shead{flex-direction:row!important;align-items:center!important}.sill{width:76px!important;order:2!important;border-radius:16px}
+ .scard h2{font-size:21px}
+ .abar{padding-block:8px calc(8px + env(safe-area-inset-bottom,0px));gap:8px}
+ .simc{height:min(250px,34vh)}.scard h2 .bml{display:none}
+}
+@supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.lp-ba .lp-bar,.lp-tline li,.lp-stack li,.lp-obj>div,.lp-paycard{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 60%}@keyframes rise{from{transform:translateY(34px)}}}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.18s}
 </style>
 
 <div id="root" dir="rtl" lang="he">
@@ -615,7 +666,13 @@ const G=t=>{let s=String(t);const f=S.answers&&S.answers.gender==='f';
  s=s.replace(/([\u05d0-\u05ea]+)\/([\u05d0-\u05ea]{2,})/g,(m,a,b)=>KEEP.includes(m)?m:(f?b:a));
  s=s.replace(/([\u05d0-\u05ea]+)\/([\u05d4\u05ea\u05d9])(?![\u05d0-\u05ea])/g,(m,a,b)=>KEEP.includes(m)?m:(f?a.replace(/[םןץףך]$/,c=>({'ם':'מ','ן':'נ','ץ':'צ','ף':'פ','ך':'כ'})[c])+b:a));return s};
 const T=t=>esc(G(t));
-const ALL=PARTS.flatMap(p=>p.topics.map(t=>({...t,part:p,...(EXTRA[t.id]||{})})));
+const words=o=>typeof o==='string'?o.replace(/\[\[([^|\]]*)\|[^\]]*\]\]/g,'$1').trim().split(/\s+/).length:o&&typeof o==='object'?Object.values(o).reduce((a,v)=>a+words(v),0):0;
+/* שקף ארוך נחלק לשניים. _k = המספר המקורי (לקישורים ולשמירות), _o = היסט הפריטים */
+const splitS=t=>(t.slides||[]).flatMap((x,k)=>{if(x.off)return [];const b={...x,_k:k,_o:0};if(x.cut==null)return [b];
+ const {ex,tip,warn,src,demo,wid,...a}=b;return [{...a,items:x.items.slice(0,x.cut),_a:1},{...b,h:x.h2,lead:'',gallery:null,ill:'',items:x.items.slice(x.cut),_o:x.cut,_b:1}]});
+PARTS.forEach(p=>p.topics.forEach(t=>{const w=t.slides?t.slides.filter(x=>!x.off).reduce((a,x)=>a+words([x.h,x.lead||'',x.items||[],x.ex||'',x.tip||'',x.warn||'']),0):words(CHEAT);t.mins=Math.max(1,Math.round(w/170))}));
+const ALL=PARTS.flatMap(p=>p.topics.map(t=>({...t,...(t.slides?{slides:splitS(t)}:{}),part:p,...(EXTRA[t.id]||{})})));
+const readTxt=()=>{const m=ALL.reduce((a,t)=>a+t.mins,0);return m<=70?'כשעה':m<=82?'כשעה ורבע':m<=98?'כשעה וחצי':'כשעתיים'};
 const PIMG={a:'v2/stage-a',b:'v2/stage-b',c:'v2/stage-c',d:'v2/stage-d',e:'v2/stage-e'};
 const calBox=(txt)=>`<details class="calb"><summary>${ic('calendar')}לא עכשיו? לקבוע ביומן</summary><div class="calin"><label>באיזה יום?<input type="date" class="cald" value="${new Date(Date.now()+864e5).toISOString().slice(0,10)}"></label><label>שעה<input type="time" class="calt" value="09:00"></label><div class="calbt"><button type="button" class="btn ghost" data-cal="g" data-ct="${esc(txt)}">יומן Google</button><button type="button" class="btn ghost" data-cal="i" data-ct="${esc(txt)}">אייפון / אאוטלוק</button></div></div></details>`;
 document.addEventListener('click',e=>{const b=e.target.closest('[data-cal]');if(!b)return;const w=b.closest('.calin'),d=w.querySelector('.cald').value,t=w.querySelector('.calt').value||'09:00';if(!d){toast('בוחרים יום קודם');return}
@@ -686,7 +743,9 @@ const BL={must:'חשוב לך',rec:'מומלץ',skip:'אפשר לדלג'};
 const badge=id=>{const r=rel(id);return `<span class="badge b-${r}">${BL[r]}</span>`};
 const dose=()=>({2:15,4:25,6:40})[S.answers.time]||20;
 const order=()=>{const o=['must','rec','skip'];return [...ALL].sort((x,y)=>o.indexOf(rel(x.id))-o.indexOf(rel(y.id)))};
-function todayLessons(){const d=dose();const out=[];let m=0;const o=order();const st=o.filter(t=>!S.read[t.id]&&S.pos[t.id]!=null);for(const t of [...st,...o.filter(t=>!st.includes(t))]){if(S.read[t.id]||rel(t.id)==='skip')continue;if(out.length&&m+t.mins>d)break;out.push(t);m+=t.mins;if(m>=d)break}return out}
+/* כמחצית מהמנה היומית היא קריאה, והשאר - יישום */
+const rdose=()=>Math.max(7,Math.round(dose()/2));
+function todayLessons(){const d=rdose();const out=[];let m=0;const o=order();const st=o.filter(t=>!S.read[t.id]&&S.pos[t.id]!=null);for(const t of [...st,...o.filter(t=>!st.includes(t))]){if(S.read[t.id]||rel(t.id)==='skip')continue;if(out.length&&m+t.mins>d)break;out.push(t);m+=t.mins;if(m>=d)break}return out}
 const nOf=(n,one,many)=>n===1?one:`${n} ${many}`;
 const taskTool=tx=>/הצהרת בריאות/.test(tx)?'health':/מחירון/.test(tx)?'price':/תנאי שירות/.test(tx)?'terms':'';
 const plN=(n,one,many)=>n==1?`<b>${one}</b>`:`<b>${n}</b> ${many}`;
@@ -713,15 +772,15 @@ const Q=[
 let qi=0,draft={};
 
 /* router */
-const views={home,login,quiz,tools:()=>app('tools'),today:()=>app('today'),path:()=>app('path'),check:()=>app('check'),saved:()=>app('saved'),acc:()=>app('acc'),privacy:()=>legal('privacy'),terms:()=>legal('terms'),a11y:()=>legal('a11y'),cookies:()=>legal('cookies')};
-let lesson=null;
-function route(){let h=(location.hash||'#home').slice(1);if(h.startsWith('l-')){lesson=h.slice(2);h='lesson'}if(h.startsWith('tool-')){toolId=h.slice(5);h='tool'}if(h.startsWith('guide-')){guideId=h.slice(6);h='gch'}
- const appv=['today','path','check','saved','acc','lesson','tools','tool','guide','gch'];
+const views={home,login,quiz,tools:()=>app('tools'),today:()=>app('today'),path:()=>app('path'),check:()=>app('check'),saved:()=>app('saved'),acc:()=>app('acc'),privacy:()=>legal('privacy'),terms:()=>legal('terms'),a11y:()=>legal('a11y'),cookies:()=>legal('cookies'),cancel:cancelView,sims:()=>app('sims')};
+let lesson=null,simId=null;
+function route(){let h=(location.hash||'#home').slice(1);if(h.startsWith('l-')){lesson=h.slice(2);h='lesson'}if(h.startsWith('tool-')){toolId=h.slice(5);h='tool'}if(h.startsWith('guide-')){guideId=h.slice(6);h='gch'}if(h.startsWith('sim-')){simId=h.slice(4);h='sim'}
+ const appv=['today','path','check','saved','acc','lesson','tools','tool','guide','gch','sims','sim'];
  if(appv.includes(h)&&!S.email)return go('login');if(appv.includes(h)&&!S.answers)return go('quiz');if(h==='quiz'&&!S.email)return go('login');
- if(['lesson','tool','guide','gch'].includes(h))app(h);else (views[h]||home)();window.scrollTo(0,0)}
+ if(['lesson','tool','guide','gch','sims','sim'].includes(h))app(h);else (views[h]||home)();window.scrollTo(0,0)}
 function go(h){if(location.hash==='#'+h)route();else location.hash=h}
 
-const FOOT=()=>`<footer class="band"><div class="wrap"><nav aria-label="מסמכים"><a href="#privacy">מדיניות פרטיות</a><a href="#terms">תקנון</a><a href="#a11y">הצהרת נגישות</a><a href="#cookies">עוגיות</a><button class="link" id="cookieBtn" type="button">הגדרות עוגיות</button></nav>
+const FOOT=()=>`<footer class="band"><div class="wrap"><nav aria-label="מסמכים"><a href="#privacy">מדיניות פרטיות</a><a href="#terms">תקנון</a><a href="#a11y">הצהרת נגישות</a><a href="#cookies">עוגיות</a><a href="#cancel">ביטול עסקה</a><button class="link" id="cookieBtn" type="button">הגדרות עוגיות</button></nav>
 <div><button class="link" id="teamBtn" type="button" aria-expanded="false" aria-controls="teamInfo">צוות האתר</button><div id="teamInfo" hidden>לפניות בכתב: ת.ד. 2356, רמת ישי 3009500</div></div>
 <p class="note" style="margin:0;width:100%">המידע באתר הוא מידע כללי בלבד, ואינו ייעוץ משפטי, חשבונאי, מיסויי או רפואי.</p></div></footer>`;
 function bindFoot(){const t=$('#teamBtn');if(t)t.onclick=()=>{const i=$('#teamInfo');i.hidden=!i.hidden;t.setAttribute('aria-expanded',!i.hidden)};const c=$('#cookieBtn');if(c)c.onclick=()=>{$('#cookie').hidden=false;$('#ckEss').focus()}}
@@ -730,22 +789,21 @@ const LOGO=`<a class="logo" href="#home" aria-label="מסלול 90 - דף הבי
 
 /* landing */
 function home(){
- const PR=PRICE;const totM=ALL.reduce((a,t)=>a+t.mins,0),totH=Math.round(totM/30)/2;const nTasks=(window.TASKS||[]).length,nCheat=(window.CHEAT||[]).length,nGuide=GUIDE.length;
+ const PR=PRICE;const totM=ALL.reduce((a,t)=>a+t.mins,0);const nTasks=(window.TASKS||[]).length,nCheat=(window.CHEAT||[]).length,nGuide=GUIDE.length;
  const TEASE={a:['3 דברים שמאמנים מבזבזים עליהם כסף כבר בחודש הראשון','הטעות שיכולה לגמור קריירה לפני שהיא התחילה'],b:['איזה קהל משלם יותר - וגם נשאר יותר','למה מתאמן שגר רחוק עולה לכם כסף'],c:['המבנה של רילס שמביא פניות, לא רק לייקים','הדרך החינמית שבה גוגל שולח אליכם מתאמנים'],d:['מה אומרים מיד אחרי שאומרים את המחיר','מה עונים ל"יקר לי" - בלי להוריד שקל'],e:['למה מתאמנים עוזבים, ומה גורם להם להישאר שנים','איך AI עונה בשבילכם - בלי שאף אחד ירגיש בוט']};
  const chaps=PARTS.map((p,k)=>`<div class="chap"><img src="img/${PIMG[p.id]}.webp" alt="" loading="lazy"><div><span class="chn">שלב ${k+1} · ${p.topics.length} שיעורים</span><h3 style="margin:2px 0 0">${esc(p.title)}</h3><p class="note" style="margin:0">${esc(p.sub)}</p><ul>${(TEASE[p.id]||[]).map(x=>`<li>${ic('spark')}${esc(x)}</li>`).join('')}</ul><p class="chlk">${ic('lock')}הכל מחכה בפנים</p></div></div>`).join('');
- const priceTag=(big)=>`<span class="lp-price${big?' big':''}"><s aria-label="המחיר המלא אחרי ההשקה ${PR.full} ש&quot;ח">${PR.full} ש"ח</s><b>${PR.now} ש"ח</b></span>`;
+ const priceTag=(big)=>`<span class="lp-price${big?' big':''}"><small class="lp-pl">מחיר השקה</small><s aria-label="המחיר המלא אחרי ההשקה ${PR.full} ש&quot;ח">${PR.full} ש"ח</s><b>${PR.now} ש"ח</b></span>`;
  const CTA=(t)=>`<a class="btn pri lp-cta" href="#login">${t||'מתחילים עכשיו - '+PR.now+' ש"ח'} ${ic('arrow')}</a>`;
  const TOOLS_LP=[['ex-pricelist','בונה מחירון','מזינים מחיר לסדרה - המחיר לאימון והחיסכון מחושבים לבד. 3 עיצובים, PDF ותמונה לוואטסאפ, עם הלוגו שלכם.'],['ex-health','הצהרת בריאות וטופס פתיחה','פרטים, רקע, שאלון בריאות וחתימה - מסמך מקצועי שמתאמן ממלא לפני האימון הראשון.'],['ex-progress','כרטיס התקדמות','יעדים, מדדי כושר, שקילה והיקפים בהסכמה, וסימון אימונים. מגיעים איתו לאימון - ונראים הכי רציניים שיש.'],['ex-terms','תנאי שירות בעמוד אחד','בוחרים סעיפים, משנים ערכים, ומקבלים מסמך מסודר לחתימה. סוף לוויכוחים על ביטולים.']];
- const STACK=[['route','מסלול אישי','שאלון של 3 דקות קובע מה חשוב לכם עכשיו ועל מה מדלגים. שבועיים של למידה, 90 יום של ליווי ביישום'],['lesson',ALL.length+' שיעורים מעשיים','קצרים, עם דוגמאות מהשטח, "הצעד הבא" בכל שקף, סיכום ושיעורי בית'],['tasks',"צ'קליסט 90 יום",'עד '+nTasks+' משימות לפי שבועות, מותאמות לשאלון - תמיד יודעים מה עושים השבוע'],['templates','5 כלים עם הלוגו שלכם','מחירון, הצהרת בריאות, תנאי שירות, כרטיס התקדמות ומחשבון הכנסה ותקרה'],['map','המדריך המעשי - '+nGuide+' פרקים','גוגל, אתר, נגישות, רשתות, אוטומציות וכלי AI - צעד אחרי צעד'],['chat','"מה עונים" - '+nCheat+' מצבים','"יקר לי", "אחשוב על זה", ביטולים - והתשובה שעובדת, מוכנה להעתקה'],['spark','פרומפטים ותבניות','תיאור לגוגל, חודש של תוכן, הודעות מעקב - מעתיקים ומדביקים'],['calendar','שיבוץ ביומן בלחיצה','כל משימה שלא עושים היום נקבעת ביומן, עם תזכורת'],['bookmark','"חשוב לי לזכור"','שומרים פסקה, שקף או שיעור - ומוצאים הכל במקום אחד']];
+ const STACK=[['route','מסלול אישי','שאלון של 3 דקות קובע מה חשוב לכם עכשיו ועל מה מדלגים. שבועיים של למידה, 90 יום של ליווי ביישום'],['lesson',ALL.length+' שיעורים מעשיים','קצרים, עם דוגמאות מהשטח, "הצעד הבא" בכל שקף, סיכום ושיעורי בית'],['chat',SIMS.length+' שיחות לתרגול','מתאמן כותב, אתם עונים, והוא מגיב. עם הסבר למה כל תשובה עובדת או לא'],['tasks',"צ'קליסט 90 יום",'עד '+nTasks+' משימות לפי שבועות, מותאמות לשאלון - תמיד יודעים מה עושים השבוע'],['templates','5 כלים עם הלוגו שלכם','מחירון, הצהרת בריאות, תנאי שירות, כרטיס התקדמות ומחשבון הכנסה ותקרה'],['map','המדריך המעשי - '+nGuide+' פרקים','גוגל, אתר, נגישות, רשתות, אוטומציות וכלי AI - צעד אחרי צעד'],['chat','"מה עונים" - '+nCheat+' מצבים','"יקר לי", "אחשוב על זה", ביטולים - והתשובה שעובדת, מוכנה להעתקה'],['spark','פרומפטים ותבניות','תיאור לגוגל, חודש של תוכן, הודעות מעקב - מעתיקים ומדביקים'],['calendar','שיבוץ ביומן בלחיצה','כל משימה שלא עושים היום נקבעת ביומן, עם תזכורת'],['bookmark','"חשוב לי לזכור"','שומרים פסקה, שקף או שיעור - ומוצאים הכל במקום אחד']];
  const FOR=[['rocket','מתחילים','סיימתם קורס, אולי יש לכם מתאמן או שניים. כאן בונים את הבסיס נכון מהיום הראשון: תיק עוסק, ביטוח, מחיר, ומאיפה מגיעים המתאמנים הראשונים.'],['growth','ותיקים','יש מתאמנים, אבל היומן לא באמת מלא והמחיר תקוע. כאן מעלים מחיר בלי לאבד אנשים, ממלאים שעות מתות ובונים קבוצות.'],['heart','מאמנות','הכל מדבר אליכן בלשון נקבה, עם פרקים שנוגעים בדיוק בכן: קהילות נשים, פניות שלא מרגישות נכון, ואיך אומרים "לא" בנעימות.']];
- const OBJ=[['"אין לי זמן"','בוחרים מנה יומית של 15, 25 או 40 דקות. המסלול מחלק את השיעורים בהתאם, ומה שלא מספיקים - נקבע ביומן בלחיצה.'],['"אני לא חזק בטכנולוגיה"','המדריך המעשי מפרק כל דבר טכני לצעדים, ובכל פרק יש בקשה מוכנה שהופכת את Claude או ChatGPT למדריך אישי שמלווה אתכם מסך אחרי מסך.'],['"כבר קניתי קורסים ולא סיימתי"','זה לא קורס. זה כלי שאומר לכם מה עושים היום, ומראה לכם התקדמות. שיעורים קצרים, ומשימה אחת ברורה בכל פעם.'],['"ומה אם זה לא בשבילי?"','יש לכם 45 יום לנסות. לא מתאים - מקבלים את כל הכסף בחזרה. בלי לחכות, בלי תנאים.']];
- $('#view').innerHTML=`<header class="mhead">${LOGO}<a class="btn out" style="color:#fff" href="${S.email?'#today':'#login'}">${S.email?'לאזור האישי':'כניסה'}</a></header>
+  $('#view').innerHTML=`<header class="mhead">${LOGO}<a class="btn out" style="color:#fff" href="${S.email?'#today':'#login'}">${S.email?'לאזור האישי':'כניסה'}</a></header>
 <main id="main" tabindex="-1">
 <section class="lp-hero band"><div class="wrap lp-hgrid">
  <div class="lp-hcopy">
   <span class="pill">${ic('bolt')}מחיר השקה · למאמנים ומאמנות כושר אישיים</span>
   <h1>אתם מאמנים מעולים.<br><em>בואו נמלא לכם את היומן.</em></h1>
-  <p class="lead">שבועיים של שיעורים קצרים, ואחריהם משימות ברורות עד שרואים את השינוי ביומן. המסלול אומר לכם בדיוק מה לעשות היום - ונותן לכם את הכלים לעשות את זה: מחירון עם הלוגו שלכם, תסריטי שיחה, הצהרת בריאות, ומדריך מעשי לגוגל, לאתר ולרשתות. כל מה שהקורס לא לימד אתכם, במקום אחד.</p>
+  <p class="lead">המסלול אומר לכם בדיוק מה לעשות היום, ונותן את הכלים לעשות את זה: מחירון עם הלוגו שלכם, שיחות מכירה לתרגול, הצהרת בריאות, ומדריך מעשי לגוגל, לאתר ולרשתות. כל מה שהקורס לא לימד אתכם.</p>
   <div class="lp-buy">${priceTag(true)}${CTA()}</div>
   <ul class="lp-trust"><li>${ic('shield')}החזר מלא עד 45 יום</li><li>${ic('clock')}מ-15 דקות ביום</li><li>${ic('lock')}תשלום אחד, בלי מנוי</li><li>${ic('calendar')}גישה ל-6 חודשים</li></ul>
  </div>
@@ -757,84 +815,55 @@ function home(){
  </div>
 </div></section>
 
-<section class="lp-stats"><div class="wrap">${[[ALL.length,'שיעורים מעשיים'],[nGuide,'פרקים במדריך המעשי'],[5,'כלים עם הלוגו שלכם'],['עד '+nTasks,"משימות בצ'קליסט, לפי השאלון"],[nCheat,'תשובות מוכנות ל"יקר לי" ודומיו']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></section>
+<section class="lp-stats"><div class="wrap">${[[ALL.length,'שיעורים מעשיים'],[nGuide,'פרקים במדריך המעשי'],[5,'כלים עם הלוגו שלכם'],['עד '+nTasks,"משימות בצ'קליסט, לפי השאלון"],[SIMS.length,'שיחות לתרגול עם מתאמנים']].map(([n,l])=>`<div><b>${n}</b><span>${l}</span></div>`).join('')}</div></section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="band lp-sim" aria-labelledby="smh"><div class="wrap lp-sgrid">
+ <div><h2 id="smh">מתאמנת כותבת לכם עכשיו. מה עונים?</h2><p class="lp-sp">נסו. שלוש תשובות, ותראו איך היא מגיבה לכל אחת. ככה לומדים במסלול: לא רק קוראים מה להגיד, אלא מתאמנים על זה.</p><p class="note">זו שיחה אחת מתוך ${SIMS.length}. הדמויות בדויות.</p></div>
+ <div id="lpsim"></div></div></section>
 
 <section class="band lp-vid" aria-labelledby="vidh"><div class="wrap">
  <h2 id="vidh">מסלול 90 ב-45 שניות</h2>
- <div class="lp-vbox"><video id="lpv" controls playsinline preload="none" aria-label="סרטון היכרות עם מסלול 90" aria-describedby="vidd"></video></div>
+ <div class="lp-vbox"><button type="button" class="lp-play" id="lpp" aria-label="הפעלת הסרטון, 45 שניות, עם קול">${ic('play')}</button><video id="lpv" playsinline preload="none" aria-label="סרטון היכרות עם מסלול 90" aria-describedby="vidd"></video></div>
  <p id="vidd" class="note" style="text-align:center;margin-top:10px">הסרטון כולל קריינות וכתוביות בעברית.</p><details class="lp-tr"><summary>תמליל הסרטון</summary><p>כמה שנים לוקח לבנות עסק אימונים שמתמלא? שנים של ניסוי וטעייה. פרסום ששורף כסף, שיחות שלא נסגרות, ומחיר שרק יורד.</p><p>מסלול 90 מרכז את כל מה שלמדנו מעבודה עם יותר ממאה מאמנים - בכלי אחד. מה עובד ומה לא. מאיפה מגיעים מתאמנים. איך מתמחרים, איך סוגרים, ואיך שומרים אותם שנים.</p><p>כל הידע הזה מפורק לצעדים קטנים. שבועיים של שיעורים קצרים, וליווי עד שרואים תוצאות. ובדרך - גם כלים מוכנים, עם הלוגו שלכם.</p><p>ניסיון של שנים. כאן ועכשיו. ב-49 שקלים בלבד. ואם זה לא בשבילכם - מקבלים את הכסף בחזרה. מסלול 90. במקום שנים של ניסוי וטעייה.</p><p class="note">הגרף בסרטון הוא להמחשה ואינו התחייבות לתוצאה.</p></details>
 </div></section>
 
-<section class="band"><div class="wrap statement">
- <div><h2>הקורס לימד אתכם לאמן. אף אחד לא לימד אתכם לבנות עסק.</h2><p class="note" style="font-size:18px">ושם, בדיוק בפער הזה, נתקעים רוב המאמנים והמאמנות הטובים. זה לא חוסר כישרון - זה פשוט החלק שלא מלמדים. עד עכשיו.</p></div>
- <div class="plist">
-  <div><span class="ic">${ic('phone')}</span><span>אתם יודעים להוציא מאדם את המיטב באימון - אבל לא בטוחים איך לגרום לו להתקשר מלכתחילה.</span></div>
-  <div><span class="ic">${ic('ban')}</span><span>מעלים רילסים ופוסטים, מקבלים לייקים - והטלפון לא מצלצל.</span></div>
-  <div><span class="ic">${ic('tag')}</span><span>"יקר לי" - ואתם מורידים מחיר. שוב.</span></div>
-  <div><span class="ic">${ic('pin')}</span><span>שעות בפקקים בין אימונים, ובסוף החודש נשאר פחות ממה שחשבתם.</span></div>
-  <div><span class="ic">${ic('repeat')}</span><span>ותיקים בתחום? יש מתאמנים, אבל היומן אף פעם לא באמת מלא, והמחיר תקוע כבר שנים.</span></div>
- </div></div></section>
-
 <section class="band lp-ba"><div class="wrap">
- <h2>מה משתנה ב-90 יום</h2>
+ <h2>הקורס לימד אתכם לאמן.<br>לבנות עסק לומדים כאן.</h2>
  <div class="lp-batbl" role="table" aria-label="לפני המסלול ואחריו"><div class="lp-bah" role="row"><span role="columnheader">היום</span><span role="columnheader">אחרי 90 יום</span></div><div class="lp-bar" role="row"><span role="cell">"כמה עולה אימון?" - ואתם מתחילים להתנצל</span><span role="cell">משפט אחד בביטחון, מחיר לאימון, ושותקים</span></div><div class="lp-bar" role="row"><span role="cell">"יקר לי" - ואתם מורידים מחיר</span><span role="cell">שאלה אחת שמבררת מה באמת עוצר, ותשובה מוכנה</span></div><div class="lp-bar" role="row"><span role="cell">מחירון בוורד, או בכלל לא</span><span role="cell">מחירון ממותג עם הלוגו שלכם, ב-PDF ובוואטסאפ</span></div><div class="lp-bar" role="row"><span role="cell">פרופיל גוגל ריק, ואין ביקורות</span><span role="cell">פרופיל מאומת, תמונות, וביקורות שנאספות בשיטה</span></div><div class="lp-bar" role="row"><span role="cell">רילסים שמקבלים לייקים ולא פניות</span><span role="cell">פתיחה חזקה, הזמנה אחת ברורה, ואוטומציה שעונה בשבילכם</span></div><div class="lp-bar" role="row"><span role="cell">פניות שנעלמות בין הצ'אטים</span><span role="cell">מענה מהיר, מעקב מסודר, ואימון היכרות שנקבע כבר בשיחה הראשונה</span></div></div>
-</div></section>
-
-<section class="band lp-tl"><div class="wrap">
- <h2>איך נראים ה-90 יום - בפועל</h2>
- <p class="note" style="font-size:18px;max-width:760px">זה לא קורס של שלושה חודשים. את השיעורים עוברים בערך בשבועיים, בסך הכל בערך ${totH} שעות קריאה. שאר הזמן הוא יישום: כמה משימות קצרות בשבוע, עד שהשינוי מגיע ליומן.</p>
- <ol class="lp-tline">
-  <li><span class="lp-tw">ימים 1-14</span><b>לומדים ומסדרים את הבסיס</b><p>עוברים על השיעורים במנה היומית, ומסדרים את מה שחייב להיות: מחירון עם הלוגו, הצהרת בריאות, ביטוח, פרופיל בגוגל. כאן נמצאת רוב העבודה - ורואים תוצאות ראשונות כבר בשבוע הראשון.</p></li>
-  <li><span class="lp-tw">שבועות 3-8</span><b>יוצאים לשטח</b><p>רילסים, ביקורות, שיחות מכירה ומעקב אחרי פניות. 2-3 משימות קצרות בשבוע, והשיעורים נשארים זמינים לחזרה בכל רגע.</p></li>
-  <li><span class="lp-tw">שבועות 9-13</span><b>מקבעים וגדלים</b><p>קבוצה ראשונה, העלאת מחיר נכונה, שימור מתאמנים. 1-2 משימות בשבוע - הרגלים שנשארים איתכם גם אחרי המסלול.</p></li>
- </ol>
- <p class="lp-why"><b>למה דווקא 90 יום?</b> כי ללמוד לוקח שבועיים, אבל לראות יומן מתמלא לוקח כמה חודשים של עבודה עקבית. ה-90 יום הם לא שיעורים ארוכים - הם ליווי עד שהשינוי קורה. והגישה היא ל-6 חודשים, כך שאפשר גם בקצב איטי יותר.</p>
-</div></section>
-
-<section class="band" style="background:var(--sagebg)" aria-labelledby="sch"><div class="wrap">
- <h2 id="sch">ככה זה עובד, יום אחרי יום</h2>
- <p class="note" style="font-size:18px;max-width:700px">לא קורס שצריך לפנות לו ערב. ההמלצה שלנו: בהתחלה מעיינים בכל השיעורים פעם אחת, בקריאה מהירה של שעה-שעתיים, רק כדי לראות את התמונה המלאה. מאותו רגע עובדים במנה היומית שבחרתם - 15, 25 או 40 דקות - לוקחים מה שמתאים ומתחילים ליישם. 4 מסכים פשוטים בטלפון מובילים אתכם בדרך.</p>
- <div class="sc"><div class="scs" role="tablist" aria-label="איך עובדים עם המסלול">${SC.map((x,i)=>`<button type="button" role="tab" id="sct${i}" aria-controls="scp" aria-selected="${i===0}" tabindex="${i?-1:0}" data-sc="${i}"><span class="scn">${i+1}</span><span><b class="scl">${x[1]}</b><b class="scsh">${x[4]}</b><span class="scd">${x[2]}</span></span></button>`).join('')}</div>
- <div class="scv" id="scp" role="tabpanel" aria-labelledby="sct0"><div class="phone"><img id="scimg" src="img/${SC[0][0]}.webp" alt="${SC[0][3]}" width="600" height="1200"></div><p class="sccap" id="sccap">${SC[0][2]}</p></div></div>
 </div></section>
 
 <section class="band lp-tools" aria-labelledby="tlh"><div class="wrap">
  <h2 id="tlh">כלים שעושים את העבודה בשבילכם</h2>
  <p class="note" style="font-size:18px;max-width:700px">מעלים לוגו פעם אחת, בוחרים צבעים - וכל מסמך יוצא ממותג, מוכן להדפסה או לשליחה בוואטסאפ. בלי מעצב, בלי לחפש נוסחים, בלי AI.</p>
- <div class="lp-tgrid">${TOOLS_LP.map(([im,t,d])=>`<figure><div class="lp-timg"><img src="img/${im}.webp" alt="דוגמה: ${t}" loading="lazy"></div><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join('')}</div>
+ <div class="lp-tgrid" tabindex="0" role="region" aria-label="דוגמאות לכלים, אפשר לגלול">${TOOLS_LP.map(([im,t,d])=>`<figure><div class="lp-timg"><img src="img/${im}.webp" alt="דוגמה: ${t}" loading="lazy"></div><figcaption><b>${t}</b><span>${d}</span></figcaption></figure>`).join('')}</div>
  <p class="lp-plus">${ic('chart')}<span><b>ובונוס: מחשבון הכנסה ותקרת עוסק פטור</b> - כמה אימונים צריך כדי להגיע ליעד שלכם, ומתי מתקרבים לתקרה.</span></p>
-</div></section>
-
-<section class="band lp-guide"><div class="wrap lp-ggrid">
- <div><span class="pill" style="background:#0b3d3314;border-color:#0b3d3330;color:var(--brand)">${ic('map')}כלול במסלול</span>
- <h2>המדריך המעשי: כל הצד הטכני, צעד אחרי צעד</h2>
- <p style="font-size:18px">פרופיל עסק בגוגל ואימות, דף אינטרנט שלא נראה כמו AI, תקנון ונגישות, הופעה בגוגל, אינסטגרם, רילסים, וואטסאפ עסקי ואוטומציות. ובכל פרק - בקשה מוכנה שהופכת את Claude או ChatGPT למדריך אישי שמלווה אתכם מסך אחרי מסך.</p></div>
- <ol class="lp-gl">${GUIDE.map(g=>`<li>${ic(g.icon)}<span>${esc(g.title)}</span></li>`).join('')}</ol>
-</div></section>
-
-<section class="band"><div class="wrap">
- <h2>טעימה חינם: 3 דברים שעולים למאמנים כסף כבר בחודש הראשון</h2>
- <p class="note" style="font-size:18px">ככה נראה שיעור במסלול - הסבר, דוגמה מהשטח, ומה עושים במקום.</p>
- <div class="taste">${PARTS[0].topics[0].slides[0].items.map((it,i)=>`<div><span class="n">${i+1}</span><div><b>${esc(it[0])}</b><p>${esc(it[1])}</p></div></div>`).join('')}</div>
- <p style="margin-top:14px;font-size:18px"><b>ומה עושים במקום?</b> את זה, ועוד ${ALL.length-1} שיעורים, תמצאו בפנים. <a href="#login">להתחיל את המסלול</a></p>
-</div></section>
-
-<section class="band lp-for" style="background:var(--sky)"><div class="wrap">
- <h2>בשבילכם, בכל שלב</h2>
- <div class="lp-fgrid">${FOR.map(([i,t,d])=>`<div><span class="ic">${ic(i)}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
- <p class="lp-not"><b>למי זה לא מתאים?</b> למי שמחפש קסם בלי לעשות כלום. המסלול נותן את הדרך ואת הכלים - את הצעדים עושים אתם, 15 עד 40 דקות ביום, לפי מה שתבחרו.</p>
-</div></section>
-
-<section class="band"><div class="wrap">
- <h2>"אבל..."</h2>
- <div class="lp-obj">${OBJ.map(([q,a])=>`<div><b>${q}</b><p>${a}</p></div>`).join('')}</div>
- <div class="founder" style="margin-top:22px"><span class="ic" style="color:var(--brand);flex:none">${ic('handshake')}</span><div><b style="font-size:18px">מי בנה את המסלול?</b><p style="margin:6px 0 0">מי שניהל בעצמו עסק של מאמני כושר אישיים, ושמאמנים פונים אליו עד היום כדי להתייעץ על שיווק. כל מה שעבד בשטח - ומה שלא עבד - נכנס לכאן. בלי תיאוריה, בלי סיסמאות.</p></div></div>
-</div></section>
-
-<section class="band" style="background:var(--sky)"><div class="wrap">
- <h2>${ALL.length} שיעורים בחמישה שלבים</h2>
- <p style="font-size:18px">הצצה קטנה למה שמחכה בכל שלב. את התשובות - ואת כל השאר - תמצאו בפנים.</p>
- <div class="chapters">${chaps}</div>
+<details class="lp-more"><summary>${ic('map')}<span><b>וגם המדריך המעשי: ${nGuide} פרקים טכניים, צעד אחרי צעד</b><small>גוגל, אתר, נגישות, רשתות, אוטומציות וכסף. בכל פרק יש בקשה מוכנה שהופכת את Claude או ChatGPT למדריך אישי.</small></span>${ic('chev','i chev')}</summary><ol class="lp-gl">${GUIDE.map(g=>`<li>${ic(g.icon)}<span>${esc(g.title)}</span></li>`).join('')}</ol></details>
 </div></section>
 
 <section class="band offer lp-offer" id="offer"><div class="wrap">
@@ -852,16 +881,49 @@ function home(){
  </div>
 </div></section>
 
+<section class="band lp-tl"><div class="wrap">
+ <h2>איך נראים ה-90 יום - בפועל</h2>
+ <p class="note" style="font-size:18px;max-width:760px">זה לא קורס של שלושה חודשים. כל השיעורים יחד הם ${readTxt()} קריאה. כל השאר הוא יישום: כמה משימות קצרות בשבוע, עד שהשינוי מגיע ליומן.</p>
+ <ol class="lp-tline">
+  <li><span class="lp-tw">ימים 1-14</span><b>לומדים ומסדרים את הבסיס</b><p>עוברים על השיעורים במנה היומית, ומסדרים את מה שחייב להיות: מחירון עם הלוגו, הצהרת בריאות, ביטוח, פרופיל בגוגל. כאן נמצאת רוב העבודה.</p></li>
+  <li><span class="lp-tw">שבועות 3-8</span><b>יוצאים לשטח</b><p>רילסים, ביקורות, שיחות מכירה ומעקב אחרי פניות. 2-3 משימות קצרות בשבוע, והשיעורים נשארים זמינים לחזרה בכל רגע.</p></li>
+  <li><span class="lp-tw">שבועות 9-13</span><b>מקבעים וגדלים</b><p>קבוצה ראשונה, העלאת מחיר נכונה, שימור מתאמנים. 1-2 משימות בשבוע - הרגלים שנשארים איתכם גם אחרי המסלול.</p></li>
+ </ol>
+
+</div></section>
+
+<section class="band" style="background:var(--sagebg)" aria-labelledby="sch"><div class="wrap">
+ <h2 id="sch">ככה זה עובד, יום אחרי יום</h2>
+ <p class="note" style="font-size:18px;max-width:700px">פותחים את הטלפון, רואים מה עושים היום, ועושים. 15, 25 או 40 דקות, לפי מה שבחרתם.</p>
+ <div class="sc"><div class="scs" role="tablist" aria-label="איך עובדים עם המסלול">${SC.map((x,i)=>`<button type="button" role="tab" id="sct${i}" aria-controls="scp" aria-selected="${i===0}" tabindex="${i?-1:0}" data-sc="${i}"><span class="scn">${i+1}</span><span><b class="scl">${x[1]}</b><b class="scsh">${x[4]}</b><span class="scd">${x[2]}</span></span></button>`).join('')}</div>
+ <div class="scv" id="scp" role="tabpanel" aria-labelledby="sct0"><div class="phone"><img id="scimg" src="img/${SC[0][0]}.webp" alt="${SC[0][3]}" width="600" height="1200"></div><p class="sccap" id="sccap">${SC[0][2]}</p></div></div>
+</div></section>
+
+<section class="band lp-for" style="background:var(--sky)"><div class="wrap">
+ <h2>בשבילכם, בכל שלב</h2>
+ <div class="lp-fgrid" tabindex="0" role="region" aria-label="למי זה מתאים, אפשר לגלול">${FOR.map(([i,t,d])=>`<div><span class="ic">${ic(i)}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}</div>
+ <p class="lp-not"><b>למי זה לא מתאים?</b> למי שמחפש קסם בלי לעשות כלום. המסלול נותן את הדרך ואת הכלים - את הצעדים עושים אתם, 15 עד 40 דקות ביום, לפי מה שתבחרו.</p>
+<div class="founder" style="margin-top:22px"><span class="ic" style="color:var(--brand);flex:none">${ic('handshake')}</span><div><b style="font-size:18px">מי בנה את המסלול?</b><p style="margin:6px 0 0">מי שניהל בעצמו עסק של מאמני כושר אישיים, ושמאמנים פונים אליו עד היום כדי להתייעץ על שיווק. כל מה שעבד בשטח - ומה שלא עבד - נכנס לכאן. בלי תיאוריה, בלי סיסמאות.</p></div></div>
+</div></section>
+
+<section class="band" style="background:var(--sky)"><div class="wrap">
+ <h2>${ALL.length} שיעורים בחמישה שלבים</h2>
+ <p style="font-size:18px">הצצה קטנה למה שמחכה בכל שלב. את התשובות - ואת כל השאר - תמצאו בפנים.</p>
+ <div class="chapters" tabindex="0" role="region" aria-label="שלבי המסלול, אפשר לגלול">${chaps}</div>
+</div></section>
+
 <section class="band"><div class="wrap faq">
  <h2>שאלות נפוצות</h2>
  <details><summary>איך נכנסים?</summary><p>מזינים מייל ומקבלים קוד חד-פעמי. בלי סיסמה לזכור, והחשבון אישי.</p></details>
  <details><summary>יש קובץ להורדה?</summary><p>המסלול עצמו נמצא באזור האישי, כדי שיתעדכן לפיכם ויזכור מה כבר עשיתם. את המסמכים שאתם יוצרים בכלים - מחירון, הצהרת בריאות, תנאי שירות וכרטיס התקדמות - מורידים כ-PDF או כתמונה.</p></details>
- <details><summary>כמה זמן זה לוקח?</summary><p>את השיעורים עוברים בערך בשבועיים, במנה יומית של 15 עד 40 דקות - בסך הכל בערך ${totH} שעות קריאה. אחר כך מגיע היישום: כמה משימות קצרות בשבוע, לאורך 90 יום. הגישה היא ל-6 חודשים מיום הרכישה, כך שיש מרווח נדיב גם למי שמתקדם לאט.</p></details>
+ <details><summary>אין לי זמן. כמה זה באמת לוקח?</summary><p>כל השיעורים יחד הם ${readTxt()} קריאה, ויש גם מצב קריאה מהירה. בוחרים מנה יומית של 15, 25 או 40 דקות, כולל יישום. אחר כך נשארות כמה משימות קצרות בשבוע, לאורך 90 יום. הגישה היא ל-6 חודשים, כך שיש מרווח נדיב.</p></details>
+ <details><summary>אני לא חזק בטכנולוגיה. אסתדר?</summary><p>כן. כל דבר טכני מפורק לצעדים, ובכל פרק יש בקשה מוכנה שהופכת את Claude או ChatGPT למדריך אישי, מסך אחרי מסך.</p></details>
+ <details><summary>כבר קניתי קורס ולא סיימתי. מה שונה כאן?</summary><p>אין כאן שעות וידאו. יש צעד אחד ברור להיום, כלים שמייצרים מסמכים אמיתיים, ושיחות לתרגול. גם מי שעושה רק חלק, יוצא עם משהו ביד.</p></details>
  <details><summary>זה מתאים גם למאמנות?</summary><p>בטח. בתחילת השאלון בוחרים איך לפנות אליכם - כמאמן או כמאמנת - וכל הכלי מדבר בהתאם.</p></details>
  <details><summary>אני ממש בתחילת הדרך. זה מוקדם מדי?</summary><p>להפך. הכי קל לבנות נכון מההתחלה - תיק עוסק, ביטוח, מחיר והמתאמנים הראשונים - מאשר לתקן אחר כך.</p></details>
- <details><summary>זה ייעוץ משפטי או חשבונאי?</summary><p>לא. זה מידע כללי שנבדק מול מקורות רשמיים, עם המלצה לפנות לאיש מקצוע בכל נושא כזה.</p></details>
+ <details><summary>זה ייעוץ משפטי או חשבונאי?</summary><p>לא. זה מידע כללי שנשען על מקורות רשמיים, עם המלצה לבדוק מול איש מקצוע בכל נושא כזה.</p></details>
  <details><summary>מה אם זה לא יעזור לי?</summary><p>יש לכם 45 יום מיום הרכישה. לא מתאים - לוחצים על "לבקש החזר" ב"החשבון שלי" ומקבלים החזר מלא, תוך 14 יום. עם ההחזר, הגישה לאזור האישי נסגרת.</p></details>
- <details><summary>למה ${PR.now} ש"ח ולא ${PR.full}?</summary><p>זה מחיר ההשקה. המחיר הרגיל הוא ${PR.full} ש"ח, ומי שמצטרף עכשיו נהנה מהמחיר המיוחד - וגם חבר שהוא שולח אליו את הקישור.</p></details>
+ <details><summary>למה ${PR.now} ש"ח ולא ${PR.full}?</summary><p>${PR.now} ש"ח הוא מחיר השקה, לזמן מוגבל. אחרי ההשקה המחיר יהיה ${PR.full} ש"ח. מי שמצטרף עכשיו נהנה ממנו, וגם חבר שהוא שולח אליו את הקישור.</p></details>
 </div></section>
 
 <section class="lp-final band"><div class="wrap">
@@ -869,11 +931,12 @@ function home(){
  <div class="lp-buy">${priceTag(true)}${CTA()}</div>
  <p class="lp-fsub">${ic('shield')}החזר מלא עד 45 יום · גישה מיידית</p>
 </div></section></main>${FOOT()}<div class="sticky" id="stk" aria-hidden="true"><span><b>מסלול 90</b> · <s style="opacity:.7">${PR.full}</s> <b style="color:var(--lime)">${PR.now} ש"ח</b></span><a class="btn lime" href="#login" tabindex="-1">להתחיל</a></div>`;bindFoot();
- const sh=$('#lpShare');if(sh)sh.href='https://wa.me/?text='+encodeURIComponent('היי, מצאתי משהו שיכול לעזור לך עם העסק: מסלול 90 - כלי למאמני כושר שמוביל צעד אחרי צעד ליומן מלא, עם מחירון עם לוגו, תסריטי שיחה ומדריך לגוגל ולרשתות. עכשיו במחיר השקה '+PR.now+' ש"ח במקום '+PR.full+': ')+location.origin+location.pathname;
+ const sh=$('#lpShare');if(sh)sh.href='https://wa.me/?text='+encodeURIComponent('היי, מצאתי משהו שיכול לעזור לך עם העסק: מסלול 90 - כלי למאמני כושר שמוביל צעד אחרי צעד ליומן מלא, עם מחירון עם לוגו, תסריטי שיחה ומדריך לגוגל ולרשתות. עכשיו במחיר השקה, '+PR.now+' ש"ח (אחר כך '+PR.full+'): ')+location.origin+location.pathname;
  const scb=$$('[data-sc]');const scSel=i=>{scb.forEach((b,k)=>{b.setAttribute('aria-selected',k===i);b.tabIndex=k===i?0:-1});const im=$('#scimg');im.src='img/'+SC[i][0]+'.webp';im.alt=SC[i][3];$('#sccap').textContent=SC[i][2];$('#scp').setAttribute('aria-labelledby','sct'+i)};
  scb.forEach((b,i)=>{b.onclick=()=>scSel(i);b.onkeydown=e=>{const d={ArrowLeft:1,ArrowRight:-1,ArrowDown:1,ArrowUp:-1}[e.key];if(d){e.preventDefault();const n=(i+d+scb.length)%scb.length;scSel(n);scb[n].focus()}}});
- SC.forEach(x=>{const im=new Image();im.src='img/'+x[0]+'.webp'});
- {const v=$('#lpv');if(v){const tall=matchMedia('(max-width:760px)').matches;v.poster='vid/poster-'+(tall?'9x16':'16x9')+'.jpg';v.src='vid/m90-'+(tall?'9x16':'16x9')+'.mp4';v.classList.toggle('tall',tall)}}
+ {const t=$('.scs');t&&t.addEventListener('pointerenter',()=>SC.forEach(x=>{const im=new Image();im.src='img/'+x[0]+'.webp'}),{once:true})}
+ {const v=$('#lpv');if(v){const tall=matchMedia('(max-width:760px)').matches;v.poster='vid/poster-'+(tall?'9x16':'16x9')+'.jpg';v.src='vid/m90-'+(tall?'9x16':'16x9')+'.mp4';v.classList.toggle('tall',tall);$('#lpp').onclick=()=>{$('#lpp').remove();v.controls=true;v.focus();v.play().catch(()=>{})}}}
+ simRun($('#lpsim'),SIMS[0],{after:()=>`<a class="btn pri" href="#login">לכל השיחות והשיעורים ${ic('arrow')}</a>`});
  const hero=$('.lp-hero'),stk=$('#stk');if(hero&&stk&&'IntersectionObserver' in window){new IntersectionObserver(([e])=>{const on=!e.isIntersecting;stk.classList.toggle('on',on);stk.setAttribute('aria-hidden',String(!on));stk.querySelector('a').tabIndex=on?0:-1}).observe(hero)}}
 
 /* login + quiz */
@@ -919,17 +982,17 @@ function tree(){const nx=todayLessons()[0];const cp=lesson&&ALL.find(t=>t.id===l
  <ul ${openParts[p.id]?'':'hidden'}>${p.topics.map(t=>`<li><a href="#l-${t.id}" ${cp&&cp.id===t.id?'aria-current="page"':''}><span class="st2 ${S.read[t.id]?'ok':''}">${S.read[t.id]?ic('check'):(cp&&cp.id===t.id||(!cp&&nx&&nx.id===t.id))?'<i></i>':''}</span>${T(t.title)}${S.read[t.id]?'<span class="sr">(נקרא)</span>':''}</a></li>`).join('')}</ul></div>`}).join('')}`}
 function app(v){
  const nav=[['today','היום'],['path','המסלול שלי'],['check',"צ'קליסט 90 יום"],['tools','ארגז כלים'],['saved','חשוב לי לזכור'],['acc','החשבון שלי']];
- const curNav=v==='lesson'?'path':['tool','guide','gch'].includes(v)?'tools':v;const rdn=ALL.filter(t=>S.read[t.id]).length;
- $('#view').innerHTML=`<div class="appbg ${['lesson','tool','gch'].includes(v)?'inlesson':''}"><header class="ahead"><button class="backb" id="backb" type="button" aria-label="חזרה למסלול">${ic('back')}</button><a class="brand" href="#today" aria-label="מסלול 90 - היום"><span><b>מסלול</b><small>פלטפורמת ליווי למאמנים</small></span><img class="bmark mk-l" src="img/logo/mark-light.svg" alt="" width="44" height="28"><img class="bmark mk-d" src="img/logo/mark-dark.svg" alt="" width="44" height="28"></a>
+ const curNav=v==='lesson'?'path':['tool','guide','gch','sims','sim'].includes(v)?'tools':v;const rdn=ALL.filter(t=>S.read[t.id]).length;
+ $('#view').innerHTML=`<div class="appbg ${['lesson','tool','gch','sim'].includes(v)?'inlesson':''}"><header class="ahead"><button class="backb" id="backb" type="button" aria-label="חזרה למסלול">${ic('back')}</button><a class="brand" href="#today" aria-label="מסלול 90 - היום"><span><b>מסלול</b><small>פלטפורמת ליווי למאמנים</small></span><img class="bmark mk-l" src="img/logo/mark-light.svg" alt="" width="44" height="28"><img class="bmark mk-d" src="img/logo/mark-dark.svg" alt="" width="44" height="28"></a>
  <nav class="tabs" aria-label="ניווט ראשי">${nav.map(([k,l])=>`<button data-nav="${k}" ${curNav===k?'aria-current="page"':''}>${l}${k==='saved'?` <span class="cnt" id="svc">${Object.keys(S.saved).length||''}</span>`:''}</button>`).join('')}</nav>
  <span class="pillp">${miniRing(Math.round(rdn/ALL.length*100))}${rdn}/${ALL.length} שיעורים</span><a class="ava" href="#acc" aria-label="החשבון שלי">${esc((S.email||"?")[0].toUpperCase())}</a></header>
  <div class="abody"><aside class="tree" id="tree" aria-label="שיעורים">${tree()}</aside><main class="amain" id="main" tabindex="-1"></main></div>
  <nav class="bnav" aria-label="ניווט ראשי">${[['today','today','היום'],['path','route','המסלול'],['check','tasks',"צ'קליסט"],['tools','templates','כלים'],['saved','bookmark','לזכור']].map(([k,i,l])=>`<button data-nav="${k}" ${curNav===k?'aria-current="page"':''}>${ic(i)}<span>${l}</span>${k==='saved'?`<span class="cnt">${Object.keys(S.saved).length||''}</span>`:''}</button>`).join('')}</nav></div>`;
- $('#backb').onclick=()=>go(v==='tool'?'tools':v==='gch'?'guide':'path');
+ $('#backb').onclick=()=>go(v==='tool'?'tools':v==='gch'?'guide':v==='sim'?'sims':'path');
  $$('[data-nav]').forEach(b=>b.onclick=()=>go(b.dataset.nav));
  $$('[data-tp]').forEach(b=>b.onclick=()=>{const id=b.dataset.tp;openParts[id]=!openParts[id];b.setAttribute('aria-expanded',openParts[id]);b.nextElementSibling.hidden=!openParts[id]});
  $$('.tree a').forEach(a=>a.onclick=()=>$('#tree').classList.remove('open'));
- ({today,path,check,saved,acc,tools,tool,lesson:lessonView,guide:guideList,gch:guideChap})[v]();$('#main').focus({preventScroll:true});
+ ({today,path,check,saved,acc,tools,tool,lesson:lessonView,guide:guideList,gch:guideChap,sims:simList,sim:simView})[v]();$('#main').focus({preventScroll:true});
 }
 const head=(t,sub,right='')=>`<div class="top2"><div><p class="note" style="margin:0 0 4px">${sub}</p><h1>${t}</h1></div><div class="chips">${right}</div></div>`;
 const stTxt=()=>{const n=streak();return n===0?'מתחילים רצף היום':n===1?'יום 1 ברצף':n+' ימים ברצף'};
@@ -943,9 +1006,9 @@ function today(){const tl=todayLessons(),tasks=myTasks(),w=curWeek();
  const mins=tl.reduce((a,t)=>a+t.mins,0),d=dose();
  const hr=new Date().getHours(),hi=hr<12?'בוקר טוב':hr<18?'צהריים טובים':'ערב טוב';
  const first=!read&&!done;const nx=tl[0];const ps=nx&&S.pos[nx.id];const nSl=nx?(nx.slides?nx.slides.length+1:2):0;
- const timeTxt=!nx?'':mins<=d?`כ-${mins} דקות היום, בתוך היעד היומי (${d} דק')`:`כ-${mins} דקות - השיעור הזה מעט ארוך מהיעד היומי (${d} דק'). אפשר לעצור באמצע ולהמשיך מחר מאותו מקום.`;
+ const timeTxt=!nx?'':mins<=rdose()+2?`כ-${mins} דקות קריאה היום, והשאר ליישום (היעד שלך: ${d} דק')`:`כ-${mins} דקות קריאה. אפשר לעצור באמצע ולהמשיך מחר מאותו מקום.`;
  const wq=S.wk[w];
- $('#main').innerHTML=head(T(first?'[[ברוך הבא|ברוכה הבאה]] למסלול 90':hi),`שבוע ${w} מתוך 13`,chipsBar())+`${read<3?`<div class="gtip calhint">${ic('route')}<p><b>איך הכי נכון לעבור על המסלול:</b> ${T('בהתחלה [[עיין|עייני]] בכל השיעורים פעם אחת, בקריאה מהירה של שעה-שעתיים - רק כדי לראות את התמונה המלאה. מאותו רגע [[עבוד|עבדי]] במנה היומית [[שבחרת|שבחרת]], כמה שיעורים בכל פעם, ו[[תשקיע|תשקיעי]] בקריאה: [[בחר|בחרי]] מה לאמץ, [[סמן|סמני]] מה חשוב, ו[[תתחיל|תתחילי]] ליישם. המנה היומית ומסך "היום" יובילו [[אותך|אותך]].')}</p></div><div class="gtip calhint">${ic('calendar')}<p><b>טיפ לפני שמתחילים:</b> ${T('[[תפתח|תפתחי]] את היומן לידך בזמן הקריאה. כל רעיון שאי אפשר לעשות היום - [[קבע|קבעי]] לו מיד יום ושעה ביומן. ככה רעיונות הופכים לפעולות. ליד כל "צעד הבא" יש גם כפתור "לקבוע ביומן".')}</p></div>`:''}
+ $('#main').innerHTML=head(T(first?'[[ברוך הבא|ברוכה הבאה]] למסלול 90':hi),`שבוע ${w} מתוך 13`,chipsBar())+`
  ${nx?`<section class="nextc" aria-labelledby="nxh"><div><p class="k">${ps!=null?'ממשיכים מהמקום שעצרת':'הצעד הבא שלך'}</p><h2 id="nxh">${T(nx.title)}</h2>
    <p class="m">${ic('clock')}${timeTxt}${ps!=null?` · שקף ${ps+1} מתוך ${nSl}`:''}</p>
    <a class="btn pri" href="#l-${nx.id}">${ps!=null?'להמשיך בשיעור':'להתחיל את השיעור'} ${ic('arrow')}</a>
@@ -957,7 +1020,9 @@ function today(){const tl=todayLessons(),tasks=myTasks(),w=curWeek();
    ${pr?`<p class="note" style="margin:0">הכי חשוב עכשיו</p><label class="task1 prio1"><input type="checkbox" class="sq" data-k="${pr.id}"><span><b>${esc(pr.txt)}</b> <a href="#l-${pr.topic}" class="note">לשיעור</a>${taskTool(pr.txt)?` · <a href="#tool-${taskTool(pr.txt)}" class="note">לכלי המוכן</a>`:''}</span></label>
    ${rest.map(t=>`<label class="task1"><input type="checkbox" class="sq" data-k="${t.id}"><span>${esc(t.txt)}</span></label>`).join('')}`:`<p class="note">אין משימות פתוחות כרגע. יופי!</p>`}
    <button class="lnk" data-nav2="check">${open.length>4?`עוד ${open.length-4} בצ'קליסט`:"לכל הצ'קליסט"} ${ic('arrow')}</button></div>
-  <div class="stiles"><div><span class="sic">${ic('lesson')}</span><div><b>${read}/${ALL.length}</b><small>שיעורים הושלמו</small></div></div><div><span class="sic">${ic('check')}</span><div><b>${done}/${tasks.length}</b><small>משימות בוצעו</small></div></div><div><span class="sic">${ic('bookmark')}</span><div><b>${Object.keys(S.saved).length}</b><small>ב"חשוב לי לזכור"</small></div></div></div></div>
+  ${trackHTML(tasks,w,read,done)}</div>
+ ${read<3?`<details class="panel howto" open><summary>${ic('route')}<b>איך הכי נכון לעבור על המסלול</b>${ic('chev','i chev')}</summary><ol><li><b>קריאה מהירה, פעם אחת.</b> ${T('בכל שיעור יש כפתור "קריאה מהירה": רואים רק את הכותרות, ופותחים מה שמעניין.')}</li><li><b>אחר כך, מנה יומית.</b> ${T('[[קרא|קראי]] לעומק, [[בחר|בחרי]] מה לאמץ, ו[[התחל|התחילי]] ליישם.')}</li><li><b>היומן פתוח לידך.</b> ${T('כל רעיון שלא עושים היום מקבל מיד יום ושעה. ליד כל "צעד הבא" יש כפתור "לקבוע ביומן".')}</li></ol></details>`:''}
+ <a class="simcta" href="#sims">${ic('chat')}<span><b>${T('[[תתאמן|תתאמני]] על שיחות אמיתיות')}</b>"כמה עולה?", "יקר לי", ביטול ברגע האחרון - ${T('[[אתה עונה|את עונה]]')}, והצד השני מגיב</span>${ic('arrow')}</a>
  <section class="panel" style="margin-top:16px" aria-labelledby="wkh"><h3 id="wkh">${ic('chart')}בדיקת מצב שבועית</h3>
   ${wq?`<p style="margin:0">${T('השבוע [[רשמת|רשמת]]')}: ${plN(wq.l,'פנייה אחת','פניות')} · ${plN(wq.i,'אימון היכרות אחד','אימוני היכרות')} · ${plN(wq.n,'מתאמן חדש אחד','מתאמנים חדשים')}.</p>${(()=>{const pv=S.wk[w-1];if(!pv)return '';const df=wq.l-pv.l;return `<p class="note" style="margin:4px 0 0">לעומת שבוע שעבר: ${df===0?'אותו מספר פניות':(df>0?'עוד '+(df===1?'פנייה אחת':df+' פניות'):(df===-1?'פנייה אחת פחות':(-df)+' פניות פחות'))}.</p>`})()}${wq.s?`<p class="note" style="margin:4px 0 0">איפה נתקעת: ${esc(wq.s)}</p>`:''}<button class="lnk" id="wkEdit">לעדכן ${ic('arrow')}</button>`
   :`<p class="note" style="margin:0">${T('דקה אחת בשבוע. המספרים האלה מראים מה עובד, ואיפה כדאי להתמקד.')}</p>
@@ -998,16 +1063,17 @@ function lessonView(){const t=ALL.find(x=>x.id===lesson);if(!t)return go('today'
  const PR={must:'עדיפות גבוהה',rec:'מומלץ',skip:'אפשר לדלג בינתיים'};
  $('#main').innerHTML=`<div class="crumb"><span>${esc(t.part.title)} · כ-${t.mins} דקות קריאה · ${all.length} שקפים</span><span style="display:flex;gap:8px;align-items:center"><button class="abtn treebtn" id="tb">${ic('list')}כל השיעורים</button>${S.read[t.id]?'<span class="prio rec">הושלם</span>':`<span class="prio ${r}">${PR[r]}</span>`}${bmBtn(tk,{type:'topic',tid:t.id,text:t.title},'שמירת כל השיעור')}</span></div>
  <h1 style="font-size:clamp(28px,3.6vw,40px);margin:8px 0 0">${T(t.title)}</h1>
- <div class="seg" aria-hidden="true">${all.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</div>
- ${t.intro?`<p class="lintro" style="margin-bottom:16px">${T(t.intro)}</p>`:''}
- <div class="deck" id="deck" tabindex="0" aria-label="שקפי השיעור, אפשר לעבור עם החצים">${all.map((s,i)=>slideHTML(t,s,i,all.length)).join('')}</div>
+ ${t.type==='table'?'':`<div class="rmode" role="group" aria-label="אופן הקריאה"><button type="button" data-rmd="" aria-pressed="${!S.brief}">קריאה מלאה</button><button type="button" data-rmd="1" aria-pressed="${!!S.brief}">${ic('bolt')}קריאה מהירה</button></div>`}
+ ${t.intro?`<p class="lintro" id="lintro">${T(t.intro)}</p>`:''}
+ <div class="deck${S.brief?' brief':''}" id="deck" tabindex="0" aria-label="שקפי השיעור, אפשר לעבור עם החצים">${all.map((s,i)=>slideHTML(t,s,i,all.length)).join('')}</div>
  <p class="note" style="margin:14px 0 0">השמות, המחירים והדוגמאות בשיעורים הם להמחשה. מידע משפטי ומיסויי - לבדוק מול איש מקצוע.</p><p class="wm">רישיון אישי: ${esc(S.email||'')}</p>
  <div class="abar"><div class="apos"><span class="seg sm" aria-hidden="true">${all.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('')}</span><span id="spos" aria-live="polite">שקף 1 מתוך ${all.length}</span></div><div class="l"><button class="abtn" id="prv">הקודם</button></div><button class="fin" id="nxt">הבא ${ic('arrow')}</button></div>`;
- bindBm();
+ bindBm();bindWid($('#main'));
+ $$('[data-rmd]').forEach(b=>b.onclick=()=>{S.brief=b.dataset.rmd;save();$$('[data-rmd]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#deck').classList.toggle('brief',!!S.brief);$$('#deck details.it').forEach(d=>d.open=!S.brief)});
  const tb=$('#tb');if(tb)tb.onclick=()=>$('#tree').classList.add('open');
  $$('[data-hwk]').forEach(c=>c.onchange=()=>{if(c.checked){S.hw[c.dataset.hwk]=Date.now();linkHw(c.dataset.hwk,1);touch();toast(G('נשמר. זה הצעד שעושה את השינוי.'))}else{delete S.hw[c.dataset.hwk];linkHw(c.dataset.hwk,0)}save()});
  const ur=$('#unread');if(ur)ur.onclick=()=>{delete S.read[t.id];save();app('lesson')};
- const deck=$('#deck'),items=[...deck.children];let idx=0;const act=i=>items.forEach((s,j)=>{const off=j!==i;s.inert=off;if(off)s.setAttribute('aria-hidden','true');else s.removeAttribute('aria-hidden')});act(0);
+ const deck=$('#deck'),items=[...deck.children];let idx=0;const act=i=>{const li=$('#lintro');if(li)li.hidden=i>0;return items.forEach((s,j)=>{const off=j!==i;s.inert=off;if(off)s.setAttribute('aria-hidden','true');else s.removeAttribute('aria-hidden')})};act(0);
  const goTo=i=>{if(i<0)return;if(i>=items.length){finish(t);return}const rm=matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth';const hh=($('.ahead')||{offsetHeight:70}).offsetHeight+12,tp=deck.getBoundingClientRect().top;if(tp<hh)window.scrollBy({top:tp-hh,behavior:'auto'});deck.style.height=items[i].offsetHeight+'px';deck.scrollBy({left:items[i].getBoundingClientRect().right-deck.getBoundingClientRect().right,behavior:rm})};
  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.6){idx=items.indexOf(e.target);act(idx);if(!S.read[t.id]){S.pos[t.id]=idx;save()}deck.style.height=e.target.offsetHeight+'px';document.querySelectorAll('.seg').forEach(g=>[...g.children].forEach((p,j)=>p.classList.toggle('on',j<=idx)));$('#spos').textContent=`שקף ${idx+1} מתוך ${items.length}`;$('#nxt').innerHTML=(idx===items.length-1?'סיימתי - לשיעור הבא ':'הבא ')+ic('arrow')}}),{root:deck,threshold:[.6]});
  items.forEach(x=>io.observe(x));deck.style.height=items[0].offsetHeight+'px';if('ResizeObserver' in window){const ro=new ResizeObserver(()=>{if(document.contains(deck))deck.style.height=items[idx].offsetHeight+'px'});items.forEach(x=>ro.observe(x))}
@@ -1019,6 +1085,49 @@ function lessonView(){const t=ALL.find(x=>x.id===lesson);if(!t)return go('today'
  $$('[data-cp]').forEach(b=>b.onclick=()=>{const tx=b.dataset.cp;navigator.clipboard?navigator.clipboard.writeText(tx).then(()=>toast('הועתק - אפשר להדביק בוואטסאפ'),()=>toast('אפשר לסמן ולהעתיק ידנית')):toast('אפשר לסמן ולהעתיק ידנית')});
  $$('.cp').forEach(b=>b.onclick=()=>{const tx=b.previousElementSibling.textContent;navigator.clipboard?navigator.clipboard.writeText(tx).then(()=>toast('הועתק'),()=>toast('אפשר לסמן ולהעתיק ידנית')):toast('אפשר לסמן ולהעתיק ידנית')});
 }
+const trackHTML=(tasks,w,read,done)=>{const W=Array.from({length:13},(_,i)=>{const l=tasks.filter(t=>t.w===i+1),d=l.filter(t=>S.checks[t.id]).length;return l.length?d/l.length:0});
+ const D='M262 16H78A58 58 0 0 0 78 132H262A58 58 0 0 0 262 16';
+ const seg=(i,len,c)=>`<path d="${D}" pathLength="130" class="${c}" stroke-dasharray="${len} 130" stroke-dashoffset="${-(i*10+.6)}"/>`;
+ return `<section class="panel trk" aria-labelledby="trh"><h3 id="trh">המסלול שלך</h3><div class="trv"><svg viewBox="0 0 340 148" role="img" aria-label="${T('שבוע '+w+' מתוך 13. '+done+' מתוך '+tasks.length+' משימות בוצעו')}">${W.map((v,i)=>seg(i,8.8,i+1===w?'tb tn':'tb')+(v?seg(i,8.8*v,'tf'):'')).join('')}</svg><div class="trc" aria-hidden="true"><small>שבוע</small><b>${w}</b><small>מתוך 13</small></div></div>
+ <ul class="trs"><li><b>${read}/${ALL.length}</b>שיעורים</li><li><b>${done}/${tasks.length}</b>משימות</li><li><b>${Object.keys(S.saved).length}</b>שמורים</li></ul></section>`};
+const nis=n=>Math.round(n).toLocaleString('he-IL')+' ש"ח';
+const WID={
+ hour:{t:'כמה שווה לך שעה, באמת?',f:[['p','מחיר לאימון',80,400,10,200,'ש"ח'],['m','דקות אימון',30,90,5,60,'דקות'],['d','דקות נסיעה, הלוך וחזור',0,120,5,60,'דקות']],
+  c:v=>{const h=v.p/((v.m+v.d)/60),n=v.p/(v.m/60);return [nis(h)+' לשעת עבודה',v.d?`במקום ${nis(n)}. הדרך לוקחת ${Math.round((1-h/n)*100)}% מהשכר לשעה, עוד לפני דלק וחניה.`:'בלי נסיעות, כל המחיר נשאר על השעה שלך.',h/n]}},
+ group:{t:'אותה שעה, כמה זה מכניס?',f:[['n','משתתפים בקבוצה',2,12,1,6,'משתתפים'],['g','מחיר למשתתף',30,120,5,60,'ש"ח'],['p','מחיר אימון אישי',100,400,10,200,'ש"ח']],
+  c:v=>{const g=v.n*v.g,x=g/v.p;return [nis(g)+' לשעה',g>=v.p?`פי ${x.toFixed(1)} מאימון אישי, וכל משתתף משלם ${Math.round((1-v.g/v.p)*100)}% פחות.`:`עדיין פחות מאימון אישי. מתחילים להרוויח יותר מ-${Math.ceil(v.p/v.g)} משתתפים.`,Math.min(1,g/(v.p*4))]}},
+ earned:{t:'כמה מהכסף כבר באמת שלך?',f:[['s','אימונים בסדרה',5,20,1,10,'אימונים'],['p','מחיר לאימון',80,400,10,180,'ש"ח'],['u','אימונים שהועברו',0,20,1,4,'אימונים']],
+  c:v=>{const u=Math.min(v.u,v.s);return [nis(u*v.p)+' הכנסה אמיתית',`נכנסו לחשבון ${nis(v.s*v.p)}. בצד נשארים ${nis((v.s-u)*v.p)}, על ${v.s-u} אימונים שעוד לא הועברו.`,u/v.s]}}};
+const widHTML=k=>{const w=WID[k];return `<div class="wid" data-wid="${k}"><h3>${ic('calc')}${w.t}</h3><p class="note" style="margin:0">מזיזים ורואים. המספרים שלך, לא דוגמה.</p>${w.f.map(([n,l,a,b,st,v,u])=>`<label class="wr"><span>${l}</span><output>${v} ${u}</output><input type="range" name="${n}" min="${a}" max="${b}" step="${st}" value="${v}" data-u='${u}' aria-valuetext='${v} ${u}'></label>`).join('')}<div class="wo" aria-live="polite"><b></b><i aria-hidden="true"><s></s></i><span></span></div></div>`};
+function bindWid(root){root.querySelectorAll('[data-wid]').forEach(el=>{const w=WID[el.dataset.wid];const up=()=>{const v={};el.querySelectorAll('input').forEach(i=>{v[i.name]=+i.value;const x=i.value+' '+i.dataset.u;i.previousElementSibling.textContent=x;i.setAttribute('aria-valuetext',x)});const [a,b,p]=w.c(v);el.querySelector('.wo b').textContent=a;el.querySelector('.wo span').textContent=b;el.querySelector('.wo s').style.width=Math.max(3,p*100)+'%'};
+ el.oninput=up;['touchstart','touchend'].forEach(e=>el.addEventListener(e,x=>x.stopPropagation(),{passive:true}));el.addEventListener('keydown',e=>e.stopPropagation());up()})}
+/* שיחות לתרגול */
+const SIML={'t13:0':'price','t13:2':'price','t14:1':'expensive','t14:5':'think','t20:4':'cancel','t15:4':'veteran'};
+const simLink=(id,K,s)=>{const x=!s._a&&SIML[id+':'+K]&&SIMS.find(m=>m.id===SIML[id+':'+K]);return x?`<a class="simcta" href="#sim-${x.id}">${ic('chat')}<span><b>${T('[[תתאמן|תתאמני]] על זה עכשיו')}</b>שיחה מדומה: ${esc(x.title)}</span>${ic('arrow')}</a>`:''};
+const simMax=m=>m.steps.length*2;
+const simWord=(n,m)=>n===m?'מושלם':n>=m*.65?'טוב מאוד':n>=m*.4?'בדרך הנכונה':'שווה לנסות שוב';
+function simList(){$('#main').innerHTML=head('שיחות לתרגול','חמש שיחות שכל מאמן פוגש, בלי להפסיד מתאמן אמיתי')+`<div class="simg">${SIMS.map(m=>{const b=(S.sim||{})[m.id];return `<a class="simk" href="#sim-${m.id}"><span class="sic">${ic(m.icon)}</span><span><b>${esc(m.title)}</b><small>${esc(m.who)} · ${esc(m.ctx)}</small></span><span class="simst">${b==null?'חדש':simWord(b,simMax(m))}</span></a>`}).join('')}</div><p class="note" style="margin-top:14px">האנשים והשיחות בדויים, ונכתבו לתרגול. הציון הוא דעה מקצועית, לא מדע מדויק.</p>`}
+function simView(){const m=SIMS.find(x=>x.id===simId);if(!m)return go('sims');touch();
+ $('#main').innerHTML=`<h1 class="simh">${esc(m.title)}</h1><div id="simbox"></div>`;simRun($('#simbox'),m,{done:n=>{S.sim=S.sim||{};S.sim[m.id]=Math.max(S.sim[m.id]||0,n);save()},after:n=>{const k=SIMS[(SIMS.indexOf(m)+1)%SIMS.length];return `<a class="btn pri" href="#sim-${k.id}">לשיחה הבאה: ${esc(k.title)} ${ic('arrow')}</a><a class="btn ghost" href="#l-${m.topic}">לשיעור המלא</a>`}})}
+function simRun(box,m,o){let st=0,sc=0;const max=simMax(m);
+ box.innerHTML=`<div class="sim"><div class="simt"><span class="simav" aria-hidden="true">${esc(m.who[0])}</span><span><b>${esc(m.who)}</b><small>${esc(m.ctx)}</small></span><span class="simm"><small>אמון</small><i role="img" aria-label="מד אמון"><s></s></i></span></div><div class="simc" role="log" aria-label="השיחה"></div><div class="simo"></div></div>`;
+ const c=box.querySelector('.simc'),op=box.querySelector('.simo'),bar=box.querySelector('.simm s'),bi=box.querySelector('.simm i');
+ const add=(h,k)=>{const d=document.createElement('div');d.className='sb '+k;d.innerHTML=h;c.appendChild(d);c.scrollTop=c.scrollHeight;return d};
+ let tr=50;const meter=()=>{bar.style.width=tr+'%';bar.className=tr<40?'lo':tr>65?'hi':'';bi.setAttribute('aria-label','מד אמון: '+tr+' מתוך 100')};meter();
+ add(`<span class="sr">${esc(m.who)}: </span>`+esc(m.open),'in');
+ const ask=f=>{if(st>=m.steps.length){end();return}op.innerHTML=`<p class="simq">מה עונים?</p>`+m.steps[st].map((x,i)=>`<button type="button" data-so="${i}">${esc(x[0])}</button>`).join('');op.querySelectorAll('[data-so]').forEach(b=>b.onclick=()=>pick(m.steps[st][+b.dataset.so]));if(f)op.querySelector('button').focus({preventScroll:true})};
+ const pick=x=>{op.innerHTML='';sc+=x[1];tr=Math.max(5,Math.min(100,tr+[-22,3,17][x[1]]));add('<span class="sr">התשובה שבחרת: </span>'+esc(x[0]),'me');meter();
+  const L=[['ban','מאבדים כאן'],['help','אפשר לדייק'],['check','בדיוק']][x[1]];add(`<b>${ic(L[0])}${L[1]}</b>${esc(x[3])}`,'why w'+x[1]);add(`<span class="sr">${esc(m.who)}: </span>`+esc(x[2]),'in');st++;ask(1)};
+ const end=()=>{if(o.done)o.done(sc);op.innerHTML=`<div class="simend" tabindex="-1"><b>${simWord(sc,max)}: ${sc} מתוך ${max}</b><p>${sc===max?'שלוש תשובות שמקדמות, בלי הנחה ובלי לחץ.':sc>2?'הניסוחים המסומנים "בדיוק" הם אלה שכדאי לאמץ. בסיבוב השני זה כבר יושב.':'בסיבוב הבא: קודם שואלים, אחר כך מציעים, ואת המחיר אומרים בלי להתנצל.'}</p><div class="simb">${o.after(sc)}<button type="button" class="btn ghost" data-again>לנסות שוב</button></div></div>`;op.querySelector('[data-again]').onclick=()=>simRun(box,m,o);op.querySelector('.simend').focus({preventScroll:true})};
+ ask()}
+/* ביטול עסקה */
+function cancelView(){$('#view').innerHTML=`<header class="band" style="background:var(--brand);padding-block:14px"><div class="wrap">${LOGO}</div></header><main id="main" class="band" tabindex="-1"><div class="legal"><h1>ביטול עסקה</h1>
+ <p>בתוך 45 יום מהרכישה מקבלים החזר מלא, בלי נימוק ובלי דמי ביטול. לא צריך להיכנס לחשבון. ההחזר מבוצע תוך 14 יום לאמצעי התשלום, ועם ביצועו הגישה נסגרת.</p>
+ <form id="cnf" novalidate class="panel"><label for="cnn">שם מלא</label><input id="cnn" autocomplete="name" required><label for="cne" style="display:block;margin-top:12px">המייל שאיתו נרכש המסלול</label><input id="cne" type="email" dir="ltr" autocomplete="email" inputmode="email" required><p id="cnErr" class="note" role="alert"></p><button class="pri">שליחת הודעת ביטול</button></form>
+ <div id="cnOk" class="panel" hidden tabindex="-1"></div>
+ <p class="note" style="margin-top:16px">אפשר לבטל גם בכתב, לכתובת שתחת "צוות האתר" בתחתית העמוד. הפרטים המלאים ב<a href="#terms">תקנון</a>.</p></div></main>${FOOT()}`;bindFoot();
+ $('#cnf').onsubmit=e=>{e.preventDefault();const n=$('#cnn'),m=$('#cne');if(!n.value.trim()){$('#cnErr').textContent='חסר שם.';n.focus();return}if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m.value.trim())){$('#cnErr').textContent='נראה שחסר משהו בכתובת המייל.';m.focus();return}
+  $('#cnf').hidden=true;const k=$('#cnOk');k.hidden=false;k.innerHTML='<b>זו גרסת הדגמה, והבקשה לא נשלחה.</b><p style="margin:6px 0 0">בגרסה הפעילה תגיע מכאן הודעת ביטול, ואישור יישלח למייל.</p>';k.focus()}}
 function finish(t){S.read[t.id]=Date.now();delete S.pos[t.id];touch();save();const n=todayLessons()[0];const rd=ALL.filter(x=>S.read[x.id]).length;
  const partDone=t.part.topics.every(x=>S.read[x.id]);
  const d=document.createElement('div');d.className='modal';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','שיעור הושלם');
@@ -1033,7 +1142,7 @@ function finish(t){S.read[t.id]=Date.now();delete S.pos[t.id];touch();save();con
  d.onkeydown=e=>{if(e.key==='Escape'){close();go('today')}};(n?$('#mNext'):$('#mToday')).focus()}
 const FSET=new Set(['couple-training','female-trainer','group-park','hero-trainer-park','home-training','photo-day','photo-ex-1','photo-ex-2','photo-ex-3','photo-ex-4','photo-ex-5','photo-ex-6','senior-strength','studio-small','teens-prep','trainer-planning']); /* שמות קבצים שקיימים גם בסט המאמנות: img/f/ */
 const VERT=new Set(['ex-intro-offer','ex-pricelist-phone','ex-pricelist']);
-const SC=[['sc-today','פותחים - ויודעים מה עושים היום','מסך היום מראה שיעור אחד הבא, לפי הזמן שבחרתם, והמשימה הכי חשובה השבוע. בלי לחשוב מאיפה להתחיל.','מסך היום: השיעור הבא ומשימות השבוע','מה עושים היום'],['sc-lesson','לומדים 10 דקות, עם דוגמאות מהשטח','שיעורים קצרים בשקפים, עם דוגמאות, משפטים מוכנים ו"הצעד הבא שלך" בסוף כל שקף. שומרים כל פסקה בלחיצה.','שיעור על תמחור: שקפים קצרים עם דוגמאות','שיעור קצר'],['sc-check','מסמנים משימה - ורואים התקדמות','צ\'קליסט של 13 שבועות, שנבנה לפי התשובות שלכם. כל משימה מקושרת לשיעור ולכלי המוכן.','צ\'קליסט 90 יום לפי שבועות','משימות'],['sc-tool','מורידים מחירון עם הלוגו שלכם','ארגז כלים: מחירון שמחשב לבד מחיר לאימון וחיסכון, הצהרת בריאות ותנאי שירות - PDF או תמונה לוואטסאפ, תוך דקות.','בונה המחירון: מחירון מעוצב עם הלוגו','כלים מוכנים']];
+const SC=[['sc-today','פותחים - ויודעים מה עושים היום','מסך היום מראה שיעור אחד הבא, לפי הזמן שבחרתם, והמשימה הכי חשובה השבוע. בלי לחשוב מאיפה להתחיל.','מסך היום: השיעור הבא ומשימות השבוע','מה עושים היום'],['sc-lesson','לומדים בכמה דקות, עם דוגמאות מהשטח','שיעורים קצרים בשקפים, עם דוגמאות, משפטים מוכנים ו"הצעד הבא שלך" בסוף כל שקף. שומרים כל פסקה בלחיצה.','שיעור על תמחור: שקפים קצרים עם דוגמאות','שיעור קצר'],['sc-check','מסמנים משימה - ורואים התקדמות','צ\'קליסט של 13 שבועות, שנבנה לפי התשובות שלכם. כל משימה מקושרת לשיעור ולכלי המוכן.','צ\'קליסט 90 יום לפי שבועות','משימות'],['sc-tool','מורידים מחירון עם הלוגו שלכם','ארגז כלים: מחירון שמחשב לבד מחיר לאימון וחיסכון, הצהרת בריאות ותנאי שירות - PDF או תמונה לוואטסאפ, תוך דקות.','בונה המחירון: מחירון מעוצב עם הלוגו','כלים מוכנים']];
 const TURN_DEMO=`<figure class="tdemo" aria-label="דוגמה: 10 סטים של משקולות - מחזור 3,000 ש״ח, רווח 500 ש״ח">
  <figcaption><b>דוגמה: מכרת 10 סטים של משקולות</b></figcaption>
  <div class="tunit"><span>סט אחד ב-300 ש"ח</span><div class="tbar1"><i class="tc" style="flex:250">עלות 250</i><i class="tp" style="flex:50">50</i></div><small>מתוך 300 ש"ח - רק 50 ש"ח נשארים אצלך</small></div>
@@ -1061,16 +1170,16 @@ function slideHTML(t,s,i,n){const lab=`aria-label="שקף ${i+1} מתוך ${n}"`
  if(s.sum)return `<section class="scard noimg" ${lab}><div><h2>סיכום השיעור</h2>${(t.sum||[]).map(x=>`<div class="irow"><span class="ci">${ic('check')}</span><p>${T(x)}</p></div>`).join('')}
  <h3 style="margin-top:16px;display:flex;gap:8px;align-items:center">${ic('bolt')}שיעורי בית - הצעד הבא שלך</h3>${(t.hw||[]).map((h,j)=>`<label class="hw"><input type="checkbox" data-hwk="${t.id}:${j}" ${S.hw[t.id+':'+j]?'checked':''}><span>${T(h)}</span></label>`).join('')}${(t.hw||[]).length?calBox(G(t.hw.join(' / '))):''}
  <p class="note" style="margin-top:12px">${T('שיעורי הבית יחכו לך גם במסך היום.')}</p>${S.read[t.id]?`<p class="note">השיעור מסומן כהושלם. <button class="link" type="button" id="unread">לבטל את הסימון</button></p>`:`<p class="note">${T('השיעור יסומן כהושלם [[כשתלחץ|כשתלחצי]] "סיימתי".')}</p>`}</div></section>`;
- const sk=t.id+':s'+i;const ill=!img&&!s.gallery&&i>0?`<img class="sill" src="img/ill/${s.ill||('ill-'+t.id+'-'+i)}.webp" alt="" loading="lazy" width="640" height="640" onerror="this.remove()">`:'';
+ const K=s._k??i;const sk=t.id+':s'+K+(s._b?'b':'');const ill=!img&&!s.gallery&&!s._b&&i>0?`<img class="sill" src="img/ill/${s.ill||('ill-'+t.id+'-'+K)}.webp" alt="" loading="lazy" width="640" height="640" onerror="this.remove()">`:'';
  return `<section class="scard ${img?'':'noimg'}" ${lab}><div>${ill?'<div class="shead">'+ill+'<div class="sht">':''}<h2><span>${T(s.h)}</span>${bmBtn(sk,{type:'slide',tid:t.id,text:s.h},'שמירת השקף')}</h2>
- ${s.lead?`<p class="lead2">${T(s.lead)}</p>`:''}${ill?'</div></div>':''}
- ${s.items?s.items.map((it,j)=>`<div class="irow"><span class="ci num">${j+1}</span><div style="flex:1"><b>${T(it[0])}</b><p>${T(it[1])}</p></div>${bmBtn(t.id+':s'+i+':'+j,{type:'para',tid:t.id,text:it[0]+': '+it[1]},'שמירת הפסקה')}</div>`).join(''):''}
+ ${ill?'</div></div>':''}${s.lead?`<p class="lead2">${T(s.lead)}</p>`:''}
+ ${s.items?s.items.map((it,j)=>`<div class="irow"><span class="ci num" aria-hidden="true">${j+1+(s._o||0)}</span><details class="it" ${S.brief?'':'open'}><summary>${T(it[0])}</summary><p>${T(it[1])}</p></details>${bmBtn(t.id+':s'+K+':'+(j+(s._o||0)),{type:'para',tid:t.id,text:it[0]+': '+it[1]},'שמירת הפסקה')}</div>`).join(''):''}
  ${s.code?`<pre>${T(s.code)}</pre><button class="ghost cp" type="button">העתקה</button>`:''}
  ${s.gallery?`<div class="gal${s.gallery.length===1?' one':''}">${s.gallery.map(([f,c])=>`<figure><a href="${im(f)}" target="_blank" rel="noopener" aria-label="הגדלת התמונה (נפתח בלשונית חדשה)"><img src="${im(f)}" alt="${esc(c)}" loading="lazy"${VERT.has(f)?' class="v"':''}></a><figcaption>${T(c)}</figcaption></figure>`).join('')}</div>`:''}
- ${s.demo==='price'?PRICE_DEMO:''}${s.demo==='turnover'?TURN_DEMO:''}
+ ${s.wid?widHTML(s.wid):''}${s.demo==='price'?PRICE_DEMO:''}${s.demo==='turnover'?TURN_DEMO:''}
  ${s.ex?`<div class="exc">${ic('quote')}<div><b style="display:block;font-size:14px">משפט לדוגמה</b>${T(s.ex)}</div></div>`:''}
  ${s.tip?`<div class="tipc">${ic('spark')}<div><b>טיפ:</b> ${T(s.tip)}</div></div>`:''}${s.warn?`<div class="warn">${T(s.warn)}</div>`:''}
- ${TL4[t.id+':'+i]?`<a class="toollink" href="#tool-${TL4[t.id+':'+i][0]}">${ic('templates')}<span><b>יש לזה כלי מוכן</b>${TL4[t.id+':'+i][1]}</span>${ic('arrow')}</a>`:''}${GLINK[t.id+':'+i]?glinkHTML(GLINK[t.id+':'+i]):''}${GO[t.id+':'+i]?`<div class="gonow"><span class="gi">${ic('rocket')}</span><div><b>${T('הצעד הבא [[שלך|שלך]]')}</b>${T(GO[t.id+':'+i])}${calBox(G(GO[t.id+':'+i]))}</div></div>`:''}${s.src?`<p class="src">מקור: ${T(s.src)} · נבדק בדצמבר 2026</p>`:''}</div>${pic}</section>`}
+ ${s._a?`<p class="cont">${ic('arrow')}ממשיכים בשקף הבא</p>`:`${TL4[t.id+':'+K]?`<a class="toollink" href="#tool-${TL4[t.id+':'+K][0]}">${ic('templates')}<span><b>יש לזה כלי מוכן</b>${TL4[t.id+':'+K][1]}</span>${ic('arrow')}</a>`:''}${GLINK[t.id+':'+K]?glinkHTML(GLINK[t.id+':'+K]):''}${GO[t.id+':'+K]?`<div class="gonow"><span class="gi">${ic('rocket')}</span><div><b>${T('הצעד הבא [[שלך|שלך]]')}</b>${T(GO[t.id+':'+K])}${calBox(G(GO[t.id+':'+K]))}</div></div>`:''}`}${simLink(t.id,K,s)}${s.src?`<p class="src">מקור: ${T(s.src)} · נבדק בדצמבר 2026</p>`:''}</div>${pic}</section>`}
 function bmBtn(k,data,label){const on=!!S.saved[k];return `<button class="bm" type="button" data-bm="${esc(k)}" data-bmd="${esc(JSON.stringify(data))}" aria-pressed="${on}" aria-label="${label} ל'חשוב לי לזכור'" title="שמירה לרשימת 'חשוב לי לזכור'">${ic('bookmark')}<span class="bml">${on?'נשמר':(data.type==='topic'?'שמירת השיעור':'שמירה')}</span></button>`}
 function bindBm(){$$('[data-bm]').forEach(b=>b.onclick=()=>{const k=b.dataset.bm;if(S.saved[k]){delete S.saved[k];b.setAttribute('aria-pressed','false');b.querySelector('.bml').textContent=JSON.parse(b.dataset.bmd).type==='topic'?'שמירת השיעור':'שמירה';toast('הוסר מהרשימה')}else{S.saved[k]={...JSON.parse(b.dataset.bmd),ts:Date.now(),note:''};b.setAttribute('aria-pressed','true');b.querySelector('.bml').textContent='נשמר';toast('נשמר! מחכה לך בלשונית "חשוב לי לזכור"')}save();const c=$('#svc');if(c)c.textContent=Object.keys(S.saved).length||''})}
 
@@ -1111,14 +1220,14 @@ function acc(){const until=new Date(S.since||Date.now());until.setMonth(until.ge
  <div class="panel" style="max-width:720px;margin-top:16px"><h3>מחיקת הנתונים שלי</h3><p class="note">מוחק את התשובות, ההתקדמות, השמורים והחשבון. אי אפשר לשחזר.</p><button class="danger" id="del">למחוק את הנתונים</button>
  <div id="delC" hidden><p>הפעולה סופית. למחוק?</p><button class="pri" id="delY">כן, למחוק</button> <button class="ghost" id="delN">ביטול</button></div></div>
  <p class="note" style="margin-top:20px"><a href="#privacy">מדיניות פרטיות</a> · <a href="#terms">תקנון</a> · <a href="#a11y">הצהרת נגישות</a></p>`;
- $('#out').onclick=()=>{delete S.email;save();go('home')};$('#reTour').onclick=()=>{S.tour=0;save();go('today')};$('#del').onclick=()=>{$('#delC').hidden=false;$('#delY').focus()};$('#delN').onclick=()=>{$('#delC').hidden=true};$('#rf').onclick=()=>{$('#rfC').hidden=false;$('#rfY').focus()};$('#rfN').onclick=()=>{$('#rfC').hidden=true};$('#rfY').onclick=()=>{$('#rfC').hidden=true;toast('הבקשה נשלחה. אישור יגיע למייל שלך')};$('#ctS').onclick=()=>{const t=$('#ctm');if(!t.value.trim()){t.focus();return}t.value='';toast('הפנייה נשלחה. נחזור אליך במייל')};
+ $('#out').onclick=()=>{delete S.email;save();go('home')};$('#reTour').onclick=()=>{S.tour=0;save();go('today')};$('#del').onclick=()=>{$('#delC').hidden=false;$('#delY').focus()};$('#delN').onclick=()=>{$('#delC').hidden=true};$('#rf').onclick=()=>{$('#rfC').hidden=false;$('#rfY').focus()};$('#rfN').onclick=()=>{$('#rfC').hidden=true};$('#rfY').onclick=()=>{$('#rfC').hidden=true;toast('גרסת הדגמה: הבקשה לא נשלחה')};$('#ctS').onclick=()=>{const t=$('#ctm');if(!t.value.trim()){t.focus();return}toast('גרסת הדגמה: הפנייה לא נשלחה')};
  $('#delY').onclick=()=>{const c=S.cookie;S={read:{},checks:{},saved:{},hw:{},days:{},pos:{},wk:{},cookie:c};save();go('home');toast('הנתונים נמחקו')}}
 
 function tipCard(){const d=Math.floor((Date.now()-new Date(new Date().getFullYear(),0,0))/864e5);const n=d%TIPS.length,k='tip:'+n;
  return `<div class="tipday"><span class="tdi">${ic('spark')}</span><div style="flex:1"><b>טיפ השיווק של היום</b><p>${T(TIPS[n])}</p></div>${bmBtn(k,{type:'para',tid:'t24',text:'טיפ שיווקי: '+G(TIPS[n])},'שמירת הטיפ')}</div>`}
-function shareBox(){return `<div class="share"><div><h3 style="margin:0 0 4px">${T('[[מכיר|מכירה]] מאמן או מאמנת שזה יעזור להם?')}</h3><p style="margin:0">${T('מחיר ההשקה ('+PRICE.now+' ש"ח במקום '+PRICE.full+') תקף גם לחבר. ההודעה מוכנה, ואפשר לערוך אותה לפני השליחה.')}</p></div><a class="btn" id="shareA" href="#" target="_blank" rel="noopener">${ic('share')}שיתוף בוואטסאפ</a></div>`}
+function shareBox(){return `<div class="share"><div><h3 style="margin:0 0 4px">${T('[[מכיר|מכירה]] מאמן או מאמנת שזה יעזור להם?')}</h3><p style="margin:0">${T('מחיר ההשקה, '+PRICE.now+' ש"ח, תקף גם לחבר כל עוד הוא נמשך. ההודעה מוכנה, ואפשר לערוך אותה לפני השליחה.')}</p></div><a class="btn" id="shareA" href="#" target="_blank" rel="noopener">${ic('share')}שיתוף בוואטסאפ</a></div>`}
 function bindShare(){const a=$('#shareA');if(!a)return;const ref=(S.email||'').split('@')[0].replace(/[^a-z0-9]/gi,'').slice(0,8)||'friend';
- a.href='https://wa.me/?text='+encodeURIComponent(G('היי, אני [[עובד|עובדת]] עם מסלול 90 - כלי שמוביל מאמני כושר צעד אחרי צעד ליומן מלא. עכשיו במחיר השקה '+PRICE.now+' ש"ח במקום '+PRICE.full+', ושווה לתפוס: ')+location.origin+location.pathname+'?ref='+ref)}
+ a.href='https://wa.me/?text='+encodeURIComponent(G('היי, אני [[עובד|עובדת]] עם מסלול 90 - כלי שמוביל מאמני כושר צעד אחרי צעד ליומן מלא. עכשיו במחיר השקה, '+PRICE.now+' ש"ח (אחר כך '+PRICE.full+'): ')+location.origin+location.pathname+'?ref='+ref)}
 
 
 /* onboarding tour */
@@ -1420,22 +1529,22 @@ privacy:['מדיניות פרטיות',`<p>אנחנו מתייחסים לפרט�
 <h2>עם מי משתפים</h2><p>רק עם ספקים שמפעילים עבורנו את השירות (אחסון, מיילים, סליקה), ובמידה הנדרשת לכך. איננו מוכרים מידע. חלק מהספקים שומרים מידע בשרתים מחוץ לישראל, במדינות עם הגנה מתאימה על מידע או בהתחייבות חוזית לשמור עליו.</p>
 <h2>כמה זמן שומרים</h2><p>כל עוד החשבון פעיל, ועד 30 יום אחרי סיום תקופת הגישה או ביצוע החזר. מסמכי רכישה נשמרים לפי חובות הדין, למשל לצורכי מס.</p>
 <h2>אבטחה</h2><p>המידע נשמר אצל ספקים מאובטחים, בהצפנה בהעברה ובגישה מוגבלת, בהתאם לחוק הגנת הפרטיות ולתקנות אבטחת המידע.</p>
-<h2>הזכויות שלך</h2><p>אפשר לעיין במידע, לבקש לתקן אותו או למחוק אותו. מחיקה מלאה אפשרית גם בעצמך, מתוך "החשבון שלי". אם לא קיבלת מענה מספק, אפשר לפנות לרשות להגנת הפרטיות.</p><h2>יצירת קשר</h2><p>בקשות, שאלות ותלונות - דרך "החשבון שלי", או בכתב לכתובת שמופיעה תחת "צוות האתר" בתחתית העמוד.</p><p class="note">עודכן בדצמבר 2026.</p>`],
+<h2>הזכויות שלך</h2><p>אפשר לעיין במידע, לבקש לתקן אותו או למחוק אותו. מחיקה מלאה אפשרית גם בעצמך, מתוך "החשבון שלי". אם לא קיבלת מענה מספק, אפשר לפנות לרשות להגנת הפרטיות.</p><h2>יצירת קשר</h2><p>לביטול עסקה - בקישור שבתחתית העמוד. בקשות, שאלות ותלונות - דרך "החשבון שלי", או בכתב לכתובת שמופיעה תחת "צוות האתר" בתחתית העמוד.</p><p class="note">עודכן בדצמבר 2026.</p>`],
 terms:['תקנון ותנאי שימוש',`<p>השימוש באתר וברכישה כפוף לתנאים האלה. הם כתובים בלשון רבים ופונים לכולם.</p>
 <h2>השירות</h2><p>"מסלול 90" הוא כלי דיגיטלי למאמני ומאמנות כושר: שאלון, מסלול אישי, שיעורים, שיעורי בית, צ'קליסט, מדריך מעשי וארגז כלים ליצירת מסמכים, באזור אישי באתר. השירות מיועד לבני 18 ומעלה. פרטי המפעיל מופיעים תחת "צוות האתר" בתחתית כל עמוד.</p>
 <h2>מחיר ותשלום</h2><p>המחיר מוצג בדף הרכישה וכולל את כל המסים החלים. זה תשלום חד-פעמי, בלי מנוי ובלי חיוב חוזר. מחיר ההשקה, 49 ש"ח, תקף לתקופת ההשקה בלבד. אחריה המחיר המלא יהיה 99 ש"ח. אישור רכישה וחשבונית נשלחים למייל.</p>
 <h2>תקופת הגישה</h2><p>הגישה ניתנת ל-6 חודשים מיום הרכישה. התוכנית בנויה ל-90 יום, והזמן הנוסף נועד למי שמתקדם בקצב שלו.</p>
-<h2>ביטול והחזר כספי</h2><p>בתוך 45 יום מיום הרכישה אפשר לבטל ולקבל החזר מלא של כל התשלום, בלי צורך לנמק ובלי דמי ביטול. ההתחייבות הזאת ניתנת בנוסף לזכויות לפי חוק הגנת הצרכן, ואינה גורעת מהן.</p><p>את הבקשה שולחים דרך "החשבון שלי" או בכתב, לכתובת שתחת "צוות האתר". ההחזר מבוצע לאמצעי התשלום המקורי תוך 14 יום מקבלת הבקשה, ועם ביצועו הגישה לאזור האישי נסגרת. ההחזר ניתן פעם אחת לכל אדם.</p>
+<h2>ביטול והחזר כספי</h2><p>בתוך 45 יום מיום הרכישה אפשר לבטל ולקבל החזר מלא של כל התשלום, בלי צורך לנמק ובלי דמי ביטול. ההתחייבות הזאת ניתנת בנוסף לזכויות לפי חוק הגנת הצרכן, ואינה גורעת מהן.</p><p>את הבקשה שולחים בקישור "ביטול עסקה" שבתחתית כל עמוד, דרך "החשבון שלי" או בכתב, לכתובת שתחת "צוות האתר". ההחזר מבוצע לאמצעי התשלום המקורי תוך 14 יום מקבלת הבקשה, ועם ביצועו הגישה לאזור האישי נסגרת. ההחזר ניתן פעם אחת לכל אדם.</p>
 <h2>תבניות המסמכים</h2><p>המסמכים בארגז הכלים (הצהרת בריאות, תנאי שירות ועוד) הם נוסח כללי לשימוש עצמאי ואינם ייעוץ משפטי. יש לוודא מול חברת הביטוח, ובמידת הצורך מול עורך דין, שהנוסח מתאים לעסק, ולבצע בו את ההתאמות הנדרשות. האחריות לנוסח הסופי ולשמירה מאובטחת של טפסים חתומים היא של המשתמש.</p>
 <h2>מידע כללי</h2><p>התוכן הוא מידע כללי, ואינו ייעוץ משפטי, חשבונאי, מיסויי או רפואי. איננו מבטיחים תוצאה עסקית מסוימת - התוצאות תלויות בעבודה, בשוק ובנסיבות של כל אחד. מספרים, דוגמאות וגרפים באתר ובסרטון הם להמחשה.</p>
 <h2>שימוש אישי</h2><p>הרישיון אישי ואינו ניתן להעברה. אין להעביר את פרטי הכניסה, להעתיק או להפיץ את התוכן. חשבון שנעשה בו שימוש חריג עלול להיחסם, אחרי פנייה והסבר.</p>
 <h2>קניין רוחני</h2><p>התוכן שייך למפעיל האתר ומוגן בזכויות יוצרים. המסמכים שנוצרים בארגז הכלים, עם פרטי העסק שלכם, מיועדים לשימוש חופשי בעסק שלכם.</p>
 <h2>קישורי שותפים</h2><p>חלק מההמלצות על כלים ושירותים עשויות לכלול קישורי שותפים. במקרה כזה זה יצוין ליד הקישור, וההמלצה ניתנת רק כשהכלי באמת מתאים.</p>
 <h2>זמינות ושינויים</h2><p>אנחנו עושים מאמץ שהשירות יפעל ברציפות, אבל ייתכנו תקלות והפסקות לתחזוקה. מותר לנו לעדכן ולשפר את התוכן. שינוי בתנאים יפורסם כאן, ולא יחול לרעה על רכישה שכבר בוצעה.</p>
-<h2>הדין החל</h2><p>על התנאים חל הדין הישראלי, והסמכות נתונה לבתי המשפט המוסמכים בישראל.</p><h2>יצירת קשר</h2><p>בקשות, שאלות ותלונות - דרך "החשבון שלי", או בכתב לכתובת שמופיעה תחת "צוות האתר" בתחתית העמוד.</p><p class="note">עודכן בדצמבר 2026.</p>`],
+<h2>הדין החל</h2><p>על התנאים חל הדין הישראלי, והסמכות נתונה לבתי המשפט המוסמכים בישראל.</p><h2>יצירת קשר</h2><p>לביטול עסקה - בקישור שבתחתית העמוד. בקשות, שאלות ותלונות - דרך "החשבון שלי", או בכתב לכתובת שמופיעה תחת "צוות האתר" בתחתית העמוד.</p><p class="note">עודכן בדצמבר 2026.</p>`],
 a11y:['הצהרת נגישות',`<p>אנחנו רוצים שכל מאמן ומאמנת יוכלו להשתמש במסלול 90 בנוחות. האתר נבנה בהתאם לתקן הישראלי 5568 ברמה AA (על בסיס WCAG 2.0), ולתקנות שוויון זכויות לאנשים עם מוגבלות (התאמות נגישות לשירות), התשע"ג-2013.</p>
 <h2>מה עשינו</h2><ul><li>ניווט מלא במקלדת, סימון פוקוס ברור ודילוג לתוכן.</li><li>מבנה כותרות תקין ותוויות לכל שדה ולכל כפתור.</li><li>ניגודיות מספקת, גם במצב כהה.</li><li>הגדלת טקסט עד 200% ותצוגה תקינה במסכים צרים, בלי גלילה לרוחב.</li><li>מעבר בין שקפים בחצים ובכפתורים, וכיבוי אנימציות למי שביקש להפחית תנועה.</li><li>טקסט חלופי לתמונות.</li><li>סרטון עם קריינות, כתוביות ותמליל מלא בטקסט.</li></ul>
-<h2>איך בדקנו</h2><p>בדיקה אוטומטית בכלי axe בכל העמודים, במצב בהיר ובמצב כהה, ובדיקה ידנית של ניווט במקלדת, הגדלה ומסכים צרים.</p>
+<h2>איך בדקנו</h2><p>בדיקה אוטומטית בכלי axe בכל העמודים, השיעורים והפרקים, במצב בהיר ובמצב כהה, ובדיקת ניווט במקלדת, הגדלה ומסכים צרים. בדיקה עם קורא מסך עדיין לא בוצעה.</p>
 <h2>מגבלות ידועות</h2><ul><li>קובצי ה-PDF שנוצרים בארגז הכלים נשמרים כתמונה, ולכן קורא מסך לא יקרא אותם. כל התוכן שלהם מוצג כטקסט על המסך לפני ההורדה.</li><li>הכתוביות בסרטון צרובות בתמונה ואי אפשר לכבות אותן. התמליל המלא מופיע מתחת לסרטון.</li><li>קישורים לאתרים חיצוניים אינם בשליטתנו.</li></ul>
 <h2>אם משהו לא נגיש</h2><p>נשמח לדעת ולתקן. פניות בנושא נגישות - דרך "החשבון שלי", או בכתב לכתובת שתחת "צוות האתר" בתחתית העמוד. אנחנו משתדלים להשיב תוך 7 ימי עסקים.</p><p class="note">עודכן בדצמבר 2026.</p>`],
 cookies:['מדיניות עוגיות',`<p>עוגיות הן קבצים קטנים שנשמרים בדפדפן.</p><h2>חיוניות</h2><p>שומרות את הכניסה לאזור האישי ואת ההעדפות. פעילות תמיד.</p><h2>סטטיסטיקה</h2><p>עוזרות להבין מה עוזר יותר, בנתונים מצטברים. רק באישור.</p><h2>שיווק</h2><p>אם נוסיף בעתיד כלי פרסום, הם יופעלו רק באישור נפרד.</p><p>אפשר לשנות את הבחירה בכל רגע דרך "הגדרות עוגיות" בתחתית העמוד.</p>`]};
@@ -1445,7 +1554,7 @@ function legal(k){const[t,b]=L[k];$('#view').innerHTML=`<header class="band" sty
 const ck=$('#cookie');if(!S.cookie)ck.hidden=false;
 const setC=v=>{S.cookie=v;save();ck.hidden=true;toast(v==='all'?'נשמר: כל העוגיות':'נשמר: רק עוגיות חיוניות')};
 $('#ckEss').onclick=()=>setC('ess');$('#ckAll').onclick=()=>setC('all');
-addEventListener('hashchange',route);route();
+addEventListener('hashchange',()=>{const h=location.hash;if(document.startViewTransition&&S.email&&!document.hidden&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!/^#(home|login|quiz)?$/.test(h)){const v=document.startViewTransition(route);v.finished.catch(()=>{});v.ready.catch(()=>{})}else route()});route();
 }
 </script>
 </html>
