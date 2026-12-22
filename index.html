@@ -1,7 +1,7 @@
 <!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow,noarchive">
 <title>מסלול 90 למאמנים</title>
-<meta name="description" content="מסלול של 90 יום למאמני ומאמנות כושר אישיים: שיעורים קצרים, משימה ברורה כל יום, וכלים מוכנים עם הלוגו שלכם. מחיר השקה 49 ש&quot;ח.">
+<meta name="description" content="הכלי העסקי למאמני ומאמנות כושר: רואים איפה הכסף נוזל, עם מי לדבר היום ומה להגיד. מחיר השקה 49 ש&quot;ח, החזר מלא עד 45 יום.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="he_IL">
 <meta property="og:site_name" content="מסלול 90">
@@ -1845,7 +1845,7 @@ const lgBack=()=>S.email&&S.answers?backBtn():`<a class="link" href="#home" styl
 function legal(k){const[t,b]=L[k];$('#view').innerHTML=`<header class="sthd"><div class="wrap">${LOGO}${lgBack()}</div></header><main id="main" tabindex="-1" class="band"><div class="legal"><div class="draft">טיוטה - לבדיקת עורך דין לפני השקה.</div><h1 style="font-size:40px">${t}</h1>${b}</div></main>${FOOT()}`;bindFoot()}
 
 /* cookie */
-const ck=$('#cookie');if(!S.cookie)ck.hidden=false;
+const ck=$('#cookie');if(!S.cookie){/* מופיע בפעולה הראשונה של המבקר, כדי לא לכסות את הפתיחה. עד אישור לא מופעלת סטטיסטיקה */const E=['scroll','pointerdown','keydown','touchstart'],f=()=>{E.forEach(e=>removeEventListener(e,f));if(!S.cookie)ck.hidden=false};E.forEach(e=>addEventListener(e,f,{passive:true}))}
 const setC=v=>{S.cookie=v;save();ck.hidden=true;toast(v==='all'?'נשמר: כל העוגיות':'נשמר: רק עוגיות חיוניות')};
 $('#ckEss').onclick=()=>setC('ess');$('#ckAll').onclick=()=>setC('all');
 addEventListener('hashchange',()=>{const h=location.hash;if(document.startViewTransition&&S.email&&!document.hidden&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&!/^#(home|login|quiz)?$/.test(h)){const v=document.startViewTransition(route);v.finished.catch(()=>{});v.ready.catch(()=>{})}else route()});route();
