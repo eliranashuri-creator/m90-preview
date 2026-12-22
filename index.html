@@ -619,7 +619,7 @@ details.wk .task1{padding:12px 18px}
 .lp-more{margin-top:18px;background:var(--sagebg);border-radius:18px;padding:16px 18px}.lp-more summary{display:flex;gap:12px;align-items:center;cursor:pointer;list-style:none}.lp-more summary::-webkit-details-marker{display:none}.lp-more summary b{display:block;font-size:18px}.lp-more summary small{font-size:15px;color:var(--mute)}.lp-more .chev{margin-inline-start:auto;transition:transform .2s}.lp-more[open] .chev{transform:rotate(180deg)}.lp-more .lp-gl{margin-top:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
 .lp-for .founder{margin-top:22px}
 @media(max-width:760px){
- .lp-sgrid{grid-template-columns:minmax(0,1fr)}.lp-sim .note{display:none}
+ .lp-sgrid{grid-template-columns:minmax(0,1fr)}
  .lp-tgrid,.chapters,.lp-fgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:calc(-1*max(5vw,16px));padding-inline:max(5vw,16px);padding-bottom:8px;scrollbar-width:none}.lp-tgrid>*,.chapters>*,.lp-fgrid>*{flex:0 0 78%;scroll-snap-align:center}
  .band:not(.lp-hero){padding-block:40px}.lp-hvis{min-height:330px}.lp-hero{padding-bottom:28px}
 }
@@ -674,6 +674,7 @@ details.wk .task1{padding:12px 18px}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.toolc:hover,.simk:hover{transform:translateY(-2px)}}
 .simav{overflow:hidden;color:#152E29}.simav img{width:100%;height:100%;object-fit:cover;display:block}.simk .simav{width:56px;height:56px;font-size:23px}
 @media(max-width:640px){.tipday .bml{display:none}.tipday{padding:14px}}
+.winI{display:block;width:min(180px,46vw);height:auto;aspect-ratio:1;border-radius:26px;margin:0 auto 12px;background:#F7F6F0;position:relative}
 </style>
 
 <div id="root" dir="rtl" lang="he">
@@ -901,7 +902,7 @@ function home(){
 
 
 <section class="band lp-sim" aria-labelledby="smh"><div class="wrap lp-sgrid">
- <div><h2 id="smh">מתאמנת כותבת לכם עכשיו. מה עונים?</h2><p class="lp-sp">נסו. שלוש תשובות, ותראו איך היא מגיבה לכל אחת. ככה לומדים במסלול: לא רק קוראים מה להגיד, אלא מתאמנים על זה.</p><p class="note">זו שיחה אחת מתוך ${SIMS.length}. הדמויות בדויות.</p></div>
+ <div><h2 id="smh">מתאמנת כותבת לכם עכשיו. מה עונים?</h2><p class="lp-sp">נסו. שלוש תשובות, ותראו איך היא מגיבה לכל אחת. ככה לומדים במסלול: לא רק קוראים מה להגיד, אלא מתאמנים על זה.</p><p class="note">זו שיחה אחת מתוך ${SIMS.length}. הדמויות בדויות, והתמונות נוצרו ב-AI.</p></div>
  <div id="lpsim"></div></div></section>
 
 <section class="band lp-vid" aria-labelledby="vidh"><div class="wrap">
@@ -1076,7 +1077,7 @@ function today(){const tl=todayLessons(),tasks=myTasks(),w=curWeek();
    <a class="btn pri" href="#l-${nx.id}">${ps!=null?'להמשיך בשיעור':'להתחיל את השיעור'} ${ic('arrow')}</a>
    ${tl.length>1?`<p class="also">ואחריו היום: ${tl.slice(1).map(t=>`<a href="#l-${t.id}">${T(t.title)}</a>`).join(', ')}</p>`:''}</div>
    ${TIMG[nx.id]?`<img src="${im(TIMG[nx.id])}" alt="">`:''}</section>`
-  :`<section class="nextc"><div><p class="k">כל השיעורים הושלמו</p><h2>${T('עכשיו הכל ביישום')}</h2><a class="btn pri" href="#check">למשימות ${ic('arrow')}</a></div></section>`}
+  :`<section class="nextc"><div><p class="k">כל השיעורים הושלמו</p><h2>${T('עכשיו הכל ביישום')}</h2><a class="btn pri" href="#check">למשימות ${ic('arrow')}</a></div><img src="img/ill/ill-g-finish.webp" alt="" style="background:#F7F6F0;object-fit:contain"></section>`}
  <div class="tgrid"><div class="panel"><h3>משימות השבוע</h3>
    <p class="note" style="margin:0">שבוע ${w}: ${wkDone} מתוך ${wkAll.length} בוצעו</p><div class="weekbar" aria-hidden="true"><i style="width:${wkAll.length?wkDone/wkAll.length*100:0}%"></i></div>
    ${pr?`<p class="note" style="margin:0">הכי חשוב עכשיו</p><label class="task1 prio1"><input type="checkbox" class="sq" data-k="${pr.id}"><span><b>${esc(pr.txt)}</b> <a href="#l-${pr.topic}" class="note">לשיעור</a>${taskTool(pr.txt)?` · <a href="#tool-${taskTool(pr.txt)}" class="note">לכלי המוכן</a>`:''}</span></label>
@@ -1180,13 +1181,13 @@ const widHTML=k=>{const w=WID[k];return `<div class="wid" data-wid="${k}"><h3>${
 function bindWid(root){root.querySelectorAll('[data-wid]').forEach(el=>{const w=WID[el.dataset.wid];const up=()=>{const v={};el.querySelectorAll('input').forEach(i=>{v[i.name]=+i.value;const x=i.value+' '+i.dataset.u;i.previousElementSibling.textContent=x;i.setAttribute('aria-valuetext',x)});const [a,b,p]=w.c(v);el.querySelector('.wo b').textContent=a;el.querySelector('.wo span').textContent=b;el.querySelector('.wo s').style.width=Math.max(3,p*100)+'%'};
  el.oninput=up;['touchstart','touchend'].forEach(e=>el.addEventListener(e,x=>x.stopPropagation(),{passive:true}));el.addEventListener('keydown',e=>e.stopPropagation());up()})}
 /* שיחות לתרגול. AV: תמונות פנים, כשיהיו (img/sim/) */
-const AV={},AC={price:'#D0E873',expensive:'#F4B79B',think:'#C9B8F0',cancel:'#9FD8CB',veteran:'#F6D27A'};
+const AV={price:1,expensive:1,think:1,cancel:1,veteran:1},AC={price:'#D0E873',expensive:'#F4B79B',think:'#C9B8F0',cancel:'#9FD8CB',veteran:'#F6D27A'};
 const avat=(m,c='simav')=>`<span class="${c}" aria-hidden="true" style="background:${AC[m.id]}">${AV[m.id]?`<img src="img/sim/${m.id}.webp" alt="" width="96" height="96">`:esc(m.who[0])}</span>`;
 const SIML={'t13:0':'price','t13:2':'price','t14:1':'expensive','t14:5':'think','t20:4':'cancel','t15:4':'veteran'};
 const simLink=(id,K,s)=>{const x=!s._a&&SIML[id+':'+K]&&SIMS.find(m=>m.id===SIML[id+':'+K]);return x?`<a class="simcta" href="#sim-${x.id}">${ic('chat')}<span><b>${T('[[תתאמן|תתאמני]] על זה עכשיו')}</b>שיחה מדומה: ${esc(x.title)}</span>${ic('arrow')}</a>`:''};
 const simMax=m=>m.steps.length*2;
 const simWord=(n,m)=>n===m?'מושלם':n>=m*.65?'טוב מאוד':n>=m*.4?'בדרך הנכונה':'שווה לנסות שוב';
-function simList(){$('#main').innerHTML=head('שיחות לתרגול','חמש שיחות שכל מאמן פוגש, בלי להפסיד מתאמן אמיתי')+`<div class="simg">${SIMS.map(m=>{const b=(S.sim||{})[m.id];return `<a class="simk" href="#sim-${m.id}">${avat(m)}<span><b>${esc(m.title)}</b><small>${esc(m.who)} · ${esc(m.ctx)}</small></span><span class="simst">${b==null?'חדש':simWord(b,simMax(m))}</span></a>`}).join('')}</div><p class="note" style="margin-top:14px">האנשים והשיחות בדויים, ונכתבו לתרגול. הציון הוא דעה מקצועית, לא מדע מדויק.</p>`}
+function simList(){$('#main').innerHTML=head('שיחות לתרגול','חמש שיחות שכל מאמן פוגש, בלי להפסיד מתאמן אמיתי')+`<div class="simg">${SIMS.map(m=>{const b=(S.sim||{})[m.id];return `<a class="simk" href="#sim-${m.id}">${avat(m)}<span><b>${esc(m.title)}</b><small>${esc(m.who)} · ${esc(m.ctx)}</small></span><span class="simst">${b==null?'חדש':simWord(b,simMax(m))}</span></a>`}).join('')}</div><p class="note" style="margin-top:14px">האנשים והשיחות בדויים, והתמונות נוצרו ב-AI. הציון הוא דעה מקצועית, לא מדע מדויק.</p>`}
 function simView(){const m=SIMS.find(x=>x.id===simId);if(!m)return go('sims');touch();
  $('#main').innerHTML=`<h1 class="simh">${esc(m.title)}</h1><div id="simbox"></div>`;simRun($('#simbox'),m,{done:n=>{S.sim=S.sim||{};S.sim[m.id]=Math.max(S.sim[m.id]||0,n);save()},after:n=>{const k=SIMS[(SIMS.indexOf(m)+1)%SIMS.length];return `<a class="btn pri" href="#sim-${k.id}">לשיחה הבאה: ${esc(k.title)} ${ic('arrow')}</a><a class="btn ghost" href="#l-${m.topic}">לשיעור המלא</a>`}})}
 function simRun(box,m,o){let st=0,sc=0;const max=simMax(m);
@@ -1212,8 +1213,8 @@ function finish(t){S.read[t.id]=Date.now();delete S.pos[t.id];touch();save();con
  const partDone=t.part.topics.every(x=>S.read[x.id]);
  const d=document.createElement('div');d.className='modal';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-label','שיעור הושלם');
  d.innerHTML=`<div class="mbox"><div class="burst" aria-hidden="true">${Array.from({length:14},(_,i)=>`<i style="--a:${i*26}deg;--d:${(i%3)*60}ms"></i>`).join('')}</div>
- <span class="bigic" style="margin:0 auto 12px">${ic(partDone?'badge':'check')}</span>
- <h2 style="text-align:center">${partDone?T('שלב "'+t.part.title+'" הושלם! [[אתה|את]] על הגל'):T('יש! עוד שיעור [[מאחוריך|מאחורייך]]')}</h2>
+ ${partDone||rd===ALL.length?`<img class="winI" src="img/ill/ill-${rd===ALL.length?'g-finish':'g-stage'}.webp" alt="" width="180" height="180">`:`<span class="bigic" style="margin:0 auto 12px">${ic('check')}</span>`}
+ <h2 style="text-align:center">${rd===ALL.length?T('סיימת את כל השיעורים! עכשיו הכל ביישום'):partDone?T('שלב "'+t.part.title+'" הושלם! [[אתה|את]] על הגל'):T('יש! עוד שיעור [[מאחוריך|מאחורייך]]')}</h2>
  <p style="text-align:center;color:var(--mute)">${rd} מתוך ${ALL.length} שיעורים · ${stTxt()}${(t.hw||[]).length?T(' · שיעורי הבית מחכים לך במסך היום'):''}</p>
  <div style="display:grid;gap:10px;margin-top:16px">${n?`<button class="pri" id="mNext">${ic('play')}לשיעור הבא: ${T(n.title)}</button>`:''}<button class="ghost" id="mToday">${T('חזרה למסך היום')}</button><a class="btn lime" id="mShare" target="_blank" rel="noopener" href="#">${ic('share')}${T('[[ספר|ספרי]] לחבר מאמן')}</a></div></div>`;
  document.body.appendChild(d);const close=()=>d.remove();
@@ -1446,8 +1447,8 @@ let fitRO=null;function watchFit(){fitDoc();const m=$('#main');if(m&&$('#docw')&
 const backT=()=>'';
 const resetL=k=>`<button class="link" type="button" data-reset="${k}" style="margin-top:12px">איפוס לברירת המחדל</button>`;
 function bindReset(re){$$('[data-reset]').forEach(b=>b.onclick=()=>{if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='בטוח? לחיצה נוספת מאפסת';return}delete S.tools[b.dataset.reset];save();toast('אופס לברירת המחדל');re()})}
-const TILL={'tool-price':'t15-3','tool-health':'t3-1','tool-terms':'t3-2','tool-calc':'t2-1','tool-progress':'t20-2',sims:'t14-5','l-t22':'t13-0',guide:'t17-1'};
-const GILL={ai:'t23-0',google:'t9-0',site:'t9-2',legal:'t4-1',a11y:'t24-4',seo:'t9-3',insta:'t10-6',reels:'t10-3',photo:'t8-3',wa:'t24-1',auto:'t23-3',qr:'t7-3',money:'t2-0'};
+const TILL={'tool-price':'t15-3','tool-health':'t3-1','tool-terms':'t3-2','tool-calc':'t2-1','tool-progress':'t20-2',sims:'g-talk','l-t22':'t13-0',guide:'t17-1'};
+const GILL={ai:'t23-0',google:'t9-0',site:'t9-2',legal:'t4-1',a11y:'g-a11y',seo:'t9-3',insta:'t10-6',reels:'t10-3',photo:'t8-3',wa:'t24-1',auto:'t23-3',qr:'g-qr',money:'t2-0'};
 const illI=(k,z=72)=>`<img class="cill" src="img/ill/ill-${k}.webp" alt="" width="${z}" height="${z}" loading="lazy">`;
 function tools(){
  const sec=(id,t,d,b)=>`<section class="tsec" aria-labelledby="${id}"><h2 id="${id}">${t}</h2><p class="note">${d}</p>${b}</section>`;
@@ -1506,7 +1507,7 @@ function startView(){let D=S.tools.price;if(!D||D.v!==2)D=S.tools.price=priceDef
  const one=()=>D.rows.find(x=>x.t==='single')||{price:220};
  const draw=()=>{const b=S.brand,p=one().price;
  $('#view').innerHTML=`<header class="sthd"><div class="wrap">${LOGO}<a class="link" href="#today" style="color:#fff">${done?'למסך היום':'לדלג, אחר כך'}</a></div></header><main id="main" class="band strt" tabindex="-1"><div class="wrap stg">
- <div>${done?`<p class="stk">${ic('check')}ההישג הראשון שלך</p><h1>יש לך מחירון.</h1><p class="stl">${T('זה כבר יותר ממה שיש להרבה מאמנים. [[שמור|שמרי]] אותו בטלפון, ו[[שלח|שלחי]] אותו בפעם הבאה שמישהו מתעניין ואומר מה הוא מחפש.')}</p><p>המשימה "לכתוב מחירון" כבר מסומנת בצ'קליסט.</p><div class="simb"><a class="btn pri" href="#today">להתחיל את המסלול ${ic('arrow')}</a><a class="btn ghost" href="#tool-price">לערוך את כל השורות</a></div>`
+ <div>${done?`<img class="winI" src="img/ill/ill-g-first.webp" alt="" width="180" height="180" style="margin:0 0 10px"><p class="stk">${ic('check')}ההישג הראשון שלך</p><h1>יש לך מחירון.</h1><p class="stl">${T('זה כבר יותר ממה שיש להרבה מאמנים. [[שמור|שמרי]] אותו בטלפון, ו[[שלח|שלחי]] אותו בפעם הבאה שמישהו מתעניין ואומר מה הוא מחפש.')}</p><p>המשימה "לכתוב מחירון" כבר מסומנת בצ'קליסט.</p><div class="simb"><a class="btn pri" href="#today">להתחיל את המסלול ${ic('arrow')}</a><a class="btn ghost" href="#tool-price">לערוך את כל השורות</a></div>`
  :`<p class="stk">${ic('bolt')}עוד לפני השיעור הראשון</p><h1>${T('[[בוא נכין|בואי נכין]] לך מחירון')}</h1><p class="stl">שם, טלפון ומחיר אחד. את כל השאר אנחנו מחשבים, והתוצאה מתעדכנת מיד.</p>
  <div class="stf"><label for="bName">השם שלך או שם העסק</label><input id="bName" value="${esc(b.name||'')}" placeholder="למשל: טל כהן - אימון אישי" maxlength="40" autocomplete="organization">
  <label for="bPhone">טלפון</label><input id="bPhone" value="${esc(b.phone||'')}" inputmode="tel" dir="ltr" placeholder="050-0000000" maxlength="20" autocomplete="tel">
